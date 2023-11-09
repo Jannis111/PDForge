@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\pasca\\source\\repos\\OnderzoekTest\\OnderzoekTest\\OnderzoekTest.csproj": {}
+    "C:\\Users\\pasca\\GithubRepositories\\covadis---pdforge\\OnderzoekTest\\OnderzoekTest.csproj": {}
   },
   "projects": {
-    "C:\\Users\\pasca\\source\\repos\\OnderzoekTest\\OnderzoekTest\\OnderzoekTest.csproj": {
+    "C:\\Users\\pasca\\GithubRepositories\\covadis---pdforge\\OnderzoekTest\\OnderzoekTest.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\pasca\\source\\repos\\OnderzoekTest\\OnderzoekTest\\OnderzoekTest.csproj",
+        "projectUniqueName": "C:\\Users\\pasca\\GithubRepositories\\covadis---pdforge\\OnderzoekTest\\OnderzoekTest.csproj",
         "projectName": "OnderzoekTest",
-        "projectPath": "C:\\Users\\pasca\\source\\repos\\OnderzoekTest\\OnderzoekTest\\OnderzoekTest.csproj",
+        "projectPath": "C:\\Users\\pasca\\GithubRepositories\\covadis---pdforge\\OnderzoekTest\\OnderzoekTest.csproj",
         "packagesPath": "C:\\Users\\pasca\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\pasca\\source\\repos\\OnderzoekTest\\OnderzoekTest\\obj\\",
+        "outputPath": "C:\\Users\\pasca\\GithubRepositories\\covadis---pdforge\\OnderzoekTest\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\pasca\\AppData\\Roaming\\NuGet\\NuGet.Config",
@@ -39,6 +39,12 @@
       "frameworks": {
         "net7.0": {
           "targetAlias": "net7.0",
+          "dependencies": {
+            "MathNet.Numerics": {
+              "target": "Package",
+              "version": "[5.0.0, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",

@@ -1,8 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "kd3/IT3Q4lprxj+37/wk5PZPWtxWJU51nE/sfakMJDAsH8DgcZ9BsmwAXwJ0YRsKGdXUX6+38VsUIlxRQQjsBQ==",
+  "dgSpecHash": "Yg5BsLAf2qj04pYBFWBOk8njoP8Bqjq/Vbzlr+xmkA3e+adRHdSXDVHA/apwyuGTevagZBIFb5S8HdNqFd2r4A==",
   "success": true,
-  "projectFilePath": "C:\\Users\\pasca\\source\\repos\\OnderzoekTest\\OnderzoekTest\\OnderzoekTest.csproj",
-  "expectedPackageFiles": [],
+  "projectFilePath": "C:\\Users\\pasca\\GithubRepositories\\covadis---pdforge\\OnderzoekTest\\OnderzoekTest.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\pasca\\.nuget\\packages\\mathnet.numerics\\5.0.0\\mathnet.numerics.5.0.0.nupkg.sha512"
+  ],
   "logs": []
 }
