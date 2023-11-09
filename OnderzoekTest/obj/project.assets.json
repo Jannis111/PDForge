@@ -8,19 +8,19 @@
     "net7.0": []
   },
   "packageFolders": {
-    "C:\\Users\\zeyne\\.nuget\\packages\\": {}
+    "C:\\Users\\pasca\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\zeyne\\source\\repos\\PDForge\\PDForge\\PDForge.csproj",
-      "projectName": "PDForge",
-      "projectPath": "C:\\Users\\zeyne\\source\\repos\\PDForge\\PDForge\\PDForge.csproj",
-      "packagesPath": "C:\\Users\\zeyne\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\zeyne\\source\\repos\\PDForge\\PDForge\\obj\\",
+      "projectUniqueName": "C:\\Users\\pasca\\source\\repos\\OnderzoekTest\\OnderzoekTest\\OnderzoekTest.csproj",
+      "projectName": "OnderzoekTest",
+      "projectPath": "C:\\Users\\pasca\\source\\repos\\OnderzoekTest\\OnderzoekTest\\OnderzoekTest.csproj",
+      "packagesPath": "C:\\Users\\pasca\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\pasca\\source\\repos\\OnderzoekTest\\OnderzoekTest\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\zeyne\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\pasca\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [

@@ -3,7 +3,7 @@ Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 17
 VisualStudioVersion = 17.7.34221.43
 MinimumVisualStudioVersion = 10.0.40219.1
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "PDForge", "PDForge\PDForge.csproj", "{B2C1BE8E-6151-449B-83C8-7F2EB7D9BCA7}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OnderzoekTest", "OnderzoekTest\OnderzoekTest.csproj", "{52867651-83F7-4F12-BC43-B9B9844CA037}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -11,15 +11,15 @@ Global
 		Release|Any CPU = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
-		{B2C1BE8E-6151-449B-83C8-7F2EB7D9BCA7}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
-		{B2C1BE8E-6151-449B-83C8-7F2EB7D9BCA7}.Debug|Any CPU.Build.0 = Debug|Any CPU
-		{B2C1BE8E-6151-449B-83C8-7F2EB7D9BCA7}.Release|Any CPU.ActiveCfg = Release|Any CPU
-		{B2C1BE8E-6151-449B-83C8-7F2EB7D9BCA7}.Release|Any CPU.Build.0 = Release|Any CPU
+		{52867651-83F7-4F12-BC43-B9B9844CA037}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{52867651-83F7-4F12-BC43-B9B9844CA037}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{52867651-83F7-4F12-BC43-B9B9844CA037}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{52867651-83F7-4F12-BC43-B9B9844CA037}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {6ED0C557-8977-4CE0-A0A9-CEF441CA5448}
+		SolutionGuid = {18F4C53A-F0DE-4E3F-9814-C68D246B2AC7}
 	EndGlobalSection
 EndGlobal

@@ -1,4 +1,4 @@
-﻿namespace PDForge
+﻿namespace OnderzoekTest
 {
     public class Class1
     {
