@@ -1,0 +1,12 @@
+C:\Users\pasca\GithubRepositories\covadis---pdforge\OnderzoekTest\bin\Debug\net7.0\OnderzoekTest.deps.json
+C:\Users\pasca\GithubRepositories\covadis---pdforge\OnderzoekTest\bin\Debug\net7.0\OnderzoekTest.dll
+C:\Users\pasca\GithubRepositories\covadis---pdforge\OnderzoekTest\bin\Debug\net7.0\OnderzoekTest.pdb
+C:\Users\pasca\GithubRepositories\covadis---pdforge\OnderzoekTest\obj\Debug\net7.0\OnderzoekTest.csproj.AssemblyReference.cache
+C:\Users\pasca\GithubRepositories\covadis---pdforge\OnderzoekTest\obj\Debug\net7.0\OnderzoekTest.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\pasca\GithubRepositories\covadis---pdforge\OnderzoekTest\obj\Debug\net7.0\OnderzoekTest.AssemblyInfoInputs.cache
+C:\Users\pasca\GithubRepositories\covadis---pdforge\OnderzoekTest\obj\Debug\net7.0\OnderzoekTest.AssemblyInfo.cs
+C:\Users\pasca\GithubRepositories\covadis---pdforge\OnderzoekTest\obj\Debug\net7.0\OnderzoekTest.csproj.CoreCompileInputs.cache
+C:\Users\pasca\GithubRepositories\covadis---pdforge\OnderzoekTest\obj\Debug\net7.0\OnderzoekTest.dll
+C:\Users\pasca\GithubRepositories\covadis---pdforge\OnderzoekTest\obj\Debug\net7.0\refint\OnderzoekTest.dll
+C:\Users\pasca\GithubRepositories\covadis---pdforge\OnderzoekTest\obj\Debug\net7.0\OnderzoekTest.pdb
+C:\Users\pasca\GithubRepositories\covadis---pdforge\OnderzoekTest\obj\Debug\net7.0\ref\OnderzoekTest.dll
