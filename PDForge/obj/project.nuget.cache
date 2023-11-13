@@ -1,8 +1,18 @@
 {
   "version": 2,
-  "dgSpecHash": "K9cxqWGzlcioAN2jzc14gc2i86Z7NTRB852p5Ous+Fn1Kq3o3mJlWpg21Bw6cwG6qUslItdcizV5e7YRasn4pQ==",
+  "dgSpecHash": "3eg8J04gHoBW89TyP+d0eN/wMYV/PDCNlhvCEUad0rwnEGrF8tLqE2b0sYX2ISJdmIfRFD0zx5btsqjD0ZpYtA==",
   "success": true,
-  "projectFilePath": "C:\\Users\\zeyne\\source\\repos\\PDForge\\PDForge\\PDForge.csproj",
-  "expectedPackageFiles": [],
+  "projectFilePath": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForge\\PDForge.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\pasca\\.nuget\\packages\\castle.core\\5.1.1\\castle.core.5.1.1.nupkg.sha512",
+    "C:\\Users\\pasca\\.nuget\\packages\\microsoft.netcore.platforms\\1.1.0\\microsoft.netcore.platforms.1.1.0.nupkg.sha512",
+    "C:\\Users\\pasca\\.nuget\\packages\\netstandard.library\\2.0.0\\netstandard.library.2.0.0.nupkg.sha512",
+    "C:\\Users\\pasca\\.nuget\\packages\\nsubstitute\\5.1.0\\nsubstitute.5.1.0.nupkg.sha512",
+    "C:\\Users\\pasca\\.nuget\\packages\\nunit\\3.14.0\\nunit.3.14.0.nupkg.sha512",
+    "C:\\Users\\pasca\\.nuget\\packages\\skiasharp\\2.88.6\\skiasharp.2.88.6.nupkg.sha512",
+    "C:\\Users\\pasca\\.nuget\\packages\\skiasharp.nativeassets.macos\\2.88.6\\skiasharp.nativeassets.macos.2.88.6.nupkg.sha512",
+    "C:\\Users\\pasca\\.nuget\\packages\\skiasharp.nativeassets.win32\\2.88.6\\skiasharp.nativeassets.win32.2.88.6.nupkg.sha512",
+    "C:\\Users\\pasca\\.nuget\\packages\\system.diagnostics.eventlog\\6.0.0\\system.diagnostics.eventlog.6.0.0.nupkg.sha512"
+  ],
   "logs": []
 }

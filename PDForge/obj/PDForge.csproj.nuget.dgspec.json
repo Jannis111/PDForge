@@ -1,20 +1,20 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\zeyne\\source\\repos\\PDForge\\PDForge\\PDForge.csproj": {}
+    "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForge\\PDForge.csproj": {}
   },
   "projects": {
-    "C:\\Users\\zeyne\\source\\repos\\PDForge\\PDForge\\PDForge.csproj": {
+    "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForge\\PDForge.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\zeyne\\source\\repos\\PDForge\\PDForge\\PDForge.csproj",
+        "projectUniqueName": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForge\\PDForge.csproj",
         "projectName": "PDForge",
-        "projectPath": "C:\\Users\\zeyne\\source\\repos\\PDForge\\PDForge\\PDForge.csproj",
-        "packagesPath": "C:\\Users\\zeyne\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\zeyne\\source\\repos\\PDForge\\PDForge\\obj\\",
+        "projectPath": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForge\\PDForge.csproj",
+        "packagesPath": "C:\\Users\\pasca\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForge\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\zeyne\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\pasca\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
@@ -39,6 +39,20 @@
       "frameworks": {
         "net7.0": {
           "targetAlias": "net7.0",
+          "dependencies": {
+            "NSubstitute": {
+              "target": "Package",
+              "version": "[5.1.0, )"
+            },
+            "NUnit": {
+              "target": "Package",
+              "version": "[3.14.0, )"
+            },
+            "SkiaSharp": {
+              "target": "Package",
+              "version": "[2.88.6, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
