@@ -100,3 +100,8 @@ C:\Users\pasca\GithubRepositories\covadis---pdforge\OnderzoekTest.UnitTests\obj\
 C:\Users\pasca\GithubRepositories\covadis---pdforge\OnderzoekTest.UnitTests\obj\Debug\net7.0\OnderzoekTest.UnitTests.pdb
 C:\Users\pasca\GithubRepositories\covadis---pdforge\OnderzoekTest.UnitTests\obj\Debug\net7.0\OnderzoekTest.UnitTests.genruntimeconfig.cache
 C:\Users\pasca\GithubRepositories\covadis---pdforge\OnderzoekTest.UnitTests\obj\Debug\net7.0\ref\OnderzoekTest.UnitTests.dll
+C:\Users\pasca\GithubRepositories\covadis---pdforge\OnderzoekTest.UnitTests\bin\Debug\net7.0\Castle.Core.dll
+C:\Users\pasca\GithubRepositories\covadis---pdforge\OnderzoekTest.UnitTests\bin\Debug\net7.0\NSubstitute.dll
+C:\Users\pasca\GithubRepositories\covadis---pdforge\OnderzoekTest.UnitTests\bin\Debug\net7.0\System.Diagnostics.EventLog.dll
+C:\Users\pasca\GithubRepositories\covadis---pdforge\OnderzoekTest.UnitTests\bin\Debug\net7.0\runtimes\win\lib\net6.0\System.Diagnostics.EventLog.Messages.dll
+C:\Users\pasca\GithubRepositories\covadis---pdforge\OnderzoekTest.UnitTests\bin\Debug\net7.0\runtimes\win\lib\net6.0\System.Diagnostics.EventLog.dll
