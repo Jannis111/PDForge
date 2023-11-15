@@ -1,3 +1,5 @@
+using PDForge.Document;
+
 namespace PDForge
 {
 	public class PDForge

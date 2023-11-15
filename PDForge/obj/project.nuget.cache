@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "JV3rjIoJ4Y7Aba5hIzagjDNERLS3yhXXcY63E/Pg6aSc3OA58FQ5//wKzQKhutUtb2WZH4Yxwe/2tJcLBj31PA==",
+  "dgSpecHash": "3eg8J04gHoBW89TyP+d0eN/wMYV/PDCNlhvCEUad0rwnEGrF8tLqE2b0sYX2ISJdmIfRFD0zx5btsqjD0ZpYtA==",
   "success": true,
-  "projectFilePath": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForge base\\PDForge.csproj",
+  "projectFilePath": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForge\\PDForge.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\pasca\\.nuget\\packages\\castle.core\\5.1.1\\castle.core.5.1.1.nupkg.sha512",
     "C:\\Users\\pasca\\.nuget\\packages\\microsoft.netcore.platforms\\1.1.0\\microsoft.netcore.platforms.1.1.0.nupkg.sha512",

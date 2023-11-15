@@ -1,12 +1,15 @@
+using PDForge.Document.Page;
+
 namespace PDForge.Document
 {
+
 	public interface IPDFBuilder
 	{
 		IPDFBuilder SetDocumentName(string name);
 
 		IPDFBuilder SetFilePath(string path);
 
-		IPDFBuilder AddPage(Action<Page> action);
+		IPDFBuilder AddPage(Action<IPageBuilder> action);
 
 		IPDFBuilder SetDimensions(int length, int width, Unit unit);
 

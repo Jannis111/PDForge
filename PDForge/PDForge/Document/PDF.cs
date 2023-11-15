@@ -30,7 +30,7 @@ namespace PDForge.Document
 			return null;
 		}
 
-		public IPDFBuilder AddPage(Action<Page> action)
+		public IPDFBuilder AddPage(Action<IPageBuilder> action)
 		{
 			return null;
 		}
