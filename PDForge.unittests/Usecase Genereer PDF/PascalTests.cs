@@ -1,5 +1,6 @@
 ﻿using FluentAssertions;
 using NUnit.Framework;
+using PDForge.Document;
 using PDForge.Document.Page;
 using SkiaSharp;
 
@@ -29,12 +30,12 @@ namespace PDForge.unittests.Usecase_Genereer_PDF
             var expectedResult = SKDocument.CreatePdf(expectedPath, expectedMeta);
 
             //Act
-            var result = PDForge
+            PDF result = (PDF)PDForge
                 .Create()
                 .SetDocumentName(name);
 
             //Assert
-            result.Should().BeEquivalentTo(expectedResult);
+            (result.document).Should().BeEquivalentTo(expectedResult);
         }
 
         [Test]
@@ -47,11 +48,11 @@ namespace PDForge.unittests.Usecase_Genereer_PDF
             var expectedResult = SKDocument.CreatePdf(expectedPath);
 
             //Act
-            var result = PDForge
+            var result = (PDF)PDForge
                 .Create();
 
             //Assert
-            result.Should().BeEquivalentTo(expectedResult);
+            (result.document).Should().BeEquivalentTo(expectedResult);
         }
 
         [Test]

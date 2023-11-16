@@ -12,7 +12,7 @@ namespace PDForge.Document
 
 		private string path;
 
-		private SKDocument document;
+		public SKDocument document { get; set; }
 
 		private IPageBuilder iPageBuilder;
 

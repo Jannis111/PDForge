@@ -4,7 +4,6 @@ namespace PDForge
 {
 	public class PDForge
 	{
-		private IPDFBuilder document;
 
 		private PDForge() { }
 
