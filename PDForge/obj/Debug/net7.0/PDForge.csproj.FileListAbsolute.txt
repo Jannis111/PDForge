@@ -10,3 +10,9 @@ C:\Users\pasca\GithubRepositories\PDForge\PDForge\obj\Debug\net7.0\PDForge.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge\obj\Debug\net7.0\refint\PDForge.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge\obj\Debug\net7.0\PDForge.pdb
 C:\Users\pasca\GithubRepositories\PDForge\PDForge\obj\Debug\net7.0\ref\PDForge.dll
+C:\Users\pasca\GithubRepositories\PDForge\PDForge\bin\Debug\net7.0\NUnit3.TestAdapter.dll
+C:\Users\pasca\GithubRepositories\PDForge\PDForge\bin\Debug\net7.0\NUnit3.TestAdapter.pdb
+C:\Users\pasca\GithubRepositories\PDForge\PDForge\bin\Debug\net7.0\nunit.engine.dll
+C:\Users\pasca\GithubRepositories\PDForge\PDForge\bin\Debug\net7.0\nunit.engine.api.dll
+C:\Users\pasca\GithubRepositories\PDForge\PDForge\bin\Debug\net7.0\nunit.engine.core.dll
+C:\Users\pasca\GithubRepositories\PDForge\PDForge\bin\Debug\net7.0\testcentric.engine.metadata.dll

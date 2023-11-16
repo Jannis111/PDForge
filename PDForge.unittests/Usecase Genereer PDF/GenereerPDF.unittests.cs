@@ -1,12 +1,24 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using NUnit.Framework;
+using PDForge;
+using SkiaSharp;
 
 namespace PDForge.unittests.Usecase_Genereer_PDF
 {
-    internal class GenereerPDF
+    public class GenereerPDF
     {
+
+        [Test]
+        [Author("Can, Jannis en Pascal")]
+        public void WhenCreateIsCalled_ThenReturnNewSKDocument()
+        {
+            var defaultname = "untitled";
+            var defaultPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, defaultname + ".pdf");
+
+            var expectedResult = SKDocument.CreatePdf(defaultPath);
+
+            var result = PDForge.Create();
+
+            Assert.AreEqual(expectedResult, result);
+        }
     }
 }

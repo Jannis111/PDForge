@@ -1,9 +1,13 @@
 {
   "version": 2,
-  "dgSpecHash": "NVwesPmaa5EAJz9eUdTDOCS2r9kPkhhs1U2PlIQC4CxY78gCFUhoHhBxKyLVWfsvY/tjwNUCgVwewHdTC2IVQg==",
+  "dgSpecHash": "KOboKRhmhPqGvSlFtfXmlRCnQo9JO0ljPgPAAOKgk6im++iCMYR2tmEu0uOyt7viFqMLX1GWs58X6XBTHqiwRA==",
   "success": true,
   "projectFilePath": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForge\\PDForge.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\pasca\\.nuget\\packages\\microsoft.netcore.platforms\\1.1.0\\microsoft.netcore.platforms.1.1.0.nupkg.sha512",
+    "C:\\Users\\pasca\\.nuget\\packages\\netstandard.library\\2.0.0\\netstandard.library.2.0.0.nupkg.sha512",
+    "C:\\Users\\pasca\\.nuget\\packages\\nunit\\3.14.0\\nunit.3.14.0.nupkg.sha512",
+    "C:\\Users\\pasca\\.nuget\\packages\\nunit3testadapter\\4.5.0\\nunit3testadapter.4.5.0.nupkg.sha512",
     "C:\\Users\\pasca\\.nuget\\packages\\skiasharp\\2.88.6\\skiasharp.2.88.6.nupkg.sha512",
     "C:\\Users\\pasca\\.nuget\\packages\\skiasharp.nativeassets.macos\\2.88.6\\skiasharp.nativeassets.macos.2.88.6.nupkg.sha512",
     "C:\\Users\\pasca\\.nuget\\packages\\skiasharp.nativeassets.win32\\2.88.6\\skiasharp.nativeassets.win32.2.88.6.nupkg.sha512"
