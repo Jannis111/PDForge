@@ -21,10 +21,11 @@ namespace PDForge.unittests.Usecase_Genereer_PDF
 
             //act
             var expectedResult = document.SetMargins(10, Unit.CM);
-            var result = PDForge.Create().SetMargins(10, Unit.CM);
+            var result = (PDF)PDForge.Create().SetMargins(10, Unit.CM);
 
             //assert
             Assert.AreEqual(expectedResult, result);
+            //verander naar: (result.document).Should().BeEquivalentTo(expectedResult);
         }
 
         [Test]
@@ -40,7 +41,7 @@ namespace PDForge.unittests.Usecase_Genereer_PDF
 
             //assert
             Assert.AreEqual(expectedSKRect, result.margin);
-
+            //verander naar: (result.margin).Should().BeEquivalentTo(expectedSKRect);
         }
 
     }
