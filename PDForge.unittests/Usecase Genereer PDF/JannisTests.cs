@@ -13,6 +13,7 @@ namespace PDForge.unittests.Usecase_Genereer_PDF
     {
         [Test]
         [Author("Jannis Geerts")]
+        [Description("Usecase stap 4: De ontwikkelaar geeft de marges van de pagina aan")]
         public void WhenSetMarginsIsCalled_ThenReturnSKDocumentWithGivenMargins()
         {
             //arrange
@@ -28,6 +29,7 @@ namespace PDForge.unittests.Usecase_Genereer_PDF
 
         [Test]
         [Author("Jannis Geerts")]
+        [Description("Usecase stap 4: De ontwikkelaar geeft geen marges aan bij de pagina")]
         public void WhenSetMarginsIsNotCalled_ThenReturnSKDocumentWithDefaultMargins()
         {
             //arrange
