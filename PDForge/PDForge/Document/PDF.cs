@@ -16,7 +16,7 @@ namespace PDForge.Document
 
 		private IPageBuilder iPageBuilder;
 
-		private SKRect margin;
+		public SKRect margin { get; set; }
 
 		public PDF()
 		{
