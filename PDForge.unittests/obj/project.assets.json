@@ -1368,19 +1368,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\jan22\\.nuget\\packages\\": {}
+    "C:\\Users\\pasca\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForge.unittests\\PDForge.unittests.csproj",
+      "projectUniqueName": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForge.unittests\\PDForge.unittests.csproj",
       "projectName": "PDForge.unittests",
-      "projectPath": "C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForge.unittests\\PDForge.unittests.csproj",
-      "packagesPath": "C:\\Users\\jan22\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForge.unittests\\obj\\",
+      "projectPath": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForge.unittests\\PDForge.unittests.csproj",
+      "packagesPath": "C:\\Users\\pasca\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForge.unittests\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\jan22\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\pasca\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -1394,8 +1394,8 @@
         "net7.0": {
           "targetAlias": "net7.0",
           "projectReferences": {
-            "C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForge\\PDForge.csproj": {
-              "projectPath": "C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForge\\PDForge.csproj"
+            "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForge\\PDForge.csproj": {
+              "projectPath": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForge\\PDForge.csproj"
             }
           }
         }

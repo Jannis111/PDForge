@@ -2,7 +2,6 @@ using NUnit.Framework;
 using PDForge;
 using SkiaSharp;
 using FluentAssertions;
-using System.ComponentModel;
 using PDForge.Document;
 using PDForge.Document.Page;
 
@@ -19,22 +18,23 @@ public class CanTests
         //Arrange
         var defaultname = "untitled";
         var defaultPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, defaultname + ".pdf");
-        var width = 500;
-        var height = 100;
+        var width = 500; //doe dit keer 72
+        var height = 100; //idem
         var expectedResult = SKDocument.CreatePdf(defaultPath)
             .BeginPage(width, height);
 
         //Act
-        var result = PDForge.Create()
-                            .SetDimensions(width, height, Unit.CM);
+        var result = (PDF)PDForge.Create()
+                            .SetDimensions(width, height, Unit.CM); //Verander unit naar INCH
         //Assert
-        Assert.AreEqual(expectedResult, result);
+        Assert.AreEqual(expectedResult, result); 
+        //verander naar: (result.document).Should().BeEquivalentTo(expectedResult);
 
     }
 
     [Test]
     [Author("Can")]
-    [Description("Alternatief scenario: Geef afmetingen aangegeven")]
+    [Description("Alternatief scenario: Geen afmetingen aangegeven")]
     public void WhenSetDimensionsIsNotCalled_ThenReturnSKDocumentWithDefaultDimensions()
     {
         //Arrange
@@ -46,10 +46,11 @@ public class CanTests
                                         .BeginPage((float)defaultWitdh, (float)defaultHeight);
 
         //Act
-        var result = PDForge.Create();
+        var result = (PDF)PDForge.Create();
 
         //Assert
         Assert.AreEqual(expectedResult, result);
+        //verander naar: (result.document).Should().BeEquivalentTo(expectedResult);
 
     }
 
@@ -61,17 +62,19 @@ public class CanTests
         //Arrange
         var defaultname = "untitled";
         var defaultPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, defaultname + ".pdf");
-        var width = 500;
-        var height = 100;
+        var width = 500; 
+        var height = 100; 
         var expectedResult = SKDocument.CreatePdf(defaultPath)
-                                        .BeginPage(width, height);
+                                        .BeginPage(width, height); //width*72, height*72
                                         
         //Act
-        var result = PDForge.Create()
-            .SetDimensions(width, height, Unit.CM)
-            .SetMargins(5, Unit.CM)
+        var result = (PDF)PDForge.Create()
+            .SetDimensions(width, height, Unit.CM) //Verander naar Unit.INCH
+            .SetMargins(5, Unit.CM) //haal deze line weg
             .AddPage((Action) => { });
 
+        //Assert
+        //(result.document).Should().BeEquivalentTo(expectedResult);
     }
 
     [Test]
@@ -95,6 +98,14 @@ public class CanTests
 
         //Assert
         Assert.Throws<Exception>(() => { });
+
+        //suggesties voor test te veranderen:
+        /*
+        Assert.Throws<Exception>(() => PDForge.Create()
+                   .SetDimensions(width, height, Unit.CM)
+                   .SetMargins(5, Unit.CM)
+                   .GeneratePDF());
+        */
     }
 
 }
