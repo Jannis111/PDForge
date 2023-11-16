@@ -40,14 +40,6 @@
         "net7.0": {
           "targetAlias": "net7.0",
           "dependencies": {
-            "NSubstitute": {
-              "target": "Package",
-              "version": "[5.1.0, )"
-            },
-            "NUnit": {
-              "target": "Package",
-              "version": "[3.14.0, )"
-            },
             "SkiaSharp": {
               "target": "Package",
               "version": "[2.88.6, )"
