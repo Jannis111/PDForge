@@ -1,27 +1,26 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForge.unittests\\PDForge.unittests.csproj": {}
+    "/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge.unittests/PDForge.unittests.csproj": {}
   },
   "projects": {
-    "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForge.unittests\\PDForge.unittests.csproj": {
+    "/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge.unittests/PDForge.unittests.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForge.unittests\\PDForge.unittests.csproj",
+        "projectUniqueName": "/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge.unittests/PDForge.unittests.csproj",
         "projectName": "PDForge.unittests",
-        "projectPath": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForge.unittests\\PDForge.unittests.csproj",
-        "packagesPath": "C:\\Users\\pasca\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForge.unittests\\obj\\",
+        "projectPath": "/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge.unittests/PDForge.unittests.csproj",
+        "packagesPath": "/Users/frejkeyser/.nuget/packages/",
+        "outputPath": "/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge.unittests/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
-          "C:\\Users\\pasca\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "/Users/frejkeyser/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net7.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "/usr/local/share/dotnet/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -47,6 +46,10 @@
             "NUnit": {
               "target": "Package",
               "version": "[3.14.0, )"
+            },
+            "SkiaSharp": {
+              "target": "Package",
+              "version": "[2.88.6, )"
             }
           },
           "imports": [
@@ -65,7 +68,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.403\\RuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/7.0.311/RuntimeIdentifierGraph.json"
         }
       }
     }

@@ -1,15 +1,18 @@
 {
   "version": 2,
-  "dgSpecHash": "ksT9dH3e/LishtYnwl7EvKsf1uny9mXRDmbB+77QuAevh1DziL82j3n4WJ056VvhSjlc5UGl2c+XBuUxZ2Yrdw==",
+  "dgSpecHash": "nswcq5lA6vh8GGTlXebpdwCyWovOzcGDrTan8OOPyLSy+xeQRNORyBvq3YhOElFTu5q1zOvk3y30b9jiuxRC2g==",
   "success": true,
-  "projectFilePath": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForge.unittests\\PDForge.unittests.csproj",
+  "projectFilePath": "/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge.unittests/PDForge.unittests.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\pasca\\.nuget\\packages\\castle.core\\5.1.1\\castle.core.5.1.1.nupkg.sha512",
-    "C:\\Users\\pasca\\.nuget\\packages\\microsoft.netcore.platforms\\1.1.0\\microsoft.netcore.platforms.1.1.0.nupkg.sha512",
-    "C:\\Users\\pasca\\.nuget\\packages\\netstandard.library\\2.0.0\\netstandard.library.2.0.0.nupkg.sha512",
-    "C:\\Users\\pasca\\.nuget\\packages\\nsubstitute\\5.1.0\\nsubstitute.5.1.0.nupkg.sha512",
-    "C:\\Users\\pasca\\.nuget\\packages\\nunit\\3.14.0\\nunit.3.14.0.nupkg.sha512",
-    "C:\\Users\\pasca\\.nuget\\packages\\system.diagnostics.eventlog\\6.0.0\\system.diagnostics.eventlog.6.0.0.nupkg.sha512"
+    "/Users/frejkeyser/.nuget/packages/castle.core/5.1.1/castle.core.5.1.1.nupkg.sha512",
+    "/Users/frejkeyser/.nuget/packages/microsoft.netcore.platforms/1.1.0/microsoft.netcore.platforms.1.1.0.nupkg.sha512",
+    "/Users/frejkeyser/.nuget/packages/netstandard.library/2.0.0/netstandard.library.2.0.0.nupkg.sha512",
+    "/Users/frejkeyser/.nuget/packages/nsubstitute/5.1.0/nsubstitute.5.1.0.nupkg.sha512",
+    "/Users/frejkeyser/.nuget/packages/nunit/3.14.0/nunit.3.14.0.nupkg.sha512",
+    "/Users/frejkeyser/.nuget/packages/skiasharp/2.88.6/skiasharp.2.88.6.nupkg.sha512",
+    "/Users/frejkeyser/.nuget/packages/skiasharp.nativeassets.macos/2.88.6/skiasharp.nativeassets.macos.2.88.6.nupkg.sha512",
+    "/Users/frejkeyser/.nuget/packages/skiasharp.nativeassets.win32/2.88.6/skiasharp.nativeassets.win32.2.88.6.nupkg.sha512",
+    "/Users/frejkeyser/.nuget/packages/system.diagnostics.eventlog/6.0.0/system.diagnostics.eventlog.6.0.0.nupkg.sha512"
   ],
   "logs": []
 }

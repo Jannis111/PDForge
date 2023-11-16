@@ -9,6 +9,13 @@
   <ItemGroup>
     <PackageReference Include="NSubstitute" Version="5.1.0" />
     <PackageReference Include="NUnit" Version="3.14.0" />
+    <PackageReference Include="SkiaSharp" Version="2.88.6" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Remove="Usecase Geneer PDF met tekst\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Usecase Geneer PDF met tekst\" />
+  </ItemGroup>
 </Project>
