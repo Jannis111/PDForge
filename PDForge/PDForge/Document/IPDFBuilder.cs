@@ -15,6 +15,8 @@ namespace PDForge.Document
 
 		IPDFBuilder GeneratePDF();
 
+		IPDFBuilder SetMargins(int margin, Unit unit);
+
 	}
 }
 

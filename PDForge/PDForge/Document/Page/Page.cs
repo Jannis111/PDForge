@@ -12,17 +12,7 @@ namespace PDForge.Document.Page
 
 		public Page(SKCanvas canvas)
 		{
-
-		}
-
-		public IPageBuilder SetMargins(int margin, Unit unit)
-		{
-			return null;
-		}
-
-		public IPageBuilder CalculateMargin(int margin, Unit unit)
-		{
-			return null;
+			this.page = canvas;
 		}
 
 	}

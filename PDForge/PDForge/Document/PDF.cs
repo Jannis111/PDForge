@@ -16,6 +16,8 @@ namespace PDForge.Document
 
 		private IPageBuilder iPageBuilder;
 
+		private SKRect margin;
+
 		public PDF()
 		{
 		}
@@ -45,5 +47,21 @@ namespace PDForge.Document
 			return null;
 		}
 
-	}
+        public IPDFBuilder SetMargins(int margin, Unit unit)
+        {
+			return null;
+        }
+
+		private float CalculateMargin(int margin, Unit unit)
+		{
+			//calculate margin to points (from SkiaSharp)
+			return (float)0;
+		}
+
+		private SKRect CalculateSKRect(float margin)
+		{
+			//Create SKRect object with calculated margins
+			return new SKRect(0, 0, 0, 0);
+		}
+    }
 }
