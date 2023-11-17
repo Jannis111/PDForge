@@ -1,4 +1,5 @@
-﻿using NUnit.Framework;
+﻿using FluentAssertions;
+using NUnit.Framework;
 using PDForge.Document;
 using SkiaSharp;
 using System;
@@ -24,13 +25,12 @@ namespace PDForge.unittests.Usecase_Genereer_PDF
             var result = (PDF)PDForge.Create().SetMargins(10, Unit.CM);
 
             //assert
-            Assert.AreEqual(expectedResult, result);
-            //verander naar: (result.document).Should().BeEquivalentTo(expectedResult);
+            (result.document).Should().BeEquivalentTo(expectedResult);
         }
 
         [Test]
         [Author("Jannis Geerts")]
-        [Description("Usecase stap 4: De ontwikkelaar geeft geen marges aan bij de pagina")]
+        [Description("Usecase stap 4a alternative flow: De ontwikkelaar geeft geen marges aan bij de pagina")]
         public void WhenSetMarginsIsNotCalled_ThenReturnSKDocumentWithDefaultMargins()
         {
             //arrange
@@ -40,8 +40,7 @@ namespace PDForge.unittests.Usecase_Genereer_PDF
             PDF result = (PDF)PDForge.Create();
 
             //assert
-            Assert.AreEqual(expectedSKRect, result.margin);
-            //verander naar: (result.margin).Should().BeEquivalentTo(expectedSKRect);
+            (result.margin).Should().BeEquivalentTo(expectedSKRect);
         }
 
     }
