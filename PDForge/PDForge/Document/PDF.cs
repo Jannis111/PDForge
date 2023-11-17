@@ -13,7 +13,7 @@ namespace PDForge.Document
 
         public float height = 941.68f;
 
-        private string path = AppDomain.CurrentDomain.BaseDirectory;
+        public string path { get; set; } = AppDomain.CurrentDomain.BaseDirectory;
 
         public SKDocument document { get; set; }
 

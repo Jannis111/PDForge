@@ -56,26 +56,18 @@ namespace PDForge.unittests.Usecase_Genereer_PDF
             File.Delete(expectedPath);
         }
 
+    
+        
         [Test]
         [Author("Pascal")]
         [Description("Usecase alternatief scenario stap 2a: Ontwikkelaar geeft geen naam aan voor het bestand")]
         public void WhenSetDocumentNameIsNotCalled_ThenReturnSKDocumentWithDefaultName()
         {
-            //Arrange
-            var expectedPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, defaultname + ".pdf");
-
+            //Arange
+            var expectedPath = AppDomain.CurrentDomain.BaseDirectory;
             //Act
-            var result = (PDF)PDForge
-                .Create();
-
-            //Assert
-            Boolean exists = System.IO.File.Exists(expectedPath);
-            if (exists)
-            {
-                result.document.Dispose();
-                File.Delete(expectedPath);
-                Assert.IsTrue(exists);
-            }
+            var result = (PDF)PDForge.Create();
+            Assert.AreEqual(result.path,  expectedPath);
         }
 
         [Test]
