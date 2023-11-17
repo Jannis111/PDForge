@@ -11,11 +11,11 @@ namespace PDForge.Document
 
 		IPDFBuilder AddPage(Action<IPageBuilder> action);
 
-		IPDFBuilder SetDimensions(int length, int width, Unit unit);
+		IPDFBuilder SetDimensions(float length, float width, Unit unit);
 
 		IPDFBuilder GeneratePDF();
 
-		IPDFBuilder SetMargins(int margin, Unit unit);
+		IPDFBuilder SetMargins(float margin, Unit unit);
 
 	}
 }

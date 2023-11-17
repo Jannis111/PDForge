@@ -6,13 +6,11 @@ namespace PDForge.Document.Page
 	{
 		private int number;
 
-		private int margin;
-
 		private SKCanvas page;
 
-		public Page(SKCanvas canvas)
+		public Page(SKCanvas page)
 		{
-			this.page = canvas;
+			this.page = page;
 		}
 
 	}

@@ -1,14 +1,15 @@
+using PDForge.Document.Page;
+using SkiaSharp;
+
 namespace PDForge.Document
 {
-    using global::PDForge.Document.Page;
-    using SkiaSharp;
-	public class PDF : IPDFBuilder
+    public class PDF : IPDFBuilder
 	{
 		private int nPages;
 
-		private int width;
+		private float width;
 
-		private int height;
+		private float height;
 
 		private string path;
 
@@ -16,7 +17,7 @@ namespace PDForge.Document
 
 		private IPageBuilder iPageBuilder;
 
-		public SKRect margin { get; set; }
+		public SKRect margin { get; set; } = new SKRect(72, 72, (float)523.44, (float)523.44);
 
 		public PDF()
 		{
@@ -34,10 +35,14 @@ namespace PDForge.Document
 
 		public IPDFBuilder AddPage(Action<IPageBuilder> action)
 		{
-			return null;
+			var page = document.BeginPage(width, height, margin);
+			var pageBuilder = new Page.Page(page);
+			action(pageBuilder);
+			document.EndPage();
+			return this;
 		}
 
-		public IPDFBuilder SetDimensions(int length, int width, Unit unit)
+		public IPDFBuilder SetDimensions(float length, float width, Unit unit)
 		{
 			return null;
 		}
@@ -47,21 +52,33 @@ namespace PDForge.Document
 			return null;
 		}
 
-        public IPDFBuilder SetMargins(int margin, Unit unit)
+        public IPDFBuilder SetMargins(float margin, Unit unit)
         {
-			return null;
+			var marginInPoints = CalculateMargin(margin, unit);
+			this.margin = CalculateSKRect(marginInPoints);
+			return this;
         }
 
-		private float CalculateMargin(int margin, Unit unit)
+		private float CalculateMargin(float margin, Unit unit)
 		{
-			//calculate margin to points (from SkiaSharp)
-			return (float)0;
-		}
+			switch (unit)
+			{
+				case Unit.CM:
+					return margin* 28.3464566929f;
+				case Unit.INCH:
+					return margin*72;
+			}
+			return 0;
+        }
 
-		private SKRect CalculateSKRect(float margin)
+		private SKRect CalculateSKRect(float marginInPoints)
 		{
-			//Create SKRect object with calculated margins
-			return new SKRect(0, 0, 0, 0);
+			var leftX = marginInPoints;
+			var leftY = marginInPoints;
+			var rightX = width - marginInPoints;
+			var rightY = height - marginInPoints;
+
+			return new SKRect(leftX, leftY, rightX, rightY);
 		}
     }
 }
