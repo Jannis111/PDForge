@@ -22,10 +22,10 @@ namespace PDForge.unittests.Usecase_Genereer_PDF
             var expectedResult = SKDocument.CreatePdf(defaultPath);
 
             //Act
-            var result = PDForge.Create();
+            var result = (PDF)PDForge.Create();
 
             //Assert
-            Assert.AreEqual(expectedResult, result);
+            (result.document).Should().BeEquivalentTo(expectedResult);
         }
 
 
