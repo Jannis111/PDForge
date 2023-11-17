@@ -12,16 +12,31 @@ namespace PDForge.Elements
 
 		private int weight;
 
-		private int styling;
+		private SKPaint styling;
 
 		private int size;
 
-        public object? GetStyling()
+        public Text()
+        {
+            this.styling = new SKPaint();
+        }
+
+        public SKPaint GetStyling()
+        {
+            return styling;
+        }
+
+        public void SetAlignment(SKTextAlign left)
         {
             throw new NotImplementedException();
         }
 
-        public void SetAlignment(SKTextAlign left)
+        public void SetFont(SKTypeface font)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void SetTextSize(int v)
         {
             throw new NotImplementedException();
         }
