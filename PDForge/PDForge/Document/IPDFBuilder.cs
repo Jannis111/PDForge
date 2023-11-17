@@ -13,7 +13,7 @@ namespace PDForge.Document
 
 		IPDFBuilder SetDimensions(float length, float width, Unit unit);
 
-		IPDFBuilder GeneratePDF();
+		void GeneratePDF();
 
 		IPDFBuilder SetMargins(float margin, Unit unit);
 

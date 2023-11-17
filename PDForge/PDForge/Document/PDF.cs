@@ -12,11 +12,9 @@ namespace PDForge.Document
 
 		private float height;
 
-		private string path;
+		private string path = AppDomain.CurrentDomain.BaseDirectory;
 
-		public SKDocument document { get; set; }
-
-		private IPageBuilder iPageBuilder;
+        public SKDocument document { get; set; }
 
 		public SKRect margin { get; set; } = new SKRect(72, 72, (float)523.44, (float)523.44);
 
@@ -31,7 +29,8 @@ namespace PDForge.Document
 
 		public IPDFBuilder SetFilePath(string path)
 		{
-			return null;
+			this.path = path;
+			return this;
 		}
 
 		public IPDFBuilder AddPage(Action<IPageBuilder> action)
