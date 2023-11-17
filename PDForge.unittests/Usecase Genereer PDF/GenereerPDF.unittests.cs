@@ -22,10 +22,10 @@ namespace PDForge.unittests.Usecase_Genereer_PDF
             var expectedResult = SKDocument.CreatePdf(defaultPath);
 
             //Act
-            var result = (PDF)PDForge.Create();
+            var result = ((PDF)PDForge.Create()).document;
 
             //Assert
-            (result.document).Should().BeEquivalentTo(expectedResult);
+            (result).Should().BeEquivalentTo(expectedResult);
         }
 
 
@@ -151,10 +151,11 @@ namespace PDForge.unittests.Usecase_Genereer_PDF
         {
             //Arrange
             var defaultPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, defaultname + ".pdf");
-            var width = 500 * 72;
-            var height = 100 * 72;
-            var expectedResult = SKDocument.CreatePdf(defaultPath)
-                                            .BeginPage(width, height);
+            var width = 500;
+            var height = 100;
+            SKDocument expectedResult = SKDocument.CreatePdf(defaultPath);
+            expectedResult.BeginPage(width * 72, height * 72);
+            expectedResult.EndPage();                     
 
             //Act
             var result = (PDF)PDForge.Create()
