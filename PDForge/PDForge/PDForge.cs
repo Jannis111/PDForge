@@ -9,7 +9,9 @@ namespace PDForge
 
 		public static IPDFBuilder Create()
 		{
-			return null;
+			var document = new PDF();
+
+			return document;
 		}
 
 	}

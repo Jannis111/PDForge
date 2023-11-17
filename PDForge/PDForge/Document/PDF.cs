@@ -20,11 +20,18 @@ namespace PDForge.Document
 
 		public PDF()
 		{
+			document = SKDocument.CreatePdf(Path.Combine(path, "untitled.pdf"));
+			
 		}
 
 		public IPDFBuilder SetDocumentName(string name)
 		{
-			return null;
+			SKDocumentPdfMetadata metadata = new SKDocumentPdfMetadata();
+			metadata.Title = name;
+			metadata.Creation = DateTime.Now;
+			this.document = SKDocument.CreatePdf(Path.Combine(path,name+".pdf"),metadata);
+
+			return this;
 		}
 
 		public IPDFBuilder SetFilePath(string path)
