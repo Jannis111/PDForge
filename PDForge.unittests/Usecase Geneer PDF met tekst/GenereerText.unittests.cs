@@ -21,7 +21,7 @@ namespace PDForge.unittests
         }
 
         [Test]
-        public void WehnSetTextSizeIsCalledOnText_ThenTextSizeIsUpdated()
+        public void WheSetTextSizeIsCalledOnText_ThenTextSizeIsUpdated()
         {
             // Act
             text.SetTextSize(24);
@@ -30,7 +30,7 @@ namespace PDForge.unittests
         }
 
         [Test]
-        public void whenSetFontIsCalledOnText_ThenFontIsUpdated()
+        public void WhenSetFontIsCalledOnText_ThenFontIsUpdated()
         {
             // Arrange
             var font = SKTypeface.FromFamilyName("Arial");
