@@ -1,8 +1,8 @@
+using PDForge.Document.Components;
+using SkiaSharp;
+
 namespace PDForge.Document.Page
 {
-    using global::PDForge.Document.Components;
-    using PDForge.Document.Components;
-    using SkiaSharp;
 
 	public class Page : IPageBuilder
 	{

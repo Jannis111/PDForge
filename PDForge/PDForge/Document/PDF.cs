@@ -1,16 +1,17 @@
 using PDForge.Document.Page;
 using SkiaSharp;
 using System.ComponentModel.DataAnnotations;
+using System.IO;
 
 namespace PDForge.Document
 {
     public class PDF : IPDFBuilder
 	{
-		private int nPages;
+		private int nPages = 0;
 
-		private float width = 595.44f;
+		public float width = 595.44f;
 
-        private float height = 941.68f;
+        public float height = 941.68f;
 
         private string path = AppDomain.CurrentDomain.BaseDirectory;
 
@@ -20,8 +21,7 @@ namespace PDForge.Document
 
 		public PDF()
 		{
-			document = SKDocument.CreatePdf(Path.Combine(path, "untitled.pdf"));
-			
+            document = SKDocument.CreatePdf(Path.Combine(path, "untitled.pdf"));
 		}
 
 		public IPDFBuilder SetDocumentName(string name)
@@ -29,7 +29,16 @@ namespace PDForge.Document
 			SKDocumentPdfMetadata metadata = new SKDocumentPdfMetadata();
 			metadata.Title = name;
 			metadata.Creation = DateTime.Now;
-			this.document = SKDocument.CreatePdf(Path.Combine(path,name+".pdf"),metadata);
+
+            document.Close();
+			document.Dispose();
+            File.Delete(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "untitled.pdf"));
+
+            if (System.IO.Path.Exists(Path.Combine(path, name + ".pdf")))
+            {
+				throw new IOException($"File already exists for filepath: {Path.Combine(path, name + ".pdf")}");
+            }
+            this.document = SKDocument.CreatePdf(Path.Combine(path,name+".pdf"),metadata);
 
 			return this;
 		}
@@ -46,6 +55,7 @@ namespace PDForge.Document
 			var pageBuilder = new Page.Page(page);
 			action(pageBuilder);
 			document.EndPage();
+			nPages++;
 			return this;
 		}
 
@@ -67,6 +77,10 @@ namespace PDForge.Document
 
 		public void GeneratePDF()
 		{
+			if (nPages == 0)
+			{
+				throw new InvalidOperationException("No pages added to document");
+			}
             var directory = System.IO.Path.GetDirectoryName(path);
             if (!(System.IO.Directory.Exists(directory)))
             {
