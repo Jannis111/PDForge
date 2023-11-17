@@ -8,11 +8,11 @@ namespace PDForge.Document
 	{
 		private int nPages;
 
-		private float width;
+		private float width = 595.44f;
 
-		private float height;
+        private float height = 941.68f;
 
-		private string path = AppDomain.CurrentDomain.BaseDirectory;
+        private string path = AppDomain.CurrentDomain.BaseDirectory;
 
         public SKDocument document { get; set; }
 
