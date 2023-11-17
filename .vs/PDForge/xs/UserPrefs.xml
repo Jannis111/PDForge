@@ -1,0 +1,29 @@
+﻿<Properties>
+  <MonoDevelop.Ide.DebuggingService.PinnedWatches />
+  <MonoDevelop.Ide.Workbench ActiveDocument="PDForge.unittests/Usecase Geneer PDF met tekst/GenereerText.unittests.cs">
+    <Files>
+      <File FileName="PDForge.unittests/Usecase Genereer PDF/GenereerPDF.unittests.cs" />
+      <File FileName="PDForge/PDForge/Elements/Text.cs" />
+      <File FileName="PDForge.unittests/Usecase Geneer PDF met tekst/GenereerText.unittests.cs" Line="10" Column="6" />
+    </Files>
+    <Pads>
+      <Pad Id="ProjectPad">
+        <State name="__root__">
+          <Node name="PDForge" expanded="True">
+            <Node name="PDForge.unittests">
+              <Node name="Usecase Geneer PDF met tekst" expanded="True" />
+              <Node name="Usecase Genereer PDF" expanded="True">
+                <Node name="GenereerPDF.unittests.cs" selected="True" />
+              </Node>
+            </Node>
+          </Node>
+        </State>
+      </Pad>
+    </Pads>
+  </MonoDevelop.Ide.Workbench>
+  <MonoDevelop.Ide.Workspace ActiveConfiguration="Debug" />
+  <MultiItemStartupConfigurations />
+  <MonoDevelop.Ide.DebuggingService.Breakpoints>
+    <BreakpointStore />
+  </MonoDevelop.Ide.DebuggingService.Breakpoints>
+</Properties>

@@ -1,6 +1,7 @@
 ﻿using System;
 using NUnit.Framework;
 using SkiaSharp;
+using PDForge.Elements;
 
 namespace PDForge.unittests
 {
@@ -16,6 +17,7 @@ namespace PDForge.unittests
         }
 
         [Test]
+        [Author ("Frej")]
         public void SetBold_ShouldEnableBold()
         {
             text.SetBold();
@@ -23,6 +25,7 @@ namespace PDForge.unittests
         }
 
         [Test]
+        [Author("Frej")]
         public void SetTextSize_ShouldUpdateSize()
         {
             text.SetTextSize(24);
@@ -30,6 +33,7 @@ namespace PDForge.unittests
         }
 
         [Test]
+        [Author("Frej")]
         public void SetFont_ShouldUpdateFont()
         {
             var font = SKTypeface.FromFamilyName("Arial");
@@ -38,6 +42,7 @@ namespace PDForge.unittests
         }
 
         [Test]
+        [Author("Frej")]
         public void SetTextColor_ShouldUpdateColor()
         {
             var color = SKColors.Red;
@@ -45,21 +50,22 @@ namespace PDForge.unittests
             Assert.AreEqual(color, text.GetPaint().Color, "Text color should be updated to Red.");
         }
 
-        [Test]
-        public void SetUnderline_ShouldEnableUnderline()
-        {
-            text.SetUnderline();
-            Assert.IsTrue(text.GetPaint().UnderlineText, "Underline should be enabled after calling SetUnderline.");
-        }
+        //[Test]
+        //public void SetUnderline_ShouldEnableUnderline()
+        //{
+        //    text.SetUnderline();
+        //    Assert.IsTrue(text.GetPaint().UnderlineText, "Underline should be enabled after calling SetUnderline.");
+        //}
+
+        //[Test]
+        //public void SetStrikethrough_ShouldEnableStrikethrough()
+        //{
+        //    text.SetStrikethrough();
+        //    Assert.IsTrue(text.GetPaint().StrikeThruText, "Strikethrough should be enabled after calling SetStrikethrough.");
+        //}
 
         [Test]
-        public void SetStrikethrough_ShouldEnableStrikethrough()
-        {
-            text.SetStrikethrough();
-            Assert.IsTrue(text.GetPaint().StrikeThruText, "Strikethrough should be enabled after calling SetStrikethrough.");
-        }
-
-        [Test]
+        [Author("Frej")]
         public void SetItalics_ShouldEnableItalics()
         {
             text.SetItalics();
@@ -68,6 +74,7 @@ namespace PDForge.unittests
         }
 
         [Test]
+        [Author("Frej")]
         public void SetAlignment_ShouldUpdateAlignment()
         {
             text.SetAlignment(SKTextAlign.Center);

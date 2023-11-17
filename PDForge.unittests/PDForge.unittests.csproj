@@ -18,4 +18,7 @@
   <ItemGroup>
     <Folder Include="Usecase Geneer PDF met tekst\" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\PDForge\PDForge.csproj" />
+  </ItemGroup>
 </Project>
