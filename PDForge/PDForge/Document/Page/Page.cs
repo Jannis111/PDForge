@@ -1,6 +1,8 @@
 namespace PDForge.Document.Page
 {
-	using SkiaSharp;
+    using global::PDForge.Document.Components;
+    using PDForge.Document.Components;
+    using SkiaSharp;
 
 	public class Page : IPageBuilder
 	{
@@ -8,8 +10,11 @@ namespace PDForge.Document.Page
 
 		private SKCanvas page;
 
+		private Background background = new Background();
+
 		public Page(SKCanvas page)
 		{
+			page.Clear(background.color);
 			this.page = page;
 		}
 
