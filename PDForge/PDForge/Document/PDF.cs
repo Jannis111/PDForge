@@ -1,5 +1,6 @@
 using PDForge.Document.Page;
 using SkiaSharp;
+using System.ComponentModel.DataAnnotations;
 
 namespace PDForge.Document
 {
@@ -42,15 +43,31 @@ namespace PDForge.Document
 			return this;
 		}
 
-		public IPDFBuilder SetDimensions(float length, float width, Unit unit)
+		public IPDFBuilder SetDimensions(float width, float height, Unit unit)
 		{
-			return null;
+			switch (unit)
+			{
+				case Unit.CM:
+					this.width = width * 28.3464566929f;
+					this.height = height * 28.3464566929f;
+					break;
+                case Unit.INCH:
+                    this.width = width * 72;
+                    this.height = height * 72;
+					break;
+            }
+			return this;
 		}
 
-		public IPDFBuilder GeneratePDF()
+		public void GeneratePDF()
 		{
-			return null;
-		}
+            var directory = System.IO.Path.GetDirectoryName(path);
+            if (!(System.IO.Directory.Exists(directory)))
+            {
+                throw new System.IO.DirectoryNotFoundException($"Directory not found:{directory}");
+            }
+            document.Close();
+        }
 
         public IPDFBuilder SetMargins(float margin, Unit unit)
         {
