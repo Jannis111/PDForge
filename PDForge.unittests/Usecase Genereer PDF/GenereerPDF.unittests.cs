@@ -13,7 +13,7 @@ namespace PDForge.unittests.Usecase_Genereer_PDF
 
         [Test]
         [Author("Can, Jannis en Pascal")]
-        [Description("Usecase stap 1: De ontwikkelaar geeft aan een PDF bestand te willen genereren")]
+        [Description("Usecase stap 1: De ontwikkelaar geeft aan een PDF bestand te willen creeëren")]
         public void WhenCreateIsCalled_ThenReturnNewSKDocument()
         {
             //Arrange
