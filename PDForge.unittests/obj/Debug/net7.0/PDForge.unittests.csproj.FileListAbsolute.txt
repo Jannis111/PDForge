@@ -1,0 +1,15 @@
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge.unittests/bin/Debug/net7.0/PDForge.unittests.deps.json
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge.unittests/bin/Debug/net7.0/PDForge.unittests.dll
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge.unittests/bin/Debug/net7.0/PDForge.unittests.pdb
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge.unittests/bin/Debug/net7.0/PDForge.dll
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge.unittests/bin/Debug/net7.0/PDForge.pdb
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge.unittests/obj/Debug/net7.0/PDForge.unittests.csproj.AssemblyReference.cache
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge.unittests/obj/Debug/net7.0/PDForge.unittests.GeneratedMSBuildEditorConfig.editorconfig
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge.unittests/obj/Debug/net7.0/PDForge.unittests.AssemblyInfoInputs.cache
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge.unittests/obj/Debug/net7.0/PDForge.unittests.AssemblyInfo.cs
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge.unittests/obj/Debug/net7.0/PDForge.unittests.csproj.CoreCompileInputs.cache
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge.unittests/obj/Debug/net7.0/PDForge.unittests.csproj.CopyComplete
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge.unittests/obj/Debug/net7.0/PDForge.unittests.dll
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge.unittests/obj/Debug/net7.0/refint/PDForge.unittests.dll
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge.unittests/obj/Debug/net7.0/PDForge.unittests.pdb
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge.unittests/obj/Debug/net7.0/ref/PDForge.unittests.dll

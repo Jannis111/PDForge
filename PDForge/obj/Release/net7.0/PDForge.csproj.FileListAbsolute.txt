@@ -1,0 +1,12 @@
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge/bin/Release/net7.0/PDForge.deps.json
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge/bin/Release/net7.0/PDForge.dll
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge/bin/Release/net7.0/PDForge.pdb
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge/obj/Release/net7.0/PDForge.csproj.AssemblyReference.cache
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge/obj/Release/net7.0/PDForge.GeneratedMSBuildEditorConfig.editorconfig
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge/obj/Release/net7.0/PDForge.AssemblyInfoInputs.cache
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge/obj/Release/net7.0/PDForge.AssemblyInfo.cs
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge/obj/Release/net7.0/PDForge.csproj.CoreCompileInputs.cache
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge/obj/Release/net7.0/PDForge.dll
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge/obj/Release/net7.0/refint/PDForge.dll
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge/obj/Release/net7.0/PDForge.pdb
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge/obj/Release/net7.0/ref/PDForge.dll
