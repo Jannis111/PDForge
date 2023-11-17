@@ -1,11 +1,16 @@
 ﻿using System;
 using NUnit.Framework;
 using SkiaSharp;
+using PDForge;
+using PDForge.Document.Page;
+using PDForge.Document;
+using FluentAssertions;
+
 
 namespace PDForge.unittests
 {
     [TestFixture]
-    public class GenereerText
+    public class GenerateText
     {
         private Text text;
 
@@ -16,64 +21,80 @@ namespace PDForge.unittests
         }
 
         [Test]
-        public void SetBold_ShouldEnableBold()
+        public void WehnSetTextSizeIsCalledOnText_ThenTextSizeIsUpdated()
         {
-            text.SetBold();
-            Assert.IsTrue(text.GetPaint().FakeBoldText, "Bold should be enabled after calling SetBold.");
-        }
-
-        [Test]
-        public void SetTextSize_ShouldUpdateSize()
-        {
+            // Act
             text.SetTextSize(24);
-            Assert.AreEqual(24, text.GetPaint().TextSize, "Text size should be updated to 24.");
+            // Assert
+            Assert.AreEqual(24, text.GetPaint().TextSize);
         }
 
         [Test]
-        public void SetFont_ShouldUpdateFont()
+        public void whenSetFontIsCalledOnText_ThenFontIsUpdated()
         {
+            // Arrange
             var font = SKTypeface.FromFamilyName("Arial");
+            // Act
             text.SetFont(font);
-            Assert.AreEqual(font, text.GetPaint().Typeface, "Font should be updated to Arial.");
+            // Assert
+            Assert.AreEqual(font, text.GetPaint().Typeface);
         }
 
         [Test]
-        public void SetTextColor_ShouldUpdateColor()
+        public void WhenSetTextColorIsCalledOnText_ThenTextColorIsUpdated()
         {
+            // Arrange
             var color = SKColors.Red;
+            // Act
             text.SetTextColor(color);
-            Assert.AreEqual(color, text.GetPaint().Color, "Text color should be updated to Red.");
+            // Assert
+            Assert.AreEqual(color, text.GetPaint().Color);
         }
 
         [Test]
-        public void SetUnderline_ShouldEnableUnderline()
-        {
-            text.SetUnderline();
-            Assert.IsTrue(text.GetPaint().UnderlineText, "Underline should be enabled after calling SetUnderline.");
-        }
-
-        [Test]
-        public void SetStrikethrough_ShouldEnableStrikethrough()
-        {
-            text.SetStrikethrough();
-            Assert.IsTrue(text.GetPaint().StrikeThruText, "Strikethrough should be enabled after calling SetStrikethrough.");
-        }
-
-        [Test]
-        public void SetItalics_ShouldEnableItalics()
-        {
-            text.SetItalics();
-            // Assuming a mechanism to verify italic setting, as SKPaint doesn't have a direct italic flag
-            // This might involve checking the SKTypeface style
-        }
-
-        [Test]
-        public void SetAlignment_ShouldUpdateAlignment()
+        public void WhenSetAlignmentIsCalledOnText_ThenAlignmentIsUpdated()
         {
             text.SetAlignment(SKTextAlign.Center);
             Assert.AreEqual(SKTextAlign.Center, text.GetPaint().TextAlign, "Text alignment should be updated to Center.");
         }
+        
+        // the tests below probably don't work, as afaik you can't ask whether text is bold, etc.
+
+        [Test]
+        public void WhenSetBoldIsCalledOnText_ThenTextIsSetToBold()
+        {
+            // Act
+            text.SetBold();
+            // Assert
+            Assert.IsTrue(text.GetPaint().FakeBoldText);
+        }
+
+        [Test]
+        public void WhenSetUnderlineIsCalledOnText_ThenTextIsSetToUnderline()
+        {
+            // Act
+            text.SetUnderline();
+            // Assert
+            Assert.IsTrue(text.GetPaint().UnderlineText);
+        }
+
+        [Test]
+        public void WhenSetStrikethroughIsCalledOnText_ThenTextIsSetToStrikethrough()
+        {
+            // Act
+            text.SetStrikethrough();
+            // Assert
+            Assert.IsTrue(text.GetPaint().StrikeThruText);
+        }
+
+        [Test]
+        public void WhenSetItalicsIsCalledOnText_ThenTextIsSetToItalics()
+        {
+            // Act
+            text.SetItalics();
+            // Assert
+            //?
+        }
     }
 
 }
-
