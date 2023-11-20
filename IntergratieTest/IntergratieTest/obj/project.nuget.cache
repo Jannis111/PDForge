@@ -1,0 +1,12 @@
+{
+  "version": 2,
+  "dgSpecHash": "Wr7GXCQlC67pe/rSZAuvvFBftpzBY3FbxqPciEKP70rxFARrkN5G21RtV8zRzD4fined7ONFVlb9028mmKJZrg==",
+  "success": true,
+  "projectFilePath": "C:\\Users\\zeyne\\source\\repos\\IntergratieTest\\IntergratieTest\\IntergratieTest.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\zeyne\\.nuget\\packages\\skiasharp\\2.88.6\\skiasharp.2.88.6.nupkg.sha512",
+    "C:\\Users\\zeyne\\.nuget\\packages\\skiasharp.nativeassets.macos\\2.88.6\\skiasharp.nativeassets.macos.2.88.6.nupkg.sha512",
+    "C:\\Users\\zeyne\\.nuget\\packages\\skiasharp.nativeassets.win32\\2.88.6\\skiasharp.nativeassets.win32.2.88.6.nupkg.sha512"
+  ],
+  "logs": []
+}
