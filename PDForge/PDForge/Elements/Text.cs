@@ -6,15 +6,7 @@ namespace PDForge.Elements
 
     public class Text : Element
 	{
-		private int font;
-
-		private Color color;
-
-		private int weight;
-
 		private SKPaint styling;
-
-		private int size;
 
         public Text()
         {
@@ -31,12 +23,37 @@ namespace PDForge.Elements
             throw new NotImplementedException();
         }
 
+        public void SetBold()
+        {
+            throw new NotImplementedException();
+        }
+
         public void SetFont(SKTypeface font)
         {
             throw new NotImplementedException();
         }
 
+        public void SetItalics()
+        {
+            throw new NotImplementedException();
+        }
+
+        public void SetStrikethrough()
+        {
+            throw new NotImplementedException();
+        }
+
+        public void SetTextColor(SKColor color)
+        {
+            throw new NotImplementedException();
+        }
+
         public void SetTextSize(int v)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void SetUnderline()
         {
             throw new NotImplementedException();
         }
