@@ -32,7 +32,7 @@ namespace PDForge.unittests.Usecaseteksttoevoegen
             text.SetAlignment(SKTextAlign.Left);
 
             //assert
-            Assert.AreEqual(text.GetStyling().TextAlign, expectedResult.TextAlign);
+            Assert.AreEqual(text.Styling.TextAlign, expectedResult.TextAlign);
         }
 
         [Test]
@@ -44,7 +44,7 @@ namespace PDForge.unittests.Usecaseteksttoevoegen
 
             // Act
             text.SetFont(font);
-            var result = text.GetStyling().Typeface;
+            var result = text.Styling.Typeface;
 
             // Assert
             Assert.AreEqual(result, font);
@@ -63,7 +63,7 @@ namespace PDForge.unittests.Usecaseteksttoevoegen
             text.SetTextSize(12);
 
             // Assert
-            Assert.AreEqual(text.GetStyling().TextSize, expectedResult.TextSize);
+            Assert.AreEqual(text.Styling.TextSize, expectedResult.TextSize);
         }
 
 
@@ -77,7 +77,7 @@ namespace PDForge.unittests.Usecaseteksttoevoegen
             text.SetBold();
 
             // Assert
-            Assert.IsTrue(text.GetStyling().Typeface.IsBold);
+            Assert.IsTrue(text.Styling.Typeface.IsBold);
         }
 
 
@@ -93,7 +93,7 @@ namespace PDForge.unittests.Usecaseteksttoevoegen
             text.SetTextColor(color);
 
             // Assert
-            Assert.AreEqual(color, text.GetStyling().Color);
+            Assert.AreEqual(color, text.Styling.Color);
         }
 
 
@@ -107,7 +107,7 @@ namespace PDForge.unittests.Usecaseteksttoevoegen
             text.SetUnderline();
 
             // Assert
-            Assert.IsNotNull(text.GetStyling().FontMetrics.UnderlinePosition);
+            Assert.IsNotNull(text.Styling.FontMetrics.UnderlinePosition);
         }
 
 
@@ -121,7 +121,7 @@ namespace PDForge.unittests.Usecaseteksttoevoegen
             text.SetStrikethrough();
 
             // Assert
-            Assert.IsNotNull(text.GetStyling().FontMetrics.StrikeoutPosition);
+            Assert.IsNotNull(text.Styling.FontMetrics.StrikeoutPosition);
         }
 
 
@@ -135,7 +135,7 @@ namespace PDForge.unittests.Usecaseteksttoevoegen
             text.SetItalics();
 
             // Assert
-            Assert.IsTrue(text.GetStyling().Typeface.IsItalic);
+            Assert.IsTrue(text.Styling.Typeface.IsItalic);
         }
 
     }

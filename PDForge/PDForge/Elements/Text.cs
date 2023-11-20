@@ -4,7 +4,7 @@ namespace PDForge.Elements
     using System.Drawing;
     using SkiaSharp;
 
-    public class Text : Element
+    public class Text : ITextBuilder
 	{
 		private SKPaint styling;
 
@@ -13,49 +13,51 @@ namespace PDForge.Elements
             this.styling = new SKPaint();
         }
 
-        public SKPaint GetStyling()
+        public SKPaint Styling => styling;
+
+
+        public ITextBuilder SetAlignment(SKTextAlign sKTextAlign)
         {
-            return styling;
+            styling.TextAlign = sKTextAlign;
+            return this;
         }
 
-        public void SetAlignment(SKTextAlign left)
+        public ITextBuilder SetBold()
         {
-            throw new NotImplementedException();
+            styling.FakeBoldText = true;
+            return this;
         }
 
-        public void SetBold()
+        public ITextBuilder SetFont(string font)
         {
-            throw new NotImplementedException();
+            var fontFamily = SKTypeface.FromFamilyName(font);
+            styling.Typeface = fontFamily;
+            return this;
         }
 
-        public void SetFont(SKTypeface font)
+        public ITextBuilder SetItalics()
         {
-            throw new NotImplementedException();
+            return this;
         }
 
-        public void SetItalics()
+        public ITextBuilder SetStrikethrough()
         {
-            throw new NotImplementedException();
+            return this;
         }
 
-        public void SetStrikethrough()
+        public ITextBuilder SetTextColor(SKColor color)
         {
-            throw new NotImplementedException();
+            return this;
         }
 
-        public void SetTextColor(SKColor color)
+        public ITextBuilder SetTextSize(int v)
         {
-            throw new NotImplementedException();
+            return this;
         }
 
-        public void SetTextSize(int v)
+        public ITextBuilder SetUnderline()
         {
-            throw new NotImplementedException();
-        }
-
-        public void SetUnderline()
-        {
-            throw new NotImplementedException();
+            return this;
         }
     }
 }
