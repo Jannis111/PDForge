@@ -33,7 +33,7 @@ namespace PDForge.Elements
         {
             if (!Fonts.IsValidFont(font))
             {
-                throw new ArgumentException($"Invalid font: {font}. Please use a predefined font.");
+                throw new ArgumentException($"Invalid font: {font}. Please use a predefined font by calling for example 'Fonts.Arial'.");
             }
 
             var fontFamily = SKTypeface.FromFamilyName(font);
