@@ -3,6 +3,7 @@ namespace PDForge.Elements
     using System;
     using System.Drawing;
     using SkiaSharp;
+    
 
     public class Text : ITextBuilder
 	{
@@ -30,32 +31,41 @@ namespace PDForge.Elements
 
         public ITextBuilder SetFont(string font)
         {
+            if (!Fonts.IsValidFont(font))
+            {
+                throw new ArgumentException($"Invalid font: {font}. Please use a predefined font.");
+            }
+
             var fontFamily = SKTypeface.FromFamilyName(font);
             styling.Typeface = fontFamily;
             return this;
         }
 
-        public ITextBuilder SetItalics()
+
+        public ITextBuilder SetTextColor(string color)
         {
+            styling.Color = Colors.ToSKColor(color);
             return this;
         }
 
-        public ITextBuilder SetStrikethrough()
+        public ITextBuilder SetTextSize(int size)
         {
-            return this;
-        }
-
-        public ITextBuilder SetTextColor(SKColor color)
-        {
-            return this;
-        }
-
-        public ITextBuilder SetTextSize(int v)
-        {
+            styling.TextSize = size;
             return this;
         }
 
         public ITextBuilder SetUnderline()
+        {
+            return this;
+        }
+
+        public ITextBuilder SetItalics()
+        {
+
+            return this;
+        }
+
+        public ITextBuilder SetStrikethrough()
         {
             return this;
         }

@@ -11,4 +11,10 @@
     <PackageReference Include="SkiaSharp" Version="2.88.6" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Remove="PDForge\Utility\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="PDForge\Utility\" />
+  </ItemGroup>
 </Project>

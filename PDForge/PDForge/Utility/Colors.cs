@@ -1,9 +1,29 @@
 ﻿using System;
+using SkiaSharp;
+
 namespace PDForge
 {
 	public static class Colors
 	{
-            public const string Black = "#000000";
+
+        public static SKColor ToSKColor(string hexColor)
+        {
+            if (string.IsNullOrEmpty(hexColor))
+            {
+                throw new ArgumentException("Hex color string is null or empty.");
+            }
+
+            if (SKColor.TryParse(hexColor, out var skColor))
+            {
+                return skColor;
+            }
+            else
+            {
+                throw new ArgumentException($"Invalid hex color string: {hexColor}");
+            }
+        }
+
+        public const string Black = "#000000";
             public const string White = "#ffffff";
             public const string Transparent = "#00000000";
 

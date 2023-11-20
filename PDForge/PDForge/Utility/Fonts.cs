@@ -5,6 +5,20 @@ namespace PDForge
 {
 	public static class Fonts
 	{
+
+        private static HashSet<string> ValidFonts = new HashSet<string>
+        {
+            Arial, Calibri, Cambria, Candara, ComicSans, Consolas,
+            Corbel, Courier, CourierNew, Georgia, Impact, Lato,
+            LucidaConsole, SegoeSD, SegoeUI, Tahoma, TimesNewRoman,
+            TimesRoman, Trebuchet, Verdana,
+        };
+
+        public static bool IsValidFont(string fontName)
+        {
+            return ValidFonts.Contains(fontName);
+        }
+
         public const string Arial = "Arial";
         public const string Calibri = "Calibri";
         public const string Cambria = "Cambria";
@@ -27,4 +41,3 @@ namespace PDForge
         public const string Verdana = "Verdana";
     }
 }
-
