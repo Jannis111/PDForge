@@ -22,3 +22,15 @@ c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge\obj\Debug\net7.0\PDFor
 c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge\obj\Debug\net7.0\refint\PDForge.dll
 c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge\obj\Debug\net7.0\PDForge.pdb
 c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge\obj\Debug\net7.0\ref\PDForge.dll
+C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge\bin\Debug\net7.0\PDForge.deps.json
+C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge\bin\Debug\net7.0\PDForge.dll
+C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge\bin\Debug\net7.0\PDForge.pdb
+C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge\obj\Debug\net7.0\PDForge.csproj.AssemblyReference.cache
+C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge\obj\Debug\net7.0\PDForge.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge\obj\Debug\net7.0\PDForge.AssemblyInfoInputs.cache
+C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge\obj\Debug\net7.0\PDForge.AssemblyInfo.cs
+C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge\obj\Debug\net7.0\PDForge.csproj.CoreCompileInputs.cache
+C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge\obj\Debug\net7.0\PDForge.dll
+C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge\obj\Debug\net7.0\refint\PDForge.dll
+C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge\obj\Debug\net7.0\PDForge.pdb
+C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge\obj\Debug\net7.0\ref\PDForge.dll

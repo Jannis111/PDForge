@@ -9,6 +9,10 @@ namespace PDForge.Document
 	{
 		private int nPages = 0;
 
+		private const float cmConvert = 28.3464566929f;
+
+		private const int inchConvert = 72;
+
 		internal float width = 595.44f;
 
         internal float height = 941.68f;
@@ -66,12 +70,12 @@ namespace PDForge.Document
 			switch (unit)
 			{
 				case Unit.CM:
-					this.width = width * 28.3464566929f;
-					this.height = height * 28.3464566929f;
+					this.width = width * cmConvert;
+					this.height = height * cmConvert;
 					break;
                 case Unit.INCH:
-                    this.width = width * 72;
-                    this.height = height * 72;
+                    this.width = width * inchConvert;
+                    this.height = height * inchConvert;
 					break;
             }
 			return this;
@@ -109,8 +113,8 @@ namespace PDForge.Document
 		{
             return unit switch
             {
-                Unit.CM => margin * 28.3464566929f,
-                Unit.INCH => margin * 72,
+                Unit.CM => margin * cmConvert,
+                Unit.INCH => margin * inchConvert,
                 _ => 0
             };
         }
