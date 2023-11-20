@@ -189,5 +189,16 @@ namespace PDForge.unittests.Usecase_Genereer_PDF
                 .GeneratePDF()
             );
         }
+
+        [Test]
+        public void integratieTest()
+        {
+            PDForge.Create()
+                .SetDocumentName("IntegratieTest")
+                .SetDimensions(210, 297, Unit.CM)
+                .SetMargins(20, Unit.CM)
+                .AddPage((Action) => { })
+                .GeneratePDF();
+        }
     }
 }

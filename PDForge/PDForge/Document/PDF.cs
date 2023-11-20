@@ -91,10 +91,17 @@ namespace PDForge.Document
             document.Close();
         }
 
-        public IPDFBuilder SetMargins(float margin, Unit unit)
-        {
+		public IPDFBuilder SetMargins(float margin, Unit unit)
+		{
 			var marginInPoints = CalculateMargin(margin, unit);
-			this.margin = CalculateSKRect(marginInPoints);
+			if (marginInPoints * 2 <= width && marginInPoints * 2 <= height)
+			{
+				this.margin = CalculateSKRect(marginInPoints);
+			}
+			else
+			{
+				throw new ArgumentException("Margin is too big for this page, change the margin or the dimensions of this page!");
+			}
 			return this;
         }
 
