@@ -112,7 +112,7 @@ namespace PDForge.unittests.Usecase_Genereer_PDF
         public void WhenSetMarginsIsCalled_ThenReturnSKDocumentWithGivenMargins()
         {
             //Arrange
-            var margin = 10;
+            var margin = 1;
             var width = 10;
             var height = 20;
             var expectedRect = new SKRect(margin*72, margin * 72, (width - margin) * 72, (height - margin) * 72);
