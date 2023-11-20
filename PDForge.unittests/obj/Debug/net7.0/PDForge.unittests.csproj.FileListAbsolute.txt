@@ -228,3 +228,4 @@ c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\obj\Debug\ne
 c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.pdb
 c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.genruntimeconfig.cache
 c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\ref\PDForge.unittests.dll
+C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\CoverletSourceRootsMapping_PDForge.unittests
