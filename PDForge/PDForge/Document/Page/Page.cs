@@ -10,7 +10,7 @@ namespace PDForge.Document.Page
 
 		private SKCanvas page;
 
-		private Background background = new Background();
+		private Background background = new();
 
 		public Page(SKCanvas page)
 		{

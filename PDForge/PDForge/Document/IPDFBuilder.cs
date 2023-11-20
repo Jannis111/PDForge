@@ -11,7 +11,7 @@ namespace PDForge.Document
 
 		IPDFBuilder AddPage(Action<IPageBuilder> action);
 
-		IPDFBuilder SetDimensions(float length, float width, Unit unit);
+		IPDFBuilder SetDimensions(float width, float height, Unit unit);
 
 		void GeneratePDF();
 

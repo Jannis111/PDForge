@@ -9,15 +9,15 @@ namespace PDForge.Document
 	{
 		private int nPages = 0;
 
-		public float width = 595.44f;
+		internal float width = 595.44f;
 
-        public float height = 941.68f;
+        internal float height = 941.68f;
 
-        public string path { get; set; } = AppDomain.CurrentDomain.BaseDirectory;
+        internal string path = AppDomain.CurrentDomain.BaseDirectory;
 
-        public SKDocument document { get; set; }
+		internal SKDocument document;
 
-		public SKRect margin { get; set; } = new SKRect(72, 72, (float)523.44, (float)523.44);
+		internal SKRect margin { get; set; } = new SKRect(72, 72, (float)523.44, (float)523.44);
 
 		public PDF()
 		{
@@ -26,9 +26,11 @@ namespace PDForge.Document
 
 		public IPDFBuilder SetDocumentName(string name)
 		{
-			SKDocumentPdfMetadata metadata = new SKDocumentPdfMetadata();
-			metadata.Title = name;
-			metadata.Creation = DateTime.Now;
+            SKDocumentPdfMetadata metadata = new()
+            {
+                Title = name,
+                Creation = DateTime.Now
+            };
 
             document.Close();
 			document.Dispose();
@@ -98,14 +100,12 @@ namespace PDForge.Document
 
 		private float CalculateMargin(float margin, Unit unit)
 		{
-			switch (unit)
-			{
-				case Unit.CM:
-					return margin* 28.3464566929f;
-				case Unit.INCH:
-					return margin*72;
-			}
-			return 0;
+            return unit switch
+            {
+                Unit.CM => margin * 28.3464566929f,
+                Unit.INCH => margin * 72,
+                _ => 0
+            };
         }
 
 		private SKRect CalculateSKRect(float marginInPoints)
