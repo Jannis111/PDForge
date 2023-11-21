@@ -1448,7 +1448,7 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForge\\bin\\Debug": {},
+        "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForge\\bin\\Release": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
