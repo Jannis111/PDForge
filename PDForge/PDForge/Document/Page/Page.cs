@@ -1,19 +1,47 @@
+﻿using System;
+using PDForge.Document.Components;
+using PDForge.Document.Page;
+using PDForge.Elements;
+using SkiaSharp;
+
 namespace PDForge.Document.Page
 {
-	using SkiaSharp;
 
-	public class Page : IPageBuilder
-	{
-		private int number;
+    public class Page : IPageBuilder
+    {
+        private int number;
 
-		private int margin;
+        private SKCanvas page;
 
-		private SKCanvas page;
+        private Background background = new();
+        private List<(Text text, SKPoint position)> texts; // NIEUW
 
-		public Page(SKCanvas canvas)
-		{
-			this.page = canvas;
-		}
+        public Page(SKCanvas page)
+        {
+            page.Clear(0);
+            this.page = page;
+            texts = new List<(Text, SKPoint)>(); // NIEUW
+        }
 
-	}
+        public void AddText(string text, Action<ITextBuilder> configureText) // NIEUW
+        {
+            var newText = new Text(text);
+            configureText(newText);
+
+            // Example position, you can modify this to position your text as needed
+            var position = new SKPoint(0, 0);
+
+            texts.Add((newText, position));
+        }
+
+        public void Draw(SKCanvas canvas) // NIEUW
+        {
+            foreach (var (text, position) in texts)
+            {
+                text.Draw(canvas, position);
+            }
+        }
+
+    }
 }
+

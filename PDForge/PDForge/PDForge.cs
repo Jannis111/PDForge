@@ -2,10 +2,10 @@ using PDForge.Document;
 
 namespace PDForge
 {
-    public class PDForge
+    public class PDForge2
     {
 
-        private PDForge() { }
+        private PDForge2() { }
 
         public static IPDFBuilder Create()
         {
