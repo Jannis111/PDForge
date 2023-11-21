@@ -1,4 +1,4 @@
-namespace PDForge.API.Document.Page.Components
+namespace PDForgeAPI.API.Document.Page.Components
 {
     using SkiaSharp;
     public class Background

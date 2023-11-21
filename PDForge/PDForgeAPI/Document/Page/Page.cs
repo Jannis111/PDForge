@@ -1,7 +1,7 @@
-using PDForge.API.Document.Page.Components;
+using PDForgeAPI.API.Document.Page.Components;
 using SkiaSharp;
 
-namespace API.Document.Page
+namespace PDForgeAPI.API.Document.Page
 {
 
     public class Page : IPageBuilder

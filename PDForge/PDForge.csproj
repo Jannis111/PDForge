@@ -2,9 +2,11 @@
 
   <PropertyGroup>
     <TargetFramework>net7.0</TargetFramework>
-    <RootNamespace>PDForge</RootNamespace>
+    <RootNamespace>PDForgeAPI</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <Title>PDForge API</Title>
+    <Description>API created for Covadis that can be used to generate PDF files.</Description>
   </PropertyGroup>
 
   <ItemGroup>

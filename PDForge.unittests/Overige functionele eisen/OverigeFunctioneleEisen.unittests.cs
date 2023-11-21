@@ -1,5 +1,5 @@
-﻿using API.Document;
-using NUnit.Framework;
+﻿using NUnit.Framework;
+using PDForgeAPI.API.Document;
 
 namespace API.unittests.Overige_functionele_eisen
 {
@@ -16,7 +16,7 @@ namespace API.unittests.Overige_functionele_eisen
             var customName = "CustomPathTest";
 
             //Act
-            var document = (PDF)PDForge
+            var document = (PDF)PDForgeAPI
                 .Create()
                 .SetFilePath(customPath)
                 .SetDocumentName(customName);
@@ -41,7 +41,7 @@ namespace API.unittests.Overige_functionele_eisen
             var customName = "ExistingFile";
 
             //Act
-            var document = (PDF)PDForge
+            var document = (PDF)PDForgeAPI
                 .Create()
                 .SetFilePath(customPath)
                 .SetDocumentName(customName);
@@ -49,7 +49,7 @@ namespace API.unittests.Overige_functionele_eisen
 
             //Assert
             Assert.Throws<IOException>(() =>
-                PDForge
+                PDForgeAPI
                 .Create()
                 .SetFilePath(customPath)
                 .SetDocumentName(customName)

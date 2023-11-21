@@ -1,7 +1,6 @@
-﻿using API.Document;
-using API.Document.Page;
+﻿using PDForgeAPI.API.Document.Page;
 
-namespace PDForge.API.Document.Interfaces
+namespace PDForgeAPI.API.Document.Interfaces
 {
     public interface IPDFBuilderBase
     {

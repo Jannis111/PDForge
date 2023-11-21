@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "FAP8X7QKbg3nQlpznj2PgVMjzMbedNWFtYK4wu3wir+T2Ym1Qk/UMqzD0YAg5GJKyAgyxmNxfm+kzNpvXTOD2Q==",
+  "dgSpecHash": "KO5duTZWISuySV6aDu1gRJRb4CSB5NXORZtqWl2k8fOEJV7mGL7VwxOdGQ/ixs62XfDYu1kaN8xk5trtyTW7MQ==",
   "success": true,
   "projectFilePath": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForge.unittests\\PDForge.unittests.csproj",
   "expectedPackageFiles": [
@@ -24,7 +24,8 @@
     "C:\\Users\\pasca\\.nuget\\packages\\system.configuration.configurationmanager\\4.4.0\\system.configuration.configurationmanager.4.4.0.nupkg.sha512",
     "C:\\Users\\pasca\\.nuget\\packages\\system.diagnostics.eventlog\\6.0.0\\system.diagnostics.eventlog.6.0.0.nupkg.sha512",
     "C:\\Users\\pasca\\.nuget\\packages\\system.reflection.metadata\\1.6.0\\system.reflection.metadata.1.6.0.nupkg.sha512",
-    "C:\\Users\\pasca\\.nuget\\packages\\system.security.cryptography.protecteddata\\4.4.0\\system.security.cryptography.protecteddata.4.4.0.nupkg.sha512"
+    "C:\\Users\\pasca\\.nuget\\packages\\system.security.cryptography.protecteddata\\4.4.0\\system.security.cryptography.protecteddata.4.4.0.nupkg.sha512",
+    "C:\\Users\\pasca\\.nuget\\packages\\pdforge\\1.0.0\\pdforge.1.0.0.nupkg.sha512"
   ],
   "logs": []
 }

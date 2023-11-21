@@ -1,14 +1,10 @@
-using API.Document;
-using API.Document.Page;
+﻿using PDForgeAPI.API.Document.Page;
 
-namespace PDForge.API.Document.Interfaces
+namespace PDForgeAPI.API.Document.Interfaces
 {
-
-    public interface IPDFBuilder : IPDFBuilderReduced, IPDFBuilderBase
+    public interface IPDFBuilderReduced : IPDFBuilderBase
     {
         IPDFBuilderBase SetDocumentName(string name);
-
-        IPDFBuilderReduced SetFilePath(string path);
 
         IPDFBuilderBase AddPage(Action<IPageBuilder> action);
 
@@ -17,7 +13,5 @@ namespace PDForge.API.Document.Interfaces
         void GeneratePDF();
 
         IPDFBuilderBase SetMargins(float margin, Unit unit);
-
     }
 }
-

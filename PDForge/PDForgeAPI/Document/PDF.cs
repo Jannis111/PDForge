@@ -1,8 +1,8 @@
-using API.Document.Page;
-using PDForge.API.Document.Interfaces;
+using PDForgeAPI.API.Document.Interfaces;
+using PDForgeAPI.API.Document.Page;
 using SkiaSharp;
 
-namespace API.Document
+namespace PDForgeAPI.API.Document
 {
     public class PDF : IPDFBuilder, IPDFBuilderReduced, IPDFBuilderBase
     {
@@ -39,11 +39,11 @@ namespace API.Document
             document.Dispose();
             File.Delete(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "untitled.pdf"));
 
-            if (System.IO.Path.Exists(Path.Combine(path, name + ".pdf")))
+            if (Path.Exists(Path.Combine(path, name + ".pdf")))
             {
                 throw new IOException($"File already exists for filepath: {Path.Combine(path, name + ".pdf")}");
             }
-            this.document = SKDocument.CreatePdf(Path.Combine(path, name + ".pdf"), metadata);
+            document = SKDocument.CreatePdf(Path.Combine(path, name + ".pdf"), metadata);
 
             return this;
         }
@@ -86,10 +86,10 @@ namespace API.Document
             {
                 throw new InvalidOperationException("No pages added to document");
             }
-            var directory = System.IO.Path.GetDirectoryName(path);
-            if (!(System.IO.Directory.Exists(directory)))
+            var directory = Path.GetDirectoryName(path);
+            if (!Directory.Exists(directory))
             {
-                throw new System.IO.DirectoryNotFoundException($"Directory not found:{directory}");
+                throw new DirectoryNotFoundException($"Directory not found:{directory}");
             }
             document.Close();
         }

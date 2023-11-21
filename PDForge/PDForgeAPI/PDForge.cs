@@ -1,7 +1,7 @@
-using API.Document;
-using PDForge.API.Document.Interfaces;
+using PDForgeAPI.API.Document;
+using PDForgeAPI.API.Document.Interfaces;
 
-namespace API
+namespace PDForgeAPI
 {
     public class PDForge
     {
