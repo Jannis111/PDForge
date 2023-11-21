@@ -2,15 +2,20 @@ namespace PDForge.Elements
 {
     using System;
     using System.Drawing;
+    using System.Reflection.Metadata;
     using SkiaSharp;
     
 
     public class Text : ITextBuilder
 	{
 		private SKPaint styling;
+        private string content;
+        private bool isUnderlined = false;
+        private bool isStrikethrough = false;
 
-        public Text()
+        public Text(string text)
         {
+            this.content = text;
             this.styling = new SKPaint();
         }
 
@@ -54,11 +59,6 @@ namespace PDForge.Elements
             return this;
         }
 
-        public ITextBuilder SetUnderline()
-        {
-            return this;
-        }
-
         public ITextBuilder SetItalics()
         {
 
@@ -67,8 +67,44 @@ namespace PDForge.Elements
 
         public ITextBuilder SetStrikethrough()
         {
+            isStrikethrough = true;
             return this;
+        }
+
+        public ITextBuilder SetUnderline()
+        {
+            isUnderlined = true;
+            return this;
+        }
+
+        public void Draw(SKCanvas canvas, SKPoint position)
+        {
+            // Draw the text
+            canvas.DrawText(content, position, styling);
+
+            // Measure the text width
+            float textWidth = styling.MeasureText(content);
+
+            // Draw underline and strikethrough if needed
+            if (isUnderlined || isStrikethrough)
+            {
+                float lineHeight = styling.TextSize * 0.1f; // Line height can be adjusted as needed
+                float lineY = position.Y + lineHeight;
+
+                if (isUnderlined)
+                {
+                    canvas.DrawLine(position.X, lineY, position.X + textWidth, lineY, styling);
+                }
+
+                if (isStrikethrough)
+                {
+                    float strikeY = position.Y - lineHeight / 2;
+                    canvas.DrawLine(position.X, strikeY, position.X + textWidth, strikeY, styling);
+                }
+            }
         }
     }
 }
+
+
 

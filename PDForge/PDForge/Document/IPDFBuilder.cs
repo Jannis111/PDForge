@@ -3,20 +3,19 @@ using PDForge.Document.Page;
 namespace PDForge.Document
 {
 
-	public interface IPDFBuilder
-	{
-		IPDFBuilder SetDocumentName(string name);
+    public interface IPDFBuilder
+    {
+        IPDFBuilder SetDocumentName(string name);
 
-		IPDFBuilder SetFilePath(string path);
+        IPDFBuilder SetFilePath(string path);
 
-		IPDFBuilder AddPage(Action<IPageBuilder> action);
+        IPDFBuilder AddPage(Action<IPageBuilder> action);
 
-		IPDFBuilder SetDimensions(int length, int width, Unit unit);
+        IPDFBuilder SetDimensions(float width, float height, Unit unit);
 
-		IPDFBuilder GeneratePDF();
+        void GeneratePDF();
 
-		IPDFBuilder SetMargins(int margin, Unit unit);
+        IPDFBuilder SetMargins(float margin, Unit unit);
 
-	}
+    }
 }
-

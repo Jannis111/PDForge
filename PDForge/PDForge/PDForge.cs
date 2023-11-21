@@ -2,15 +2,17 @@ using PDForge.Document;
 
 namespace PDForge
 {
-	public class PDForge
-	{
+    public class PDForge
+    {
 
-		private PDForge() { }
+        private PDForge() { }
 
-		public static IPDFBuilder Create()
-		{
-			return null;
-		}
+        public static IPDFBuilder Create()
+        {
+            var document = new PDF();
 
-	}
+            return document;
+        }
+
+    }
 }

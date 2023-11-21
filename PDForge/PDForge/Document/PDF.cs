@@ -1,67 +1,132 @@
+using PDForge.Document.Page;
+using SkiaSharp;
+using System.ComponentModel.DataAnnotations;
+using System.IO;
+
 namespace PDForge.Document
 {
-    using global::PDForge.Document.Page;
-    using SkiaSharp;
-	public class PDF : IPDFBuilder
-	{
-		private int nPages;
+    public class PDF : IPDFBuilder
+    {
+        private int nPages = 0;
 
-		private int width;
+        private const float cmConvert = 28.3464566929f;
 
-		private int height;
+        private const int inchConvert = 72;
 
-		private string path;
+        internal float width = 595.44f;
 
-		public SKDocument document { get; set; }
+        internal float height = 941.68f;
 
-		private IPageBuilder iPageBuilder;
+        internal string path = AppDomain.CurrentDomain.BaseDirectory;
 
-		public SKRect margin { get; set; }
+        internal SKDocument document;
 
-		public PDF()
-		{
-		}
+        internal SKRect margin { get; set; } = new SKRect(72, 72, (float)523.44, (float)523.44);
 
-		public IPDFBuilder SetDocumentName(string name)
-		{
-			return null;
-		}
-
-		public IPDFBuilder SetFilePath(string path)
-		{
-			return null;
-		}
-
-		public IPDFBuilder AddPage(Action<IPageBuilder> action)
-		{
-			return null;
-		}
-
-		public IPDFBuilder SetDimensions(int length, int width, Unit unit)
-		{
-			return null;
-		}
-
-		public IPDFBuilder GeneratePDF()
-		{
-			return null;
-		}
-
-        public IPDFBuilder SetMargins(int margin, Unit unit)
+        public PDF()
         {
-			return null;
+            document = SKDocument.CreatePdf(Path.Combine(path, "untitled.pdf"));
         }
 
-		private float CalculateMargin(int margin, Unit unit)
-		{
-			//calculate margin to points (from SkiaSharp)
-			return (float)0;
-		}
+        public IPDFBuilder SetDocumentName(string name)
+        {
+            SKDocumentPdfMetadata metadata = new()
+            {
+                Title = name,
+                Creation = DateTime.Now
+            };
 
-		private SKRect CalculateSKRect(float margin)
-		{
-			//Create SKRect object with calculated margins
-			return new SKRect(0, 0, 0, 0);
-		}
+            document.Close();
+            document.Dispose();
+            File.Delete(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "untitled.pdf"));
+
+            if (System.IO.Path.Exists(Path.Combine(path, name + ".pdf")))
+            {
+                throw new IOException($"File already exists for filepath: {Path.Combine(path, name + ".pdf")}");
+            }
+            this.document = SKDocument.CreatePdf(Path.Combine(path, name + ".pdf"), metadata);
+
+            return this;
+        }
+
+        public IPDFBuilder SetFilePath(string path)
+        {
+            this.path = path;
+            return this;
+        }
+
+        public IPDFBuilder AddPage(Action<IPageBuilder> action)
+        {
+            var page = document.BeginPage(width, height, margin);
+            var pageBuilder = new Page.Page(page);
+            action(pageBuilder);
+            document.EndPage();
+            nPages++;
+            return this;
+        }
+
+        public IPDFBuilder SetDimensions(float width, float height, Unit unit)
+        {
+            switch (unit)
+            {
+                case Unit.CM:
+                    this.width = width * cmConvert;
+                    this.height = height * cmConvert;
+                    break;
+                case Unit.INCH:
+                    this.width = width * inchConvert;
+                    this.height = height * inchConvert;
+                    break;
+            }
+            return this;
+        }
+
+        public void GeneratePDF()
+        {
+            if (nPages == 0)
+            {
+                throw new InvalidOperationException("No pages added to document");
+            }
+            var directory = System.IO.Path.GetDirectoryName(path);
+            if (!(System.IO.Directory.Exists(directory)))
+            {
+                throw new System.IO.DirectoryNotFoundException($"Directory not found:{directory}");
+            }
+            document.Close();
+        }
+
+        public IPDFBuilder SetMargins(float margin, Unit unit)
+        {
+            var marginInPoints = CalculateMargin(margin, unit);
+            if (marginInPoints * 2 <= width && marginInPoints * 2 <= height)
+            {
+                this.margin = CalculateSKRect(marginInPoints);
+            }
+            else
+            {
+                throw new ArgumentException("Margin is too big for this page, change the margin or the dimensions of this page!");
+            }
+            return this;
+        }
+
+        private float CalculateMargin(float margin, Unit unit)
+        {
+            return unit switch
+            {
+                Unit.CM => margin * cmConvert,
+                Unit.INCH => margin * inchConvert,
+                _ => 0
+            };
+        }
+
+        private SKRect CalculateSKRect(float marginInPoints)
+        {
+            var leftX = marginInPoints;
+            var leftY = marginInPoints;
+            var rightX = width - marginInPoints;
+            var rightY = height - marginInPoints;
+
+            return new SKRect(leftX, leftY, rightX, rightY);
+        }
     }
 }

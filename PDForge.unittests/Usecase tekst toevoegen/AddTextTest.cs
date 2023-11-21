@@ -15,7 +15,7 @@ namespace PDForge.unittests.Usecaseteksttoevoegen
         [SetUp]
         public void SetUp()
         {
-            text = new Text();
+            text = new Text("hello wlrd");
         }
 
         [Test]
@@ -43,7 +43,7 @@ namespace PDForge.unittests.Usecaseteksttoevoegen
             var font = SKTypeface.FromFamilyName("Arial");
 
             // Act
-            text.SetFont(font);
+            text.SetFont(Fonts.Arial);
             var result = text.Styling.Typeface;
 
             // Assert
@@ -77,7 +77,7 @@ namespace PDForge.unittests.Usecaseteksttoevoegen
             text.SetBold();
 
             // Assert
-            Assert.IsTrue(text.Styling.Typeface.IsBold);
+            Assert.IsTrue(text.Styling.FakeBoldText);
         }
 
 
@@ -87,13 +87,14 @@ namespace PDForge.unittests.Usecaseteksttoevoegen
         public void SetTextColor_ShouldUpdateColor()
         {
             // Arrange
-            var color = SKColors.Red;
+            string color = "#FFFFFF";
+            var expectedResult = new SKColor(255,255,255);
 
             // Act
             text.SetTextColor(color);
 
             // Assert
-            Assert.AreEqual(color, text.Styling.Color);
+            Assert.AreEqual(expectedResult, text.Styling.Color);
         }
 
 
