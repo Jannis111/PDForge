@@ -38,15 +38,21 @@ namespace PDForge.Document.Page
 
         }
 
-        public IPageBuilder DrawText(SKCanvas canvas) // NIEUW
+        public IPageBuilder DrawText(IPageBuilder page) // NIEUW
         {
+            
+            
             foreach (var (text, position) in texts)
             {
-                text.Draw(canvas, position);
+                text.Draw(GetCanvas(), position);
             }
             return this;
         }
 
+        public SKCanvas GetCanvas()
+        {
+            return page;
+        }
    
     }
 }

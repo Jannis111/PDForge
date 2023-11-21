@@ -17,9 +17,9 @@ namespace PDForge
                 .AddPage(action =>
                 { 
                     // Assuming AddText is a method on IPageBuilder and pageBuilder is an instance of IPageBuilder
-                    action.AddText("Hello World", textBuilder =>
+                    action.AddText("Hello World", styling =>
                     {
-                        textBuilder.SetFont("Arial")
+                        styling.SetFont("Arial")
                                    .SetTextSize(12)
                                    .SetTextColor(Colors.Black) // Assuming Black is a valid predefined color
                                    .SetBold()
