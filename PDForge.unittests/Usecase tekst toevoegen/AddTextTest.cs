@@ -20,7 +20,7 @@ namespace PDForge.unittests.Usecaseteksttoevoegen
 
         [Test]
         [Author("Frej, Koen")]
-        public void WhenSetAlignment_ThenSetAlignment()
+        public void WhenSetAlignmentIsCalled_ThenSetAlignment()
         {
             //arrange
             var expectedResult = new SKPaint();
@@ -37,7 +37,7 @@ namespace PDForge.unittests.Usecaseteksttoevoegen
 
         [Test]
         [Author("Frej")]
-        public void WhenSetFont_ThenShouldUpdateFont()
+        public void WhenSetFontIsCalled_ThenUpdateFont()
         {
             // Arrange
             var font = SKTypeface.FromFamilyName("Arial");
@@ -53,7 +53,7 @@ namespace PDForge.unittests.Usecaseteksttoevoegen
 
         [Test]
         [Author("Frej")]
-        public void SetTextSize_ShouldUpdateSize()
+        public void WhenSetTextSizeIsCalled_ThenUpdateSize()
         {
             // Arrange
             var expectedResult = new SKPaint();
@@ -69,10 +69,8 @@ namespace PDForge.unittests.Usecaseteksttoevoegen
 
         [Test]
         [Author("Frej")]
-        public void SetBold_ShouldEnableBold()
+        public void WhenSetBoldIsCalled_ThenEnableBold()
         {
-            // Arrange
-
             // Act
             text.SetBold();
 
@@ -84,7 +82,7 @@ namespace PDForge.unittests.Usecaseteksttoevoegen
 
         [Test]
         [Author("Frej")]
-        public void SetTextColor_ShouldUpdateColor()
+        public void WhenSetTextColorIsCalled_ThenUpdateColor()
         {
             // Arrange
             var color = SKColors.Red;
@@ -99,7 +97,7 @@ namespace PDForge.unittests.Usecaseteksttoevoegen
 
         [Test]
         [Author("Frej")]
-        public void SetUnderline_ShouldEnableUnderline()
+        public void WhenSetUnderlineIsCalled_ThenEnableUnderline()
         {
             // Arrange
 
@@ -113,7 +111,7 @@ namespace PDForge.unittests.Usecaseteksttoevoegen
 
         [Test]
         [Author("Frej")]
-        public void SetStrikethrough_ShouldEnableStrikethrough()
+        public void WhenSetStrikethroughIsCalled_ThenEnableStrikethrough()
         {
             // Arrange
 
@@ -127,7 +125,7 @@ namespace PDForge.unittests.Usecaseteksttoevoegen
 
         [Test]
         [Author("Frej")]
-        public void SetItalics_ShouldEnableItalics()
+        public void WhenSetItalicsIsCalled_ThenEnableItalics()
         {
             // Arrange
 
@@ -140,6 +138,3 @@ namespace PDForge.unittests.Usecaseteksttoevoegen
 
     }
 }
-
-
-
