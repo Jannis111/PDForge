@@ -4,7 +4,7 @@ using SkiaSharp;
 
 namespace PDForgeAPI.API.Document
 {
-    public class PDF : IPDFBuilder, IPDFBuilderReduced, IPDFBuilderBase
+    public class PDF : IPDFBuilder
     {
         private int nPages = 0;
 
