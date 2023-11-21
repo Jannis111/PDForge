@@ -1,12 +1,7 @@
-﻿using NUnit.Framework;
-using PDForge.Document;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using API.Document;
+using NUnit.Framework;
 
-namespace PDForge.unittests.Overige_functionele_eisen
+namespace API.unittests.Overige_functionele_eisen
 {
     public class OverigeFunctioneleEisen
     {

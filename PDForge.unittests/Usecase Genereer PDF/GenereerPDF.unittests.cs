@@ -1,12 +1,10 @@
-﻿using NUnit.Framework;
-using PDForge;
-using PDForge.Document.Page;
-using PDForge.Document;
-using SkiaSharp;
+﻿using API.Document;
+using API.Document.Page;
 using FluentAssertions;
-using System.Security.Cryptography;
+using NUnit.Framework;
+using SkiaSharp;
 
-namespace PDForge.unittests.Usecase_Genereer_PDF
+namespace API.unittests.Usecase_Genereer_PDF
 {
     public class GenereerPDF
     {
@@ -16,7 +14,7 @@ namespace PDForge.unittests.Usecase_Genereer_PDF
         [Author("Can, Jannis en Pascal")]
         [Description("Usecase stap 1: De ontwikkelaar geeft aan een PDF bestand te willen creeëren")]
         public void WhenCreateIsCalled_ThenReturnNewSKDocument()
-        {        
+        {
             //Act
             var result = ((PDF)PDForge.Create()).document;
 
@@ -42,7 +40,7 @@ namespace PDForge.unittests.Usecase_Genereer_PDF
 
             var expectedPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, name + ".pdf");
             var expectedResult = SKDocument.CreatePdf(expectedPath, expectedMeta);
-            
+
             //Assert
             Assert.Throws<IOException>(() =>
             {
@@ -56,8 +54,8 @@ namespace PDForge.unittests.Usecase_Genereer_PDF
             File.Delete(expectedPath);
         }
 
-    
-        
+
+
         [Test]
         [Author("Pascal")]
         [Description("Usecase alternatief scenario stap 2a: Ontwikkelaar geeft geen naam aan voor het bestand")]
@@ -67,7 +65,7 @@ namespace PDForge.unittests.Usecase_Genereer_PDF
             var expectedPath = AppDomain.CurrentDomain.BaseDirectory;
             //Act
             var result = (PDF)PDForge.Create();
-            Assert.AreEqual(result.path,  expectedPath);
+            Assert.AreEqual(result.path, expectedPath);
         }
 
         [Test]
@@ -84,7 +82,7 @@ namespace PDForge.unittests.Usecase_Genereer_PDF
             var result = (PDF)PDForge.Create()
                                 .SetDimensions(width, height, Unit.INCH);
             //Assert
-            Assert.AreEqual(width*72, result.width);
+            Assert.AreEqual(width * 72, result.width);
             Assert.AreEqual(height * 72, result.height);
         }
 
@@ -115,7 +113,7 @@ namespace PDForge.unittests.Usecase_Genereer_PDF
             var margin = 1;
             var width = 10;
             var height = 20;
-            var expectedRect = new SKRect(margin*72, margin * 72, (width - margin) * 72, (height - margin) * 72);
+            var expectedRect = new SKRect(margin * 72, margin * 72, (width - margin) * 72, (height - margin) * 72);
             //Act
             var result = (PDF)PDForge.Create()
                 .SetDimensions(width, height, Unit.INCH)
@@ -151,7 +149,7 @@ namespace PDForge.unittests.Usecase_Genereer_PDF
             PDForge.Create()
                 .AddPage((Action) => { })
             );
-            
+
         }
 
         [Test]
@@ -164,7 +162,7 @@ namespace PDForge.unittests.Usecase_Genereer_PDF
             var height = 100;
 
             //Assert
-            Assert.Throws<InvalidOperationException>(() => 
+            Assert.Throws<InvalidOperationException>(() =>
             //Act
             PDForge.Create()
                        .SetDimensions(width, height, Unit.CM)
