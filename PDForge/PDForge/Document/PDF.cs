@@ -23,6 +23,8 @@ namespace PDForge.Document
 
         internal SKRect margin { get; set; } = new SKRect(72, 72, (float)523.44, (float)523.44);
 
+        private List<Action<SKCanvas>> pageRenderActions = new List<Action<SKCanvas>>();
+
         public PDF()
         {
             document = SKDocument.CreatePdf(Path.Combine(path, "untitled.pdf"));
@@ -57,8 +59,8 @@ namespace PDForge.Document
 
         public IPDFBuilder AddPage(Action<IPageBuilder> action)
         {
-            var page = document.BeginPage(width, height, margin);
-            var pageBuilder = new Page.Page(page);
+            var canvas = document.BeginPage(width, height, margin);
+            var pageBuilder = new Page.Page(canvas);
             action(pageBuilder);
             document.EndPage();
             nPages++;
@@ -87,6 +89,17 @@ namespace PDForge.Document
             {
                 throw new InvalidOperationException("No pages added to document");
             }
+
+            foreach (var renderAction in pageRenderActions)
+            {
+                // NIEUW
+                using (var canvas = document.BeginPage(width, height))
+                {
+                    renderAction(canvas);
+                    document.EndPage();
+                }
+            }
+
             var directory = System.IO.Path.GetDirectoryName(path);
             if (!(System.IO.Directory.Exists(directory)))
             {

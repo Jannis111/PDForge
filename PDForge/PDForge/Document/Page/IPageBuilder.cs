@@ -8,7 +8,6 @@ namespace PDForge.Document.Page
 
         IPageBuilder AddText(string text, Action<ITextBuilder> configureText);
 
-        IPageBuilder DrawText(IPageBuilder pageBuilder);
     }
 }
 

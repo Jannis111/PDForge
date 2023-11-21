@@ -28,6 +28,7 @@ namespace PDForge
                                    .SetStrikethrough();
                     });
 
+                    
                     // ... Add more text or other elements
                 })
                 .GeneratePDF(); // Assuming GeneratePDF returns the document
