@@ -8,7 +8,7 @@ namespace PDForge.Document.Page
 
         IPageBuilder AddText(string text, Action<ITextBuilder> configureText);
 
-        IPageBuilder DrawText(SKCanvas canvas);
+        IPageBuilder DrawText(IPageBuilder pageBuilder);
     }
 }
 
