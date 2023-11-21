@@ -21,9 +21,11 @@ namespace PDForge.Document.Page
             page.Clear(0);
             this.page = page;
             texts = new List<(Text, SKPoint)>(); // NIEUW
+
+        
         }
 
-        public void AddText(string text, Action<ITextBuilder> configureText) // NIEUW
+        public IPageBuilder AddText(string text, Action<ITextBuilder> configureText) // NIEUW
         {
             var newText = new Text(text);
             configureText(newText);
@@ -32,16 +34,20 @@ namespace PDForge.Document.Page
             var position = new SKPoint(0, 0);
 
             texts.Add((newText, position));
+            return this;
+
         }
 
-        public void Draw(SKCanvas canvas) // NIEUW
+        public IPageBuilder DrawText(SKCanvas canvas) // NIEUW
         {
             foreach (var (text, position) in texts)
             {
                 text.Draw(canvas, position);
             }
+            return this;
         }
 
+   
     }
 }
 

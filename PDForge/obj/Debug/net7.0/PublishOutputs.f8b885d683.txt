@@ -1,0 +1,8 @@
+C:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge\bin\Debug\net7.0\publish\PDForge.dll
+C:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge\bin\Debug\net7.0\publish\PDForge.deps.json
+C:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge\bin\Debug\net7.0\publish\PDForge.pdb
+C:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge\bin\Debug\net7.0\publish\SkiaSharp.dll
+C:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge\bin\Debug\net7.0\publish\runtimes\osx\native\libSkiaSharp.dylib
+C:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge\bin\Debug\net7.0\publish\runtimes\win-arm64\native\libSkiaSharp.dll
+C:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge\bin\Debug\net7.0\publish\runtimes\win-x64\native\libSkiaSharp.dll
+C:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge\bin\Debug\net7.0\publish\runtimes\win-x86\native\libSkiaSharp.dll
