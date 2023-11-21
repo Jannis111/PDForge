@@ -10,3 +10,15 @@ C:\Users\pasca\GithubRepositories\PDForge\PDForge\obj\Debug\net7.0\PDForge.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge\obj\Debug\net7.0\refint\PDForge.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge\obj\Debug\net7.0\PDForge.pdb
 C:\Users\pasca\GithubRepositories\PDForge\PDForge\obj\Debug\net7.0\ref\PDForge.dll
+c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge\obj\Debug\net7.0\PDForge.csproj.AssemblyReference.cache
+c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge\obj\Debug\net7.0\PDForge.GeneratedMSBuildEditorConfig.editorconfig
+c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge\obj\Debug\net7.0\PDForge.AssemblyInfoInputs.cache
+c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge\obj\Debug\net7.0\PDForge.AssemblyInfo.cs
+c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge\obj\Debug\net7.0\PDForge.csproj.CoreCompileInputs.cache
+c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge\obj\Debug\net7.0\PDForge.dll
+c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge\obj\Debug\net7.0\refint\PDForge.dll
+c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge\obj\Debug\net7.0\PDForge.pdb
+C:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge\bin\Debug\net7.0\PDForge.deps.json
+C:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge\bin\Debug\net7.0\PDForge.dll
+C:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge\bin\Debug\net7.0\PDForge.pdb
+C:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge\obj\Debug\net7.0\ref\PDForge.dll
