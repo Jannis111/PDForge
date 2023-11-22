@@ -1,6 +1,6 @@
 namespace PDForge.Elements
 {
-    public class Table : Element
+    public class Table
     {
     }
 }

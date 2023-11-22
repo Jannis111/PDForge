@@ -1,0 +1,5 @@
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/unittests/obj/Debug/net7.0/unittests.csproj.AssemblyReference.cache
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/unittests/obj/Debug/net7.0/unittests.GeneratedMSBuildEditorConfig.editorconfig
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/unittests/obj/Debug/net7.0/unittests.AssemblyInfoInputs.cache
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/unittests/obj/Debug/net7.0/unittests.AssemblyInfo.cs
+/Users/frejkeyser/Documents/GitHub/covadis---pdforge/unittests/obj/Debug/net7.0/unittests.csproj.CoreCompileInputs.cache

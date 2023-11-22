@@ -1,12 +1,12 @@
 {
   "version": 2,
-  "dgSpecHash": "t6/omN/ynkU/Nyq8iWjXdPy5DqeKpMTJhitRko3YB+7DXc+K70lYlcWH5jU7DbPbX06mhtp1vPO5mz70sY1dNQ==",
+  "dgSpecHash": "5sl+zW77bFFsi+o0cNHDmcbOnAn0QNHH/KIppc3lPnrDess8EnxVmZN0+N/uMhMWcnEKY8/ywUY1hrm3Y3rVLw==",
   "success": true,
-  "projectFilePath": "C:\\Users\\zeyne\\Documents\\GitHub\\covadis---pdforge\\PDForge\\PDForge.csproj",
+  "projectFilePath": "/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForge/PDForge.csproj",
   "expectedPackageFiles": [
-    "C:\\Users\\zeyne\\.nuget\\packages\\skiasharp\\2.88.6\\skiasharp.2.88.6.nupkg.sha512",
-    "C:\\Users\\zeyne\\.nuget\\packages\\skiasharp.nativeassets.macos\\2.88.6\\skiasharp.nativeassets.macos.2.88.6.nupkg.sha512",
-    "C:\\Users\\zeyne\\.nuget\\packages\\skiasharp.nativeassets.win32\\2.88.6\\skiasharp.nativeassets.win32.2.88.6.nupkg.sha512"
+    "/Users/frejkeyser/.nuget/packages/skiasharp/2.88.6/skiasharp.2.88.6.nupkg.sha512",
+    "/Users/frejkeyser/.nuget/packages/skiasharp.nativeassets.macos/2.88.6/skiasharp.nativeassets.macos.2.88.6.nupkg.sha512",
+    "/Users/frejkeyser/.nuget/packages/skiasharp.nativeassets.win32/2.88.6/skiasharp.nativeassets.win32.2.88.6.nupkg.sha512"
   ],
   "logs": []
 }

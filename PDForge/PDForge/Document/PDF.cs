@@ -7,6 +7,7 @@ namespace PDForge.Document
 {
     public class PDF : IPDFBuilder
     {
+        private List<Page.Page> pages = new List<Page.Page>();
         private int nPages = 0;
 
         private const float cmConvert = 28.3464566929f;
@@ -57,6 +58,7 @@ namespace PDForge.Document
             return this;
         }
 
+        /*
         public IPDFBuilder AddPage(Action<IPageBuilder> action)
         {
             var canvas = document.BeginPage(width, height, margin);
@@ -65,7 +67,19 @@ namespace PDForge.Document
             document.EndPage();
             nPages++;
             return this;
+        }*/
+        
+
+        public IPDFBuilder AddPage(Action<IPageBuilder> configurePage)
+        {
+            var page = new Page.Page(document, width, height, margin);
+            configurePage(page);
+            page.FinalizePage();
+            nPages++;
+            return this;
         }
+
+
 
         public IPDFBuilder SetDimensions(float width, float height, Unit unit)
         {
@@ -90,12 +104,13 @@ namespace PDForge.Document
                 throw new InvalidOperationException("No pages added to document");
             }
 
-            foreach (var renderAction in pageRenderActions)
+            
+            
+            foreach (var page in pages)
             {
-                // NIEUW
                 using (var canvas = document.BeginPage(width, height))
                 {
-                    renderAction(canvas);
+                    page.Render();
                     document.EndPage();
                 }
             }

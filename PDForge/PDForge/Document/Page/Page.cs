@@ -9,48 +9,46 @@ namespace PDForge.Document.Page
 
     public class Page : IPageBuilder
     {
-        private int number;
+        private List<Element> elements = new List<Element>();
+        private SKCanvas canvas;
+        private SKDocument document;
+        private float width;
+        private float height;
+        private SKRect margin;
 
-        private SKCanvas page;
-
-        private Background background = new();
-        private List<(Text text, SKPoint position)> texts; // NIEUW
-
-        public Page(SKCanvas page)
+        public Page(SKDocument document, float width, float height, SKRect margin)
         {
-            page.Clear(0);
-            this.page = page;
-            texts = new List<(Text, SKPoint)>(); // NIEUW
-
-        
+            this.document = document;
+            this.width = width;
+            this.height = height;
+            this.margin = margin;
+            this.canvas = document.BeginPage(width, height, margin);
         }
 
-        public IPageBuilder AddText(string text, Action<ITextBuilder> configureText) // NIEUW
+        public void FinalizePage()
         {
-            var newText = new Text(text);
-            configureText(newText);
-
-            // Example position, you can modify this to position your text as needed
-            var position = new SKPoint(0, 0);
-
-            texts.Add((newText, position));
-            return this;
-
+            Render();
+            document.EndPage();
+            canvas.Dispose();
         }
 
-        private void DrawText() // nieuw
+        public void Render()
         {
-            foreach (var (text, position) in texts)
+            foreach (var element in elements)
             {
-                text.Draw(page, position); // Drawing the text onto the page's canvas
+                element.Draw(canvas);
             }
         }
 
-        public SKCanvas GetCanvas()
+        public IPageBuilder AddText(string text, Action<ITextBuilder> action)
         {
-            return page;
+            var newText = new Text(text, new SKPoint(200,200));
+            action(newText);
+
+            elements.Add(newText);
+            return this;
         }
-   
+        
     }
 }
 

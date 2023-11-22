@@ -6,17 +6,18 @@ namespace PDForge.Elements
     using SkiaSharp;
     
 
-    public class Text : ITextBuilder
-	{
+    public class Text : Element, ITextBuilder	{
 		private SKPaint styling;
         private string content;
         private bool isUnderlined = false;
         private bool isStrikethrough = false;
+        private SKPoint position;
 
-        public Text(string text)
+        public Text(string text, SKPoint position)
         {
             this.content = text;
             this.styling = new SKPaint();
+            this.position = position;
         }
 
         public SKPaint Styling => styling;
@@ -76,19 +77,18 @@ namespace PDForge.Elements
             isUnderlined = true;
             return this;
         }
+        
+       
 
-        public void Draw(SKCanvas canvas, SKPoint position)
+        public override void Draw(SKCanvas canvas)
         {
-            // Draw the text
             canvas.DrawText(content, position, styling);
 
-            // Measure the text width
             float textWidth = styling.MeasureText(content);
 
-            // Draw underline and strikethrough if needed
             if (isUnderlined || isStrikethrough)
             {
-                float lineHeight = styling.TextSize * 0.1f; // Line height can be adjusted as needed
+                float lineHeight = styling.TextSize * 0.3f;
                 float lineY = position.Y + lineHeight;
 
                 if (isUnderlined)

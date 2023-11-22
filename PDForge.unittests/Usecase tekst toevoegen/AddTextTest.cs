@@ -3,7 +3,7 @@ using NUnit.Framework;
 using SkiaSharp;
 using PDForge.Elements;
 
-namespace PDForge.unittests.Usecaseteksttoevoegen
+namespace PDForge.unittests.Usecase_tekst_toevoegen
 
 {
     [TestFixture]
@@ -15,7 +15,7 @@ namespace PDForge.unittests.Usecaseteksttoevoegen
         [SetUp]
         public void SetUp()
         {
-            text = new Text("hello wlrd");
+            text = new Text("hello wlrd", new SKPoint(50,50));
         }
 
         [Test]

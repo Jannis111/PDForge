@@ -1,6 +1,6 @@
 namespace PDForge.Elements
 {
-	public class Image : Element
+	public class Image
 	{
 		private int width;
 

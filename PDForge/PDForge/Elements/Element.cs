@@ -1,7 +1,9 @@
 namespace PDForge.Elements
 {
-    public class Element
+    using SkiaSharp;
+
+    public abstract class Element
     {
+        public abstract void Draw(SKCanvas canvas);
     }
 }
-
