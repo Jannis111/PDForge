@@ -1,8 +1,15 @@
 # Rider project files
-.idea/
+.idea
 
 # Visual Studio project files
-.vs/
-PDForge/.vs/
+.vs
+PDForge/.vs
 
-.fake
+PDForge/bin
+PDForge/obj
+PDForge.unittests/bin
+PDForge.unittests/obj
+
+# Per user settings files
+Folder.DotSettings.user
+PDForge.sln.DotSettings.user
