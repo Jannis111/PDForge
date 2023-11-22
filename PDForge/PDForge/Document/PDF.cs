@@ -1,3 +1,6 @@
+using PDForge.Document.Page;
+using SkiaSharp;
+
 namespace PDForge.Document
 {
     public class PDF : IPDFBuilder

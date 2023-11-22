@@ -14,7 +14,7 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
         [SetUp]
         public void SetUp()
         {
-            text = new Text("hello wlrd");
+            text = new Text("hello wlrd", 0);
         }
 
         [Test]
@@ -124,7 +124,7 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
         public void SetStrikethrough_ShouldEnableStrikethrough()
         {
             // Arrange
-            var text = new Text("Sample");
+            var text = new Text("Sample", 0);
 
             // Act
             text.SetStrikethrough();
@@ -141,7 +141,7 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
         public void SetItalics_ShouldEnableItalics()
         {
             // Arrange
-            var text = new Text("Sample");
+            var text = new Text("Sample", 0);
             text.SetFont(Fonts.Arial);
 
             // Act
@@ -156,23 +156,23 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
         public void integration()
         {
             PDForge.Create()
-                .SetDocumentName("LET HIM COOK")
+                .SetDocumentName("LET US COOK!!!!")
                 .AddPage(page =>
                 {
-                    page.AddText("Hello world", text =>
+                    page.AddText("Hellow", text =>
                     {
-                        text.SetTextSize(40)
+                        text.SetTextSize(20)
                         .SetFont(Fonts.TimesNewRoman)
                         .SetBold()
-                        .SetAlignment(Alignment.Right)
+                        .SetAlignment(Alignment.Center)
                         .SetTextColor(Colors.Red.Medium);
-                    });
-                    page.AddText("Hello world", text =>
+                    })
+                    .AddText("Hellow 2", text =>
                     {
-                        text.SetTextSize(40)
+                        text.SetTextSize(20)
                         .SetFont(Fonts.TimesNewRoman)
                         .SetBold()
-                        .SetAlignment(Alignment.Left)
+                        .SetAlignment(Alignment.Center)
                         .SetTextColor(Colors.Red.Medium);
                     });
                 })

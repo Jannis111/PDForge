@@ -13,6 +13,8 @@ namespace PDForge.Document.Page
 
         private Background background = new();
 
+        private float currentVerticalPosition = 0;
+
         public Page(SKCanvas page)
         {
             page.Clear(background.color);
@@ -29,9 +31,9 @@ namespace PDForge.Document.Page
 
         public IPageBuilder AddText(string text, Action<ITextBuilder> action)
         {
-            var newText = new Text(text);
+            var newText = new Text(text, this.currentVerticalPosition);
             action(newText);
-
+            currentVerticalPosition += newText.lastYPosition;
             elements.Add(newText);
             return this;
         }

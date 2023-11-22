@@ -1,3 +1,5 @@
+using SkiaSharp;
+
 namespace PDForge.Elements
 {
     public class Text : Element, ITextBuilder
@@ -7,12 +9,14 @@ namespace PDForge.Elements
         internal bool isUnderlined = false;
         internal bool isStrikethrough = false;
         internal Alignment alignment = Alignment.Left;
+        public float lastYPosition { get; private set; }
 
 
-        public Text(string text)
+        public Text(string text, float yPosition)
         {
             this.content = text;
             this.styling = new SKPaint();
+            this.lastYPosition = yPosition;
         }
 
         public SKPaint Styling => styling;
@@ -90,20 +94,18 @@ namespace PDForge.Elements
 
         public override void Draw(SKCanvas canvas)
         {
-            var position = new SKPoint(0, styling.FontSpacing);
+            var position = new SKPoint(0, lastYPosition + styling.FontSpacing);
             switch (alignment)
             {
                 case Alignment.Center:
                     var center = canvas.LocalClipBounds.Width / 2;
-                    position = new SKPoint(center, styling.FontSpacing);
+                    position = new SKPoint(center, lastYPosition + styling.FontSpacing);
                     break;
                 case Alignment.Right:
                     var right = canvas.LocalClipBounds.Width;
-                    position = new SKPoint(right, styling.FontSpacing);
+                    position = new SKPoint(right, lastYPosition + styling.FontSpacing);
                     break;
             }
-
-            canvas.DrawText(content, position, styling);
 
             float maxWidth = canvas.LocalClipBounds.Width;
             var lines = SplitTextIntoLines(content, maxWidth, styling);
@@ -118,6 +120,7 @@ namespace PDForge.Elements
                 // Move to the next line
                 position.Y += styling.FontSpacing;
             }
+            lastYPosition = position.Y;
         }
 
         private void DrawTextDecorations(SKCanvas canvas, string text, SKPoint position)
@@ -135,6 +138,10 @@ namespace PDForge.Elements
             {
                 float strikeY = position.Y - lineHeight / 2;
                 canvas.DrawLine(position.X, strikeY, position.X + textWidth, strikeY, styling);
+            }
+            if (lineY > canvas.LocalClipBounds.Height)
+            {
+                throw new ArgumentException("Text is too big for this page, change the dimensions of this page!");
             }
         }
 
