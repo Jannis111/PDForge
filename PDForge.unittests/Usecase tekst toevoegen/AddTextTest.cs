@@ -151,34 +151,6 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
             // Assert
             Assert.IsTrue(text.Styling.Typeface.IsItalic, "Italics was not enabled.");
         }
-
-
-        [Test]
-        public void integration()
-        {
-            PDForge.Create()
-                .SetDocumentName("LET US COOK!!!!")
-                .AddPage(page =>
-                {
-                    page.AddText(Placeholders.LoremIpsum, text =>
-                    {
-                        text.SetTextSize(20)
-                        .SetFont(Fonts.TimesNewRoman)
-                        .SetAlignment(Alignment.Center)
-                        .SetTextColor(Colors.Red.Medium);
-                    })
-                    .AddText(Placeholders.LoremIpsum, text =>
-                    {
-                        text.SetTextSize(20)
-                        .SetFont(Fonts.TimesNewRoman)
-                        .SetBold()
-                        .SetAlignment(Alignment.Center)
-                        .SetTextColor(Colors.Red.Medium);
-                    });
-                })
-                .GeneratePDF();
-        }
-
     }
 }
 
