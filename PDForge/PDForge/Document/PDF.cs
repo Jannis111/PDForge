@@ -1,6 +1,3 @@
-using PDForge.Document.Page;
-using SkiaSharp;
-
 namespace PDForge.Document
 {
     public class PDF : IPDFBuilder
@@ -12,9 +9,9 @@ namespace PDForge.Document
 
         private const int inchConvert = 72;
 
-        internal float width = (float)8.3*inchConvert;
+        internal float width = (float)8.3 * inchConvert;
 
-        internal float height = (float)11.7*inchConvert;
+        internal float height = (float)11.7 * inchConvert;
 
         internal string path = AppDomain.CurrentDomain.BaseDirectory;
 
