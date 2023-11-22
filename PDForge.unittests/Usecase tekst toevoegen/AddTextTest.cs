@@ -37,7 +37,7 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
 
         [Test]
         [Author("Frej")]
-        [Description("Usecase: genereren pdf met tekst; 
+        [Description("Usecase: genereren pdf met tekst")]
         public void WhenSetFont_ThenShouldUpdateFont()
         {
             // Arrange
@@ -159,10 +159,11 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
                 .SetDocumentName("LET HIM COOK")
                 .AddPage(page =>
                 {
-                    page.AddText("Hello world Hello worldHello worldHello worldHello worldHello world Hello world", text =>
+                    page.AddText("Hello world", text =>
                     {
                         text.SetTextSize(40)
                         .SetFont(Fonts.TimesNewRoman)
+                        .SetStrikethrough()
                         .SetTextColor(Colors.Red.Medium);
                     });
                 })
