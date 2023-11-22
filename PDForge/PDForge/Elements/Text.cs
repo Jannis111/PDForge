@@ -79,31 +79,99 @@ namespace PDForge.Elements
             return this;
         }
 
+        //public override void Draw(SKCanvas canvas)
+        //{
+        //    var position = new SKPoint(0, styling.FontSpacing);
+
+        //    canvas.DrawText(content, position, styling);
+
+        //    float textWidth = styling.MeasureText(content);
+
+        //    if (isUnderlined || isStrikethrough)
+        //    {
+        //        float lineHeight = styling.TextSize * 0.3f;
+        //        float lineY = position.Y + lineHeight;
+
+        //        if (isUnderlined)
+        //        {
+        //            canvas.DrawLine(position.X, lineY, position.X + textWidth, lineY, styling);
+        //        }
+
+        //        if (isStrikethrough)
+        //        {
+        //            float strikeY = position.Y - lineHeight / 2;
+        //            canvas.DrawLine(position.X, strikeY, position.X + textWidth, strikeY, styling);
+        //        }
+        //    }
+        //}
+
         public override void Draw(SKCanvas canvas)
         {
             var position = new SKPoint(0, styling.FontSpacing);
 
-            canvas.DrawText(content, position, styling);
+            float maxWidth = canvas.LocalClipBounds.Width;
+            var lines = SplitTextIntoLines(content, maxWidth, styling);
 
-            float textWidth = styling.MeasureText(content);
-
-            if (isUnderlined || isStrikethrough)
+            foreach (var line in lines)
             {
-                float lineHeight = styling.TextSize * 0.3f;
-                float lineY = position.Y + lineHeight;
+                canvas.DrawText(line, position, styling);
 
-                if (isUnderlined)
-                {
-                    canvas.DrawLine(position.X, lineY, position.X + textWidth, lineY, styling);
-                }
+                // Draw underline or strikethrough if necessary
+                DrawTextDecorations(canvas, line, position);
 
-                if (isStrikethrough)
-                {
-                    float strikeY = position.Y - lineHeight / 2;
-                    canvas.DrawLine(position.X, strikeY, position.X + textWidth, strikeY, styling);
-                }
+                // Move to the next line
+                position.Y += styling.FontSpacing;
             }
         }
+
+        private void DrawTextDecorations(SKCanvas canvas, string text, SKPoint position)
+        {
+            float textWidth = styling.MeasureText(text);
+            float lineHeight = styling.TextSize * 0.3f;
+            float lineY = position.Y + lineHeight;
+
+            if (isUnderlined)
+            {
+                canvas.DrawLine(position.X, lineY, position.X + textWidth, lineY, styling);
+            }
+
+            if (isStrikethrough)
+            {
+                float strikeY = position.Y - lineHeight / 2;
+                canvas.DrawLine(position.X, strikeY, position.X + textWidth, strikeY, styling);
+            }
+        }
+
+        private List<string> SplitTextIntoLines(string text, float maxWidth, SKPaint paint)
+        {
+            var words = text.Split(' ');
+            var lines = new List<string>();
+            var currentLine = "";
+
+            foreach (var word in words)
+            {
+                var testLine = currentLine + (currentLine.Length > 0 ? " " : "") + word;
+                var metrics = paint.MeasureText(testLine);
+
+                if (metrics > maxWidth)
+                {
+                    lines.Add(currentLine);
+                    currentLine = word;
+                }
+                else
+                {
+                    currentLine = testLine;
+                }
+            }
+
+            if (currentLine.Length > 0)
+            {
+                lines.Add(currentLine);
+            }
+
+            return lines;
+        }
+
     }
 }
 
