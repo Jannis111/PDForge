@@ -1,4 +1,5 @@
 using SkiaSharp;
+using static PDForge.Colors;
 
 namespace PDForge.Elements
 {
@@ -112,6 +113,10 @@ namespace PDForge.Elements
 
             foreach (var line in lines)
             {
+                if (position.Y > canvas.LocalClipBounds.Height)
+                {
+                    throw new ArgumentException("Text is too big for this page, change the dimensions of this page!");
+                }
                 canvas.DrawText(line, position, styling);
 
                 // Draw underline or strikethrough if necessary
@@ -138,10 +143,6 @@ namespace PDForge.Elements
             {
                 float strikeY = position.Y - lineHeight / 2;
                 canvas.DrawLine(position.X, strikeY, position.X + textWidth, strikeY, styling);
-            }
-            if (lineY > canvas.LocalClipBounds.Height)
-            {
-                throw new ArgumentException("Text is too big for this page, change the dimensions of this page!");
             }
         }
 

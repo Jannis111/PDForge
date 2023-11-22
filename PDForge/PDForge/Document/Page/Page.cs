@@ -21,20 +21,12 @@ namespace PDForge.Document.Page
             this.canvas = page;
         }
 
-        public void Render()
-        {
-            foreach (var element in elements)
-            {
-                element.Draw(canvas);
-            }
-        }
-
         public IPageBuilder AddText(string text, Action<ITextBuilder> action)
         {
             var newText = new Text(text, this.currentVerticalPosition);
             action(newText);
-            currentVerticalPosition += newText.lastYPosition;
-            elements.Add(newText);
+            newText.Draw(canvas);
+            currentVerticalPosition = newText.lastYPosition;
             return this;
         }
 

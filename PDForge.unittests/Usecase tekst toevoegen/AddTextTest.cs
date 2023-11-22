@@ -1,5 +1,6 @@
 ﻿using NUnit.Framework;
 using PDForge.Elements;
+using PDForge.Utility;
 using SkiaSharp;
 
 namespace PDForge.unittests.Usecase_tekst_toevoegen
@@ -159,15 +160,14 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
                 .SetDocumentName("LET US COOK!!!!")
                 .AddPage(page =>
                 {
-                    page.AddText("Hellow", text =>
+                    page.AddText(Placeholders.LoremIpsum, text =>
                     {
                         text.SetTextSize(20)
                         .SetFont(Fonts.TimesNewRoman)
-                        .SetBold()
                         .SetAlignment(Alignment.Center)
                         .SetTextColor(Colors.Red.Medium);
                     })
-                    .AddText("Hellow 2", text =>
+                    .AddText(Placeholders.LoremIpsum, text =>
                     {
                         text.SetTextSize(20)
                         .SetFont(Fonts.TimesNewRoman)

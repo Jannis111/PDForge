@@ -62,7 +62,6 @@ namespace PDForge.Document
             var canvas = document.BeginPage(width, height, margin);
             var pageBuilder = new Page.Page(canvas);
             action(pageBuilder);
-            pageBuilder.Render();
             document.EndPage();
             nPages++;
             return this;
