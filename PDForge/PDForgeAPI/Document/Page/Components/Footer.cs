@@ -1,6 +1,0 @@
-namespace PDForgeAPI.API.Document.Page.Components
-{
-    public class Footer
-    {
-    }
-}

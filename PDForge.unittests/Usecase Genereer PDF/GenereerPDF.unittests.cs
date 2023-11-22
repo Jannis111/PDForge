@@ -1,8 +1,7 @@
 ﻿using FluentAssertions;
 using NUnit.Framework;
-using PDForgeAPI;
 using PDForgeAPI.API.Document;
-using PDForgeAPI.API.Document.Page;
+using PDForgeAPI.API.Document.Pages;
 using SkiaSharp;
 
 namespace API.unittests.Usecase_Genereer_PDF
@@ -17,7 +16,7 @@ namespace API.unittests.Usecase_Genereer_PDF
         public void WhenCreateIsCalled_ThenReturnNewSKDocument()
         {
             //Act
-            var result = ((PDF)PDForge.Create()).document;
+            var result = ((PDF)PDForgeAPI.API.PDForge.Create()).document;
 
             //Assert
             (result).Should().BeOfType<SKDocument>();
@@ -46,7 +45,7 @@ namespace API.unittests.Usecase_Genereer_PDF
             Assert.Throws<IOException>(() =>
             {
                 //Act
-                var result = (PDF)PDForge
+                var result = (PDF)PDForgeAPI.API.PDForge
                 .Create()
                 .SetDocumentName(name);
             });
@@ -65,7 +64,7 @@ namespace API.unittests.Usecase_Genereer_PDF
             //Arange
             var expectedPath = AppDomain.CurrentDomain.BaseDirectory;
             //Act
-            var result = (PDF)PDForge.Create();
+            var result = (PDF)PDForgeAPI.API.PDForge.Create();
             Assert.AreEqual(result.path, expectedPath);
         }
 
@@ -80,7 +79,7 @@ namespace API.unittests.Usecase_Genereer_PDF
             var height = 100;
 
             //Act
-            var result = (PDF)PDForge.Create()
+            var result = (PDF)PDForgeAPI.API.PDForge.Create()
                                 .SetDimensions(width, height, Unit.INCH);
             //Assert
             Assert.AreEqual(width * 72, result.width);
@@ -94,11 +93,11 @@ namespace API.unittests.Usecase_Genereer_PDF
         {
             //Arrange
             var defaultPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, defaultname + ".pdf");
-            var defaultWitdh = 595.44f;
-            var defaultHeight = 941.68f;
+            var defaultWitdh = 597.600037f;
+            var defaultHeight = 842.399963f;
 
             //Act
-            var result = (PDF)PDForge.Create();
+            var result = (PDF)PDForgeAPI.API.PDForge.Create();
 
             //Assert
             Assert.AreEqual(defaultWitdh, result.width);
@@ -116,7 +115,7 @@ namespace API.unittests.Usecase_Genereer_PDF
             var height = 20;
             var expectedRect = new SKRect(margin * 72, margin * 72, (width - margin) * 72, (height - margin) * 72);
             //Act
-            var result = (PDF)PDForge.Create()
+            var result = (PDF)PDForgeAPI.API.PDForge.Create()
                 .SetDimensions(width, height, Unit.INCH)
                 .SetMargins(margin, Unit.INCH);
 
@@ -130,10 +129,10 @@ namespace API.unittests.Usecase_Genereer_PDF
         public void WhenSetMarginsIsNotCalled_ThenReturnSKDocumentWithDefaultMargins()
         {
             //arrange
-            SKRect expectedSKRect = new SKRect(72, 72, (float)523.44, (float)523.44);
+            SKRect expectedSKRect = new SKRect(72, 72, (float)525.6, (float)770.4);
 
             //act
-            PDF result = (PDF)PDForge.Create();
+            PDF result = (PDF)PDForgeAPI.API.PDForge.Create();
 
             //assert
             (result.margin).Should().BeEquivalentTo(expectedSKRect);
@@ -147,7 +146,7 @@ namespace API.unittests.Usecase_Genereer_PDF
             //Assert
             Assert.DoesNotThrow(() =>
             //Act
-            PDForge.Create()
+            PDForgeAPI.API.PDForge.Create()
                 .AddPage((Action) => { })
             );
 
@@ -165,7 +164,7 @@ namespace API.unittests.Usecase_Genereer_PDF
             //Assert
             Assert.Throws<InvalidOperationException>(() =>
             //Act
-            PDForge.Create()
+            PDForgeAPI.API.PDForge.Create()
                        .SetDimensions(width, height, Unit.CM)
                        .SetMargins(5, Unit.CM)
                        .GeneratePDF());
@@ -182,7 +181,7 @@ namespace API.unittests.Usecase_Genereer_PDF
             //Assert
             Assert.DoesNotThrow(() =>
             //Act
-            PDForge
+            PDForgeAPI.API.PDForge
                 .Create()
                 .AddPage(action)
                 .GeneratePDF()

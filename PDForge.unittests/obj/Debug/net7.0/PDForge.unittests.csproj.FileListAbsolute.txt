@@ -109,6 +109,7 @@ C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\run
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\runtimes\win\lib\net6.0\System.Diagnostics.EventLog.Messages.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\runtimes\win\lib\net6.0\System.Diagnostics.EventLog.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.genruntimeconfig.cache
+<<<<<<< Updated upstream
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\FluentAssertions.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\System.Configuration.ConfigurationManager.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\System.Security.Cryptography.ProtectedData.dll
@@ -345,3 +346,7 @@ C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis--
 C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.pdb
 C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.genruntimeconfig.cache
 C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\ref\PDForge.unittests.dll
+=======
+C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\obj\Debug\net7.0\ref\PDForge.unittests.dll
+C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\CoverletSourceRootsMapping_PDForge.unittests
+>>>>>>> Stashed changes
