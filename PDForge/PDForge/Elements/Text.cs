@@ -9,9 +9,10 @@ namespace PDForge.Elements
     public class Text : Element, ITextBuilder	{
 		private SKPaint styling;
         private string content;
-        private bool isUnderlined = false;
-        private bool isStrikethrough = false;
+        public bool isUnderlined = false;
+        public bool isStrikethrough = false;
         private SKPoint position;
+
 
         public Text(string text, SKPoint position)
         {
@@ -62,9 +63,12 @@ namespace PDForge.Elements
 
         public ITextBuilder SetItalics()
         {
-
+            var currentFont = styling.Typeface.FamilyName;
+            var italicFont = SKTypeface.FromFamilyName(currentFont, SKFontStyle.Italic);
+            styling.Typeface = italicFont;
             return this;
         }
+
 
         public ITextBuilder SetStrikethrough()
         {
@@ -79,7 +83,6 @@ namespace PDForge.Elements
         }
         
        
-
         public override void Draw(SKCanvas canvas)
         {
             canvas.DrawText(content, position, styling);

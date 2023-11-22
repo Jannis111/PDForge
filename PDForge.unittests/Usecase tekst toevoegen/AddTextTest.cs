@@ -104,6 +104,7 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
         {
             // Arrange
 
+
             // Act
             text.SetUnderline();
 
@@ -117,13 +118,15 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
         public void SetStrikethrough_ShouldEnableStrikethrough()
         {
             // Arrange
+            var text = new Text("Sample", new SKPoint(0, 0));
 
             // Act
             text.SetStrikethrough();
 
             // Assert
-            Assert.IsNotNull(text.Styling.FontMetrics.StrikeoutPosition);
+            Assert.IsTrue(text.isStrikethrough, "Strikethrough was not enabled.");
         }
+
 
 
         [Test]
@@ -131,13 +134,16 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
         public void SetItalics_ShouldEnableItalics()
         {
             // Arrange
+            var text = new Text("Sample", new SKPoint(0, 0));
+            text.SetFont("Arial"); // Assuming Arial is a valid font
 
             // Act
             text.SetItalics();
 
             // Assert
-            Assert.IsTrue(text.Styling.Typeface.IsItalic);
+            Assert.IsTrue(text.Styling.Typeface.IsItalic, "Italics was not enabled.");
         }
+
 
     }
 }
