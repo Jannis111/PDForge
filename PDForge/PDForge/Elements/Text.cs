@@ -1,9 +1,5 @@
 namespace PDForge.Elements
 {
-    using SkiaSharp;
-    using System;
-
-
     public class Text : Element, ITextBuilder
     {
         private SKPaint styling;
@@ -59,9 +55,12 @@ namespace PDForge.Elements
 
         public ITextBuilder SetItalics()
         {
-
+            var currentFont = styling.Typeface.FamilyName;
+            var italicFont = SKTypeface.FromFamilyName(currentFont, SKFontStyle.Italic);
+            styling.Typeface = italicFont;
             return this;
         }
+
 
         public ITextBuilder SetStrikethrough()
         {
