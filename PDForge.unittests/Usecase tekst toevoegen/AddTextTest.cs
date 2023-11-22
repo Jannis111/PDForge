@@ -1,4 +1,8 @@
-﻿namespace PDForge.unittests.Usecase_tekst_toevoegen
+﻿using NUnit.Framework;
+using PDForge.Elements;
+using SkiaSharp;
+
+namespace PDForge.unittests.Usecase_tekst_toevoegen
 
 {
     [TestFixture]
@@ -50,7 +54,7 @@
 
         [Test]
         [Author("Frej")]
-        [Description("Usecase: genereren pdf met tekst; 
+        [Description("Usecase: genereren pdf met tekst")]
         public void SetTextSize_ShouldUpdateSize()
         {
             // Arrange
@@ -120,7 +124,7 @@
         public void SetStrikethrough_ShouldEnableStrikethrough()
         {
             // Arrange
-            var text = new Text("Sample", new SKPoint(0, 0));
+            var text = new Text("Sample");
 
             // Act
             text.SetStrikethrough();
@@ -137,7 +141,7 @@
         public void SetItalics_ShouldEnableItalics()
         {
             // Arrange
-            var text = new Text("Sample", new SKPoint(0, 0));
+            var text = new Text("Sample");
             text.SetFont(Fonts.Arial);
 
             // Act

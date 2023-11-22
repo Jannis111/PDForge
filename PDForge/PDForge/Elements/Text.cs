@@ -1,11 +1,16 @@
 namespace PDForge.Elements
 {
+    using SkiaSharp;
+    using System;
+
+
     public class Text : Element, ITextBuilder
     {
         private SKPaint styling;
         private string content;
-        private bool isUnderlined = false;
-        private bool isStrikethrough = false;
+        internal bool isUnderlined = false;
+        internal bool isStrikethrough = false;
+
 
         public Text(string text)
         {
@@ -73,8 +78,6 @@ namespace PDForge.Elements
             isUnderlined = true;
             return this;
         }
-
-
 
         public override void Draw(SKCanvas canvas)
         {
