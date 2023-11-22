@@ -1,7 +1,6 @@
-﻿using System;
-using NUnit.Framework;
-using SkiaSharp;
+﻿using NUnit.Framework;
 using PDForge.Elements;
+using SkiaSharp;
 
 namespace PDForge.unittests.Usecase_tekst_toevoegen
 
@@ -15,7 +14,7 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
         [SetUp]
         public void SetUp()
         {
-            text = new Text("hello wlrd", new SKPoint(50,50));
+            text = new Text("hello wlrd");
         }
 
         [Test]
@@ -29,7 +28,7 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
 
             //act
 
-            text.SetAlignment(SKTextAlign.Left);
+            text.SetAlignment(Alignment.Left);
 
             //assert
             Assert.AreEqual(text.Styling.TextAlign, expectedResult.TextAlign);
@@ -88,7 +87,7 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
         {
             // Arrange
             string color = "#FFFFFF";
-            var expectedResult = new SKColor(255,255,255);
+            var expectedResult = new SKColor(255, 255, 255);
 
             // Act
             text.SetTextColor(color);
@@ -137,6 +136,23 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
 
             // Assert
             Assert.IsTrue(text.Styling.Typeface.IsItalic);
+        }
+
+        [Test]
+        public void integration()
+        {
+            PDForge.Create()
+                .SetDocumentName("LET HIM COOK")
+                .AddPage(page =>
+                {
+                    page.AddText("Hello world Hello worldHello worldHello worldHello worldHello world Hello world", text =>
+                    {
+                        text.SetTextSize(40)
+                        .SetFont(Fonts.TimesNewRoman)
+                        .SetTextColor(Colors.Red.Medium);
+                    });
+                })
+                .GeneratePDF();
         }
 
     }

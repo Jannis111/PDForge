@@ -1,6 +1,4 @@
-﻿using System;
-using PDForge.Document.Components;
-using PDForge.Document.Page;
+﻿using PDForge.Document.Components;
 using PDForge.Elements;
 using SkiaSharp;
 
@@ -10,26 +8,15 @@ namespace PDForge.Document.Page
     public class Page : IPageBuilder
     {
         private List<Element> elements = new List<Element>();
+
         private SKCanvas canvas;
-        private SKDocument document;
-        private float width;
-        private float height;
-        private SKRect margin;
 
-        public Page(SKDocument document, float width, float height, SKRect margin)
-        {
-            this.document = document;
-            this.width = width;
-            this.height = height;
-            this.margin = margin;
-            this.canvas = document.BeginPage(width, height, margin);
-        }
+        private Background background = new();
 
-        public void FinalizePage()
+        public Page(SKCanvas page)
         {
-            Render();
-            document.EndPage();
-            canvas.Dispose();
+            page.Clear(background.color);
+            this.canvas = page;
         }
 
         public void Render()
@@ -42,13 +29,13 @@ namespace PDForge.Document.Page
 
         public IPageBuilder AddText(string text, Action<ITextBuilder> action)
         {
-            var newText = new Text(text, new SKPoint(200,200));
+            var newText = new Text(text);
             action(newText);
 
             elements.Add(newText);
             return this;
         }
-        
+
     }
 }
 

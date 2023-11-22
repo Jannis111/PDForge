@@ -1,10 +1,9 @@
 namespace PDForge.Document.Components
 {
-    using System.Drawing;
+    using SkiaSharp;
     public class Background
     {
-        private Color color;
+        public SKColor color { get; set; } = SKColors.White;
 
     }
 }
-

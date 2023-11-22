@@ -1,13 +1,11 @@
 using PDForge.Document.Page;
 using SkiaSharp;
-using System.ComponentModel.DataAnnotations;
-using System.IO;
 
 namespace PDForge.Document
 {
     public class PDF : IPDFBuilder
     {
-        private List<Page.Page> pages = new List<Page.Page>();
+
         private int nPages = 0;
 
         private const float cmConvert = 28.3464566929f;
@@ -21,10 +19,8 @@ namespace PDForge.Document
         internal string path = AppDomain.CurrentDomain.BaseDirectory;
 
         internal SKDocument document;
-
         internal SKRect margin { get; set; } = new SKRect(72, 72, (float)523.44, (float)523.44);
 
-        private List<Action<SKCanvas>> pageRenderActions = new List<Action<SKCanvas>>();
 
         public PDF()
         {
@@ -33,6 +29,7 @@ namespace PDForge.Document
 
         public IPDFBuilder SetDocumentName(string name)
         {
+            _ = name.Replace(' ', '_');
             SKDocumentPdfMetadata metadata = new()
             {
                 Title = name,
@@ -47,6 +44,7 @@ namespace PDForge.Document
             {
                 throw new IOException($"File already exists for filepath: {Path.Combine(path, name + ".pdf")}");
             }
+
             this.document = SKDocument.CreatePdf(Path.Combine(path, name + ".pdf"), metadata);
 
             return this;
@@ -58,27 +56,17 @@ namespace PDForge.Document
             return this;
         }
 
-        /*
+
         public IPDFBuilder AddPage(Action<IPageBuilder> action)
         {
             var canvas = document.BeginPage(width, height, margin);
             var pageBuilder = new Page.Page(canvas);
             action(pageBuilder);
+            pageBuilder.Render();
             document.EndPage();
             nPages++;
             return this;
-        }*/
-        
-
-        public IPDFBuilder AddPage(Action<IPageBuilder> configurePage)
-        {
-            var page = new Page.Page(document, width, height, margin);
-            configurePage(page);
-            page.FinalizePage();
-            nPages++;
-            return this;
         }
-
 
 
         public IPDFBuilder SetDimensions(float width, float height, Unit unit)
@@ -102,17 +90,6 @@ namespace PDForge.Document
             if (nPages == 0)
             {
                 throw new InvalidOperationException("No pages added to document");
-            }
-
-            
-            
-            foreach (var page in pages)
-            {
-                using (var canvas = document.BeginPage(width, height))
-                {
-                    page.Render();
-                    document.EndPage();
-                }
             }
 
             var directory = System.IO.Path.GetDirectoryName(path);

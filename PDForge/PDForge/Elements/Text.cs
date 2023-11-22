@@ -1,31 +1,28 @@
 namespace PDForge.Elements
 {
-    using System;
-    using System.Drawing;
-    using System.Reflection.Metadata;
     using SkiaSharp;
-    
+    using System;
 
-    public class Text : Element, ITextBuilder	{
-		private SKPaint styling;
+
+    public class Text : Element, ITextBuilder
+    {
+        private SKPaint styling;
         private string content;
         private bool isUnderlined = false;
         private bool isStrikethrough = false;
-        private SKPoint position;
 
-        public Text(string text, SKPoint position)
+        public Text(string text)
         {
             this.content = text;
             this.styling = new SKPaint();
-            this.position = position;
         }
 
         public SKPaint Styling => styling;
 
 
-        public ITextBuilder SetAlignment(SKTextAlign sKTextAlign)
+        public ITextBuilder SetAlignment(Alignment alignment)
         {
-            styling.TextAlign = sKTextAlign;
+            styling.TextAlign = (SKTextAlign)alignment;
             return this;
         }
 
@@ -77,11 +74,13 @@ namespace PDForge.Elements
             isUnderlined = true;
             return this;
         }
-        
-       
+
+
 
         public override void Draw(SKCanvas canvas)
         {
+            var position = new SKPoint(0, styling.FontSpacing);
+
             canvas.DrawText(content, position, styling);
 
             float textWidth = styling.MeasureText(content);

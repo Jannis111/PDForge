@@ -15,9 +15,6 @@
     <None Remove="PDForge\Utility\" />
   </ItemGroup>
   <ItemGroup>
-    <Folder Include="PDForge\Utility\" />
-  </ItemGroup>
-  <ItemGroup>
     <Compile Remove="PDForge\Program.cs" />
   </ItemGroup>
 </Project>

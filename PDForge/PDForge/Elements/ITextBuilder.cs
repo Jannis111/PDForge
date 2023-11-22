@@ -11,6 +11,6 @@
         ITextBuilder SetUnderline();
         ITextBuilder SetStrikethrough();
         ITextBuilder SetItalics();
-        ITextBuilder SetAlignment(SKTextAlign alignment);
+        ITextBuilder SetAlignment(Alignment alignment);
     }
 }
