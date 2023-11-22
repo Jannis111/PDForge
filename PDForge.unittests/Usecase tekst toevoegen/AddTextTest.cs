@@ -163,7 +163,16 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
                     {
                         text.SetTextSize(40)
                         .SetFont(Fonts.TimesNewRoman)
-                        .SetStrikethrough()
+                        .SetBold()
+                        .SetAlignment(Alignment.Right)
+                        .SetTextColor(Colors.Red.Medium);
+                    });
+                    page.AddText("Hello world", text =>
+                    {
+                        text.SetTextSize(40)
+                        .SetFont(Fonts.TimesNewRoman)
+                        .SetBold()
+                        .SetAlignment(Alignment.Left)
                         .SetTextColor(Colors.Red.Medium);
                     });
                 })

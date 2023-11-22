@@ -12,14 +12,14 @@ namespace PDForge.Document
 
         private const int inchConvert = 72;
 
-        internal float width = 595.44f;
+        internal float width = (float)8.3*inchConvert;
 
-        internal float height = 941.68f;
+        internal float height = (float)11.7*inchConvert;
 
         internal string path = AppDomain.CurrentDomain.BaseDirectory;
 
         internal SKDocument document;
-        internal SKRect margin { get; set; } = new SKRect(72, 72, (float)523.44, (float)523.44);
+        internal SKRect margin { get; set; } = new SKRect(72, 72, (float)525.6, (float)770.4);
 
 
         public PDF()

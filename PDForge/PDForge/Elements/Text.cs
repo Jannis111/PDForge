@@ -10,6 +10,7 @@ namespace PDForge.Elements
         private string content;
         internal bool isUnderlined = false;
         internal bool isStrikethrough = false;
+        internal Alignment alignment = Alignment.Left;
 
 
         public Text(string text)
@@ -23,7 +24,19 @@ namespace PDForge.Elements
 
         public ITextBuilder SetAlignment(Alignment alignment)
         {
-            styling.TextAlign = (SKTextAlign)alignment;
+            this.alignment = alignment;
+            switch (alignment)
+            {
+                case Alignment.Left:
+                    styling.TextAlign = SKTextAlign.Left;
+                    break;
+                case Alignment.Right:
+                    styling.TextAlign = SKTextAlign.Right;
+                    break;
+                case Alignment.Center:
+                    styling.TextAlign = SKTextAlign.Center;
+                    break;
+            }
             return this;
         }
 
@@ -82,14 +95,25 @@ namespace PDForge.Elements
         public override void Draw(SKCanvas canvas)
         {
             var position = new SKPoint(0, styling.FontSpacing);
-
+            switch (alignment)
+            {
+                case Alignment.Center:
+                    var center = canvas.LocalClipBounds.Width / 2;
+                    position = new SKPoint(center, styling.FontSpacing);
+                    break;
+                case Alignment.Right:
+                    var right = canvas.LocalClipBounds.Width;
+                    position = new SKPoint(right, styling.FontSpacing);
+                    break;
+            }
+            
             canvas.DrawText(content, position, styling);
 
             float textWidth = styling.MeasureText(content);
 
             if (isUnderlined || isStrikethrough)
             {
-                float lineHeight = styling.TextSize * 0.3f;
+                float lineHeight = styling.TextSize * 0.5f;
                 float lineY = position.Y + lineHeight;
 
                 if (isUnderlined)
@@ -100,6 +124,7 @@ namespace PDForge.Elements
                 if (isStrikethrough)
                 {
                     float strikeY = position.Y - lineHeight / 2;
+                    styling.StrokeWidth = lineHeight / 8;
                     canvas.DrawLine(position.X, strikeY, position.X + textWidth, strikeY, styling);
                 }
             }
