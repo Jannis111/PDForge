@@ -1,0 +1,8 @@
+C:\Users\pasca\GithubRepositories\PDForge\PDForgeAPI\bin\Release\net7.0\publish\PDForgeAPI.dll
+C:\Users\pasca\GithubRepositories\PDForge\PDForgeAPI\bin\Release\net7.0\publish\PDForgeAPI.deps.json
+C:\Users\pasca\GithubRepositories\PDForge\PDForgeAPI\bin\Release\net7.0\publish\PDForgeAPI.pdb
+C:\Users\pasca\GithubRepositories\PDForge\PDForgeAPI\bin\Release\net7.0\publish\SkiaSharp.dll
+C:\Users\pasca\GithubRepositories\PDForge\PDForgeAPI\bin\Release\net7.0\publish\runtimes\osx\native\libSkiaSharp.dylib
+C:\Users\pasca\GithubRepositories\PDForge\PDForgeAPI\bin\Release\net7.0\publish\runtimes\win-arm64\native\libSkiaSharp.dll
+C:\Users\pasca\GithubRepositories\PDForge\PDForgeAPI\bin\Release\net7.0\publish\runtimes\win-x64\native\libSkiaSharp.dll
+C:\Users\pasca\GithubRepositories\PDForge\PDForgeAPI\bin\Release\net7.0\publish\runtimes\win-x86\native\libSkiaSharp.dll

@@ -11,7 +11,7 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
     public class AddTextTest
     {
 
-#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
+        #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
         //value is changed in SetUp method of testclass so it will never be null
         private Text text;
 
@@ -241,8 +241,6 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
 
             //Assert
             Assert.Less(result1, result2);
-
-
         }
 
         [Test]
