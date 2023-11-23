@@ -13,7 +13,7 @@ namespace PDForgeAPI.API.Document.Pages
 
         private Background background = new();
 
-        private float currentVerticalPosition = 0;
+        internal float currentVerticalPosition = 0;
 
         public Page(SKCanvas page)
         {

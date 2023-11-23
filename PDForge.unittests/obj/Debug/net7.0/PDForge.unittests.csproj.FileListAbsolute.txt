@@ -1,3 +1,6 @@
+C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\CoverletSourceRootsMapping_PDForge.unittests
+C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\testhost.exe
+C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\testhost.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\NUnit3.TestAdapter.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\NUnit3.TestAdapter.pdb
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\nunit.engine.dll
@@ -5,24 +8,11 @@ C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\nun
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\nunit.engine.core.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\testcentric.engine.metadata.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\PDForge.unittests.deps.json
+C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\PDForge.unittests.runtimeconfig.json
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\PDForge.unittests.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\PDForge.unittests.pdb
-C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\PDForge.dll
-C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\PDForge.pdb
-C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.csproj.AssemblyReference.cache
-C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.AssemblyInfoInputs.cache
-C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.AssemblyInfo.cs
-C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.csproj.CoreCompileInputs.cache
-C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.csproj.CopyComplete
-C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.dll
-C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\obj\Debug\net7.0\refint\PDForge.unittests.dll
-C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.pdb
-C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\obj\Debug\net7.0\ref\PDForge.unittests.dll
-C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\testhost.dll
-C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\testhost.exe
-C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\PDForge.unittests.runtimeconfig.json
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\Castle.Core.dll
+C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\FluentAssertions.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\Microsoft.VisualStudio.CodeCoverage.Shim.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\Microsoft.TestPlatform.CoreUtilities.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\Microsoft.TestPlatform.PlatformAbstractions.dll
@@ -36,7 +26,9 @@ C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\NSu
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\NuGet.Frameworks.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\nunit.framework.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\SkiaSharp.dll
+C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\System.Configuration.ConfigurationManager.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\System.Diagnostics.EventLog.dll
+C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\System.Security.Cryptography.ProtectedData.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\cs\Microsoft.TestPlatform.CoreUtilities.resources.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\cs\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\de\Microsoft.TestPlatform.CoreUtilities.resources.dll
@@ -108,245 +100,17 @@ C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\run
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\runtimes\win-x86\native\libSkiaSharp.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\runtimes\win\lib\net6.0\System.Diagnostics.EventLog.Messages.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\runtimes\win\lib\net6.0\System.Diagnostics.EventLog.dll
-C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.genruntimeconfig.cache
-<<<<<<< Updated upstream
-C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\FluentAssertions.dll
-C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\System.Configuration.ConfigurationManager.dll
-C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\System.Security.Cryptography.ProtectedData.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\runtimes\win\lib\netstandard2.0\System.Security.Cryptography.ProtectedData.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\testhost.exe
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\testhost.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\NUnit3.TestAdapter.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\NUnit3.TestAdapter.pdb
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\nunit.engine.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\nunit.engine.api.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\nunit.engine.core.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\testcentric.engine.metadata.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\PDForge.unittests.deps.json
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\PDForge.unittests.runtimeconfig.json
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\PDForge.unittests.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\PDForge.unittests.pdb
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\Castle.Core.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\FluentAssertions.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\Microsoft.VisualStudio.CodeCoverage.Shim.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\Microsoft.TestPlatform.CoreUtilities.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\Microsoft.TestPlatform.PlatformAbstractions.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\Microsoft.VisualStudio.TestPlatform.ObjectModel.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\Microsoft.TestPlatform.CommunicationUtilities.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\Microsoft.TestPlatform.CrossPlatEngine.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\Microsoft.TestPlatform.Utilities.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\Microsoft.VisualStudio.TestPlatform.Common.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\Newtonsoft.Json.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\NSubstitute.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\NuGet.Frameworks.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\nunit.framework.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\SkiaSharp.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\System.Configuration.ConfigurationManager.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\System.Diagnostics.EventLog.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\System.Security.Cryptography.ProtectedData.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\cs\Microsoft.TestPlatform.CoreUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\cs\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\de\Microsoft.TestPlatform.CoreUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\de\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\es\Microsoft.TestPlatform.CoreUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\es\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\fr\Microsoft.TestPlatform.CoreUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\fr\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\it\Microsoft.TestPlatform.CoreUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\it\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ja\Microsoft.TestPlatform.CoreUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ja\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ko\Microsoft.TestPlatform.CoreUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ko\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\pl\Microsoft.TestPlatform.CoreUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\pl\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\pt-BR\Microsoft.TestPlatform.CoreUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\pt-BR\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ru\Microsoft.TestPlatform.CoreUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ru\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\tr\Microsoft.TestPlatform.CoreUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\tr\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\zh-Hans\Microsoft.TestPlatform.CoreUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\zh-Hans\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\zh-Hant\Microsoft.TestPlatform.CoreUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\zh-Hant\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\cs\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\cs\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\cs\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\de\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\de\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\de\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\es\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\es\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\es\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\fr\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\fr\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\fr\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\it\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\it\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\it\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ja\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ja\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ja\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ko\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ko\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ko\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\pl\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\pl\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\pl\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\pt-BR\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\pt-BR\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\pt-BR\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ru\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ru\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ru\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\tr\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\tr\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\tr\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\zh-Hans\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\zh-Hans\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\zh-Hans\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\zh-Hant\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\zh-Hant\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\zh-Hant\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\runtimes\osx\native\libSkiaSharp.dylib
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\runtimes\win-arm64\native\libSkiaSharp.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\runtimes\win-x64\native\libSkiaSharp.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\runtimes\win-x86\native\libSkiaSharp.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\runtimes\win\lib\net6.0\System.Diagnostics.EventLog.Messages.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\runtimes\win\lib\net6.0\System.Diagnostics.EventLog.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\runtimes\win\lib\netstandard2.0\System.Security.Cryptography.ProtectedData.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\PDForge.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\PDForge.pdb
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.csproj.AssemblyReference.cache
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.GeneratedMSBuildEditorConfig.editorconfig
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.AssemblyInfoInputs.cache
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.AssemblyInfo.cs
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.csproj.CoreCompileInputs.cache
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.csproj.CopyComplete
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\refint\PDForge.unittests.dll
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.pdb
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.genruntimeconfig.cache
-c:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\ref\PDForge.unittests.dll
-C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\CoverletSourceRootsMapping_PDForge.unittests
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\CoverletSourceRootsMapping_PDForge.unittests
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\testhost.exe
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\testhost.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\NUnit3.TestAdapter.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\NUnit3.TestAdapter.pdb
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\nunit.engine.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\nunit.engine.api.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\nunit.engine.core.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\testcentric.engine.metadata.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\PDForge.unittests.deps.json
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\PDForge.unittests.runtimeconfig.json
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\PDForge.unittests.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\PDForge.unittests.pdb
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\Castle.Core.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\FluentAssertions.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\Microsoft.VisualStudio.CodeCoverage.Shim.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\Microsoft.TestPlatform.CoreUtilities.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\Microsoft.TestPlatform.PlatformAbstractions.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\Microsoft.VisualStudio.TestPlatform.ObjectModel.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\Microsoft.TestPlatform.CommunicationUtilities.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\Microsoft.TestPlatform.CrossPlatEngine.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\Microsoft.TestPlatform.Utilities.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\Microsoft.VisualStudio.TestPlatform.Common.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\Newtonsoft.Json.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\NSubstitute.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\NuGet.Frameworks.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\nunit.framework.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\SkiaSharp.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\System.Configuration.ConfigurationManager.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\System.Diagnostics.EventLog.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\System.Security.Cryptography.ProtectedData.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\cs\Microsoft.TestPlatform.CoreUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\cs\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\de\Microsoft.TestPlatform.CoreUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\de\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\es\Microsoft.TestPlatform.CoreUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\es\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\fr\Microsoft.TestPlatform.CoreUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\fr\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\it\Microsoft.TestPlatform.CoreUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\it\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ja\Microsoft.TestPlatform.CoreUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ja\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ko\Microsoft.TestPlatform.CoreUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ko\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\pl\Microsoft.TestPlatform.CoreUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\pl\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\pt-BR\Microsoft.TestPlatform.CoreUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\pt-BR\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ru\Microsoft.TestPlatform.CoreUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ru\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\tr\Microsoft.TestPlatform.CoreUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\tr\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\zh-Hans\Microsoft.TestPlatform.CoreUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\zh-Hans\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\zh-Hant\Microsoft.TestPlatform.CoreUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\zh-Hant\Microsoft.VisualStudio.TestPlatform.ObjectModel.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\cs\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\cs\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\cs\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\de\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\de\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\de\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\es\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\es\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\es\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\fr\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\fr\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\fr\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\it\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\it\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\it\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ja\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ja\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ja\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ko\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ko\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ko\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\pl\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\pl\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\pl\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\pt-BR\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\pt-BR\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\pt-BR\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ru\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ru\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\ru\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\tr\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\tr\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\tr\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\zh-Hans\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\zh-Hans\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\zh-Hans\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\zh-Hant\Microsoft.TestPlatform.CommunicationUtilities.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\zh-Hant\Microsoft.TestPlatform.CrossPlatEngine.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\zh-Hant\Microsoft.VisualStudio.TestPlatform.Common.resources.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\runtimes\osx\native\libSkiaSharp.dylib
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\runtimes\win-arm64\native\libSkiaSharp.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\runtimes\win-x64\native\libSkiaSharp.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\runtimes\win-x86\native\libSkiaSharp.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\runtimes\win\lib\net6.0\System.Diagnostics.EventLog.Messages.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\runtimes\win\lib\net6.0\System.Diagnostics.EventLog.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\runtimes\win\lib\netstandard2.0\System.Security.Cryptography.ProtectedData.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\PDForge.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\bin\Debug\net7.0\PDForge.pdb
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.csproj.AssemblyReference.cache
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.AssemblyInfoInputs.cache
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.AssemblyInfo.cs
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.csproj.CoreCompileInputs.cache
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.csproj.CopyComplete
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\refint\PDForge.unittests.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.pdb
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.genruntimeconfig.cache
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForge.unittests\obj\Debug\net7.0\ref\PDForge.unittests.dll
-=======
+C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\PDForge.dll
+C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\PDForge.pdb
+C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.csproj.AssemblyReference.cache
+C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.AssemblyInfoInputs.cache
+C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.AssemblyInfo.cs
+C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.csproj.CoreCompileInputs.cache
+C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.csproj.CopyComplete
+C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.dll
+C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\obj\Debug\net7.0\refint\PDForge.unittests.dll
+C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.pdb
+C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\obj\Debug\net7.0\PDForge.unittests.genruntimeconfig.cache
 C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\obj\Debug\net7.0\ref\PDForge.unittests.dll
-C:\Users\pasca\GithubRepositories\PDForge\PDForge.unittests\bin\Debug\net7.0\CoverletSourceRootsMapping_PDForge.unittests
->>>>>>> Stashed changes

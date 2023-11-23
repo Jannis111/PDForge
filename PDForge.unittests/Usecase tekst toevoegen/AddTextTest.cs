@@ -1,4 +1,5 @@
 ﻿using NUnit.Framework;
+using PDForgeAPI.API.Document.Pages;
 using PDForgeAPI.API.Document.Pages.Elements;
 using PDForgeAPI.API.Utility;
 using SkiaSharp;
@@ -150,6 +151,122 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
 
             // Assert
             Assert.IsTrue(text.Styling.Typeface.IsItalic, "Italics was not enabled.");
+        }
+
+        [Test]
+        [Author("Pascal")]
+        [Description("Verifieert de toepassing van de Center alignment optie")]
+        public void WhenSetAlignmentCenter_ThenReturnSKDocumentWithGivenAlignment()
+        {
+            //Arrange
+            var expectedResult = new SKPaint();
+            expectedResult.TextAlign = SKTextAlign.Center;
+
+            //Act
+            text.SetAlignment(Alignment.Center);
+
+            //Assert
+            Assert.AreEqual(text.Styling.TextAlign, expectedResult.TextAlign);
+        }
+
+        [Test]
+        [Author("Pascal")]
+        [Description("Verifieert de toepassing van de Right alignment optie")]
+        public void WhenSetAlignmentRight_ThenReturnSKDocumentWithGivenAlignment()
+        {
+            //Arrange
+            var expectedResult = new SKPaint();
+            expectedResult.TextAlign = SKTextAlign.Right;
+
+            //Act
+            text.SetAlignment(Alignment.Right);
+
+            //Assert
+            Assert.AreEqual(text.Styling.TextAlign, expectedResult.TextAlign);
+        }
+
+        [Test]
+        [Author("Pascal")]
+        [Description("Verifieert een foutmelding bij het kiezen van een verkeerd font")]
+        public void WhenSetFontWrong_ThenThrowException()
+        {
+            //Assert
+            Assert.Throws<ArgumentException>(() =>
+                //Act
+                text.SetFont("wrongFont")
+            );
+        }
+
+        [Test]
+        [Author("Pascal")]
+        [Description("Verifieert dat methode draw in text alles tekent, gegeven de gewenste opties")]
+        public void WhenDrawIsCalled_ThenAddGivenFeaturesWihoutThrowing()
+        {
+            //Arrange
+            var canvas = new SKCanvas(new SKBitmap(800, 800));
+            var page = new Page(canvas);
+
+            //Assert
+            Assert.DoesNotThrow(() =>
+                //Act
+                page.AddText("hello world", text =>
+                {
+                    text.SetBold()
+                    .SetStrikethrough()
+                    .SetItalics()
+                    .SetUnderline();
+                })
+            );
+        }
+
+        [Test]
+        [Author("Pascal")]
+        [Description("Verifieert dat tekst onderelkaar wordt geplaatst nadat het twee keer wordt aangeroepen")]
+        public void WhenAddTextIsCalledTwice_ThenDrawTextUnderEachOther()
+        {
+            //Arrange
+            var canvas = new SKCanvas(new SKBitmap(800, 800));
+            var page = new Page(canvas);
+
+            //Act
+            page.AddText("hello world", text => { });
+            var result1 = page.currentVerticalPosition;
+            page.AddText("hello world", text => { });
+            var result2 = page.currentVerticalPosition;
+
+            //Assert
+            Assert.Less(result1, result2);
+
+
+        }
+
+        [Test]
+        [Author("Pascal")]
+        [Description("Verifieert dat tekst die te groot voor de pagina is een exception gooit")]
+        public void WhenTextIsTooBigForGivenPage_ThenThrowException()
+        {
+            //Arrange
+            var canvas = new SKCanvas(new SKBitmap(800, 800));
+            var canvasSmall = new SKCanvas(new SKBitmap(10, 10));
+            var page = new Page(canvas);
+            var pageSmall = new Page(canvasSmall);
+
+
+            //Assert
+            Assert.Throws<ArgumentException>(() =>
+                //Act
+                page.AddText("hello world", text =>
+                {
+                    text.SetTextSize(2000);
+                })
+            );
+
+            Assert.Throws<ArgumentException>(() =>
+                //Act
+                pageSmall.AddText("hello world", text =>
+                {
+                })
+            );
         }
     }
 }
