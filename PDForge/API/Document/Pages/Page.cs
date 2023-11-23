@@ -7,7 +7,6 @@ namespace PDForgeAPI.API.Document.Pages
 
     public class Page : IPageBuilder
     {
-        private List<Element> elements = new List<Element>();
 
         private SKCanvas canvas;
 

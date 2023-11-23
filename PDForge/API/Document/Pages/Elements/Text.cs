@@ -17,8 +17,10 @@ namespace PDForgeAPI.API.Document.Pages.Elements
         public Text(string text, float yPosition)
         {
             content = text;
-            styling = new SKPaint();
-            styling.Typeface = SKTypeface.FromFamilyName(Fonts.Arial);
+            styling = new SKPaint
+            {
+                Typeface = SKTypeface.FromFamilyName(Fonts.Arial)
+            };
             lastYPosition = yPosition;
         }
 

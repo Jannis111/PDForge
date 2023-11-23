@@ -11,7 +11,10 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
     public class AddTextTest
     {
 
-        private Text? text;
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
+        //value is changed in SetUp method of testclass so it will never be null
+        private Text text;
+
 
         [SetUp]
         public void SetUp()
@@ -25,9 +28,10 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
         public void WhenSetAlignment_ThenSetAlignment()
         {
             //arrange
-            var expectedResult = new SKPaint();
-
-            expectedResult.TextAlign = SKTextAlign.Left;
+            var expectedResult = new SKPaint
+            {
+                TextAlign = SKTextAlign.Left
+            };
 
             //act
 
@@ -60,8 +64,10 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
         public void SetTextSize_ShouldUpdateSize()
         {
             // Arrange
-            var expectedResult = new SKPaint();
-            expectedResult.TextSize = 12;
+            var expectedResult = new SKPaint
+            {
+                TextSize = 12
+            };
 
             // Act
             text.SetTextSize(12);
@@ -125,9 +131,6 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
         [Description("Controleert of SetStrikethrough doorhalen van tekst activeert.")]
         public void SetStrikethrough_ShouldEnableStrikethrough()
         {
-            // Arrange
-            var text = new Text("Sample", 0);
-
             // Act
             text.SetStrikethrough();
 
@@ -143,7 +146,6 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
         public void SetItalics_ShouldEnableItalics()
         {
             // Arrange
-            var text = new Text("Sample", 0);
             text.SetFont(Fonts.Arial);
 
             // Act
@@ -159,8 +161,10 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
         public void WhenSetAlignmentCenter_ThenReturnSKDocumentWithGivenAlignment()
         {
             //Arrange
-            var expectedResult = new SKPaint();
-            expectedResult.TextAlign = SKTextAlign.Center;
+            var expectedResult = new SKPaint
+            {
+                TextAlign = SKTextAlign.Center
+            };
 
             //Act
             text.SetAlignment(Alignment.Center);
@@ -175,8 +179,10 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
         public void WhenSetAlignmentRight_ThenReturnSKDocumentWithGivenAlignment()
         {
             //Arrange
-            var expectedResult = new SKPaint();
-            expectedResult.TextAlign = SKTextAlign.Right;
+            var expectedResult = new SKPaint
+            {
+                TextAlign = SKTextAlign.Right
+            };
 
             //Act
             text.SetAlignment(Alignment.Right);

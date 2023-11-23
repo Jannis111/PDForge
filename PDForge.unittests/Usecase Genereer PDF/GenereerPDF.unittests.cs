@@ -1,14 +1,12 @@
 ﻿using FluentAssertions;
 using NUnit.Framework;
 using PDForgeAPI.API.Document;
-using PDForgeAPI.API.Document.Pages;
 using SkiaSharp;
 
 namespace API.unittests.Usecase_Genereer_PDF
 {
     public class GenereerPDF
     {
-        private readonly string defaultname = "untitled";
 
         [Test]
         [Author("Can, Jannis en Pascal")]
@@ -74,7 +72,6 @@ namespace API.unittests.Usecase_Genereer_PDF
         public void WhenSetDimensionsIsCalled_ThenReturnSKDocumentWithGivenDimensions()
         {
             //Arrange
-            var defaultPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, defaultname + ".pdf");
             var width = 500;
             var height = 100;
 
@@ -92,7 +89,6 @@ namespace API.unittests.Usecase_Genereer_PDF
         public void WhenSetDimensionsIsNotCalled_ThenReturnSKDocumentWithDefaultDimensions()
         {
             //Arrange
-            var defaultPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, defaultname + ".pdf");
             var defaultWitdh = 597.600037f;
             var defaultHeight = 842.399963f;
 
@@ -129,7 +125,7 @@ namespace API.unittests.Usecase_Genereer_PDF
         public void WhenSetMarginsIsNotCalled_ThenReturnSKDocumentWithDefaultMargins()
         {
             //arrange
-            SKRect expectedSKRect = new SKRect(72, 72, (float)525.6, (float)770.4);
+            SKRect expectedSKRect = new(72, 72, (float)525.6, (float)770.4);
 
             //act
             PDF result = (PDF)PDForgeAPI.API.PDForge.Create();
@@ -175,15 +171,12 @@ namespace API.unittests.Usecase_Genereer_PDF
         [Description("Usecase stap 7: De ontwikkelaar geeft aan de pdf te willen genereren")]
         public void WhenGenerateIsCalledWithPage_ThenThrowNoException()
         {
-            //Arrange
-            Action<IPageBuilder> action = action => { };
-
             //Assert
             Assert.DoesNotThrow(() =>
             //Act
             PDForgeAPI.API.PDForge
                 .Create()
-                .AddPage(action)
+                .AddPage((page) => { })
                 .GeneratePDF()
             );
         }
