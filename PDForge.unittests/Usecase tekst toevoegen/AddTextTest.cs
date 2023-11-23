@@ -10,7 +10,7 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
     public class AddTextTest
     {
 
-        private Text text;
+        private Text? text;
 
         [SetUp]
         public void SetUp()
