@@ -268,6 +268,46 @@ namespace PDForge.unittests.Usecase_tekst_toevoegen
                 })
             );
         }
+
+        [Test]
+        [Author("Pascal")]
+        [Description("Verifieert dat lorem ipsum placeholder een tekst teruggeeft")]
+        public void WhenLoremIpsumIsCalled_ThenReturnText()
+        {
+            //Arrange
+            var canvas = new SKCanvas(new SKBitmap(800, 800));
+            var page = new Page(canvas);
+
+            //Act
+            page.AddText(Placeholders.LoremIpsum, text => { });
+
+            //Assert
+            Assert.NotZero(page.currentVerticalPosition);
+        }
+
+        [Test]
+        [Author("Pascal")]
+        [Description("Verifieert dat lege colors optie een exception gooit")]
+        public void WhenColorIsEmpty_ThenThrowException()
+        {
+            //Assert
+            Assert.Throws<ArgumentException>(() =>
+                  //Act
+                  Colors.ToSKColor("")
+            );
+        }
+
+        [Test]
+        [Author("Pascal")]
+        [Description("Verifieert dat ongeldige hexcode een exception gooit")]
+        public void WhenColorIsInvalid_ThenThrowException()
+        {
+            //Assert
+            Assert.Throws<ArgumentException>(() =>
+                //Act
+                Colors.ToSKColor("invalid")
+            );
+        }
     }
 }
 
