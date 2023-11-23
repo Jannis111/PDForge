@@ -180,5 +180,37 @@ namespace API.unittests.Usecase_Genereer_PDF
                 .GeneratePDF()
             );
         }
+
+        [Test]
+        [Author("Pascal")]
+        [Description("Extra test: Filepath bestaat niet")]
+        public void WhenWrongFilePathIsGiven_ThrowException()
+        {
+            //Assert
+            var wrongPath = "WrongPathException";
+            Assert.Throws<DirectoryNotFoundException>(() =>
+            //Act
+            PDForgeAPI.API.PDForge.Create()
+            .SetFilePath(wrongPath)
+            .AddPage((page) => { })
+            .GeneratePDF()
+            );
+        }
+
+        [Test]
+        [Author("Pascal")]
+        [Description("Extra test: Margin te groot")]
+        public void WhenMarginIsTooBig_ThrowException()
+        {
+            //Assert
+            var margin = 100;
+            Assert.Throws<ArgumentException>(() =>
+                       //Act
+                       PDForgeAPI.API.PDForge.Create()
+                       .SetMargins(margin, Unit.CM)
+                       .AddPage((page) => { })
+                       .GeneratePDF()
+                       );
+        }
     }
 }
