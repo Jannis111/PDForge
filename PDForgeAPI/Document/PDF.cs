@@ -53,6 +53,10 @@ namespace PDForgeAPI.Document
 
         public IPDFBuilderReduced SetFilePath(string path)
         {
+            if (!Directory.Exists(path))
+            {
+                throw new DirectoryNotFoundException($"Directory not found:{path}");
+            }
             this.path = path;
             return this;
         }
