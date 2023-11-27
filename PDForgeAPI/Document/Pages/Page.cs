@@ -5,7 +5,7 @@ using SkiaSharp;
 namespace PDForgeAPI.Document.Pages
 {
 
-    public class Page : IPageBuilder
+    internal class Page : IPageBuilder
     {
 
         private SKCanvas canvas;
@@ -20,10 +20,10 @@ namespace PDForgeAPI.Document.Pages
             canvas = page;
         }
 
-        public IPageBuilder AddText(string text, Action<ITextBuilder> action)
+        public IPageBuilder AddText(string text, Action<ITextBuilder> configureText)
         {
             var newText = new Text(text, currentVerticalPosition);
-            action(newText);
+            configureText(newText);
             newText.Draw(canvas);
             currentVerticalPosition = newText.lastYPosition;
             return this;

@@ -11,13 +11,13 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
         [Test]
         [Author("Can, Jannis en Pascal")]
         [Description("Usecase stap 1: De ontwikkelaar geeft aan een PDF bestand te willen creeëren")]
-        public void WhenCreateIsCalled_ThenReturnNewSKDocument()
+        public void WhenCreateIsCalled_ThenReturnNewPDFObject()
         {
             //Act
-            var result = ((PDF)PDForge.Create()).document;
+            var result = PDForge.Create();
 
             //Assert
-            (result).Should().BeOfType<SKDocument>();
+            (result).Should().BeOfType<PDF>();
         }
 
 
@@ -106,17 +106,18 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
         public void WhenSetMarginsIsCalled_ThenReturnSKDocumentWithGivenMargins()
         {
             //Arrange
-            var margin = 1;
+            var margin = 3;
             var width = 10;
             var height = 20;
-            var expectedRect = new SKRect(margin * 72, margin * 72, (width - margin) * 72, (height - margin) * 72);
+            var expectedMargin = margin * 72; //for unit Inch
+
             //Act
             var result = (PDF)PDForge.Create()
                 .SetDimensions(width, height, Unit.INCH)
                 .SetMargins(margin, Unit.INCH);
 
             //assert
-            (result.margin).Should().BeEquivalentTo(expectedRect);
+            Assert.AreEqual(result.margin, expectedMargin);
         }
 
         [Test]
@@ -125,13 +126,13 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
         public void WhenSetMarginsIsNotCalled_ThenReturnSKDocumentWithDefaultMargins()
         {
             //arrange
-            SKRect expectedSKRect = new(72, 72, (float)525.6, (float)770.4);
+            var expectedMargin = 72;
 
             //act
             PDF result = (PDF)PDForge.Create();
 
             //assert
-            (result.margin).Should().BeEquivalentTo(expectedSKRect);
+            Assert.AreEqual(result.margin, expectedMargin);
         }
 
         [Test]
@@ -191,7 +192,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
             Assert.Throws<DirectoryNotFoundException>(() =>
             //Act
             PDForge.Create()
-            .SetFilePath(wrongPath)
+            .SaveToFilePath(wrongPath)
             .AddPage((page) => { })
             .GeneratePDF()
             );

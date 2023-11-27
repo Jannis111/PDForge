@@ -19,48 +19,53 @@ namespace PDForgeAPI.Document
 
         internal string path = AppDomain.CurrentDomain.BaseDirectory;
 
+        internal string name = "untitled";
+
         internal SKDocument document;
-        internal SKRect margin { get; set; } = new SKRect(72, 72, (float)525.6, (float)770.4);
 
+        internal float margin = 72;
 
-        public PDF()
-        {
-            document = SKDocument.CreatePdf(Path.Combine(path, "untitled.pdf"));
-        }
+        internal Stream? stream;
 
         public IPDFBuilderBase SetDocumentName(string name)
         {
-            _ = name.Replace(' ', '_');
-            SKDocumentPdfMetadata metadata = new()
-            {
-                Title = name,
-                Creation = DateTime.Now
-            };
-
-            document.Close();
-            document.Dispose();
-            File.Delete(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "untitled.pdf"));
+            name = name.Replace(' ', '_');
 
             if (Path.Exists(Path.Combine(path, name + ".pdf")))
             {
                 throw new IOException($"File already exists for filepath: {Path.Combine(path, name + ".pdf")}");
             }
 
-            document = SKDocument.CreatePdf(Path.Combine(path, name + ".pdf"), metadata);
+            this.name = name;
 
             return this;
         }
 
-        public IPDFBuilderReduced SetFilePath(string path)
+        public IPDFBuilderReduced SaveToFilePath(string path)
         {
+            if (!Directory.Exists(path))
+            {
+                throw new DirectoryNotFoundException($"Directory not found:{path}");
+            }
             this.path = path;
+            return this;
+        }
+
+        public IPDFBuilderBase SaveToStream(Stream stream)
+        {
+            this.stream = stream;
             return this;
         }
 
 
         public IPDFBuilderBase AddPage(Action<IPageBuilder> action)
         {
-            var canvas = document.BeginPage(width, height, margin);
+            if (this.document == null)
+            {
+                this.document = CreateDocument();
+            }
+            SKRect rectMargin = CalculateSKRect(this.margin);
+            var canvas = document.BeginPage(width, height, rectMargin);
             var pageBuilder = new Page(canvas);
             action(pageBuilder);
             document.EndPage();
@@ -91,26 +96,13 @@ namespace PDForgeAPI.Document
             {
                 throw new InvalidOperationException("No pages added to document");
             }
-
-            var directory = Path.GetDirectoryName(path);
-            if (!Directory.Exists(directory))
-            {
-                throw new DirectoryNotFoundException($"Directory not found:{directory}");
-            }
             document.Close();
         }
 
         public IPDFBuilderBase SetMargins(float margin, Unit unit)
         {
             var marginInPoints = CalculateMargin(margin, unit);
-            if (marginInPoints * 2 <= width && marginInPoints * 2 <= height)
-            {
-                this.margin = CalculateSKRect(marginInPoints);
-            }
-            else
-            {
-                throw new ArgumentException("Margin is too big for this page, change the margin or the dimensions of this page!");
-            }
+            this.margin = marginInPoints;
             return this;
         }
 
@@ -126,12 +118,37 @@ namespace PDForgeAPI.Document
 
         private SKRect CalculateSKRect(float marginInPoints)
         {
-            var leftX = marginInPoints;
-            var leftY = marginInPoints;
-            var rightX = width - marginInPoints;
-            var rightY = height - marginInPoints;
+            if (marginInPoints * 2 <= width && marginInPoints * 2 <= height)
+            {
+                var leftX = marginInPoints;
+                var leftY = marginInPoints;
+                var rightX = width - marginInPoints;
+                var rightY = height - marginInPoints;
 
-            return new SKRect(leftX, leftY, rightX, rightY);
+                return new SKRect(leftX, leftY, rightX, rightY);
+            }
+            else
+            {
+                throw new ArgumentException("Margin is too big for this page, change the margin or the dimensions of this page!");
+            }
+        }
+
+        private SKDocument CreateDocument()
+        {
+            SKDocumentPdfMetadata metadata = new()
+            {
+                Title = name,
+                Creation = DateTime.Now
+            };
+
+            if (this.stream != null)
+            {
+                return SKDocument.CreatePdf(this.stream, metadata);
+            }
+            else
+            {
+                return SKDocument.CreatePdf(Path.Combine(path, this.name + ".pdf"), metadata);
+            }
         }
     }
 }

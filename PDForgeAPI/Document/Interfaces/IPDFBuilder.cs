@@ -1,4 +1,5 @@
 using PDForgeAPI.Document.Pages;
+using SkiaSharp;
 
 namespace PDForgeAPI.Document.Interfaces
 {
@@ -7,7 +8,9 @@ namespace PDForgeAPI.Document.Interfaces
     {
         new IPDFBuilderBase SetDocumentName(string name);
 
-        IPDFBuilderReduced SetFilePath(string path);
+        IPDFBuilderBase SaveToStream(Stream stream);
+
+        IPDFBuilderReduced SaveToFilePath(string path);
 
         new IPDFBuilderBase AddPage(Action<IPageBuilder> action);
 
