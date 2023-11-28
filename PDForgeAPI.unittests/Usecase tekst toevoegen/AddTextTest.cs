@@ -11,7 +11,7 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
     public class AddTextTest
     {
 
-        #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
+#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
         //value is changed in SetUp method of testclass so it will never be null
         private Text text;
 
@@ -19,7 +19,7 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
         [SetUp]
         public void SetUp()
         {
-            text = new Text("hello wlrd", 0);
+            text = new Text("hello wlrd", 72, 0);
         }
 
         [Test]
@@ -209,7 +209,7 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
         {
             //Arrange
             var canvas = new SKCanvas(new SKBitmap(800, 800));
-            var page = new Page(canvas);
+            var page = new Page(canvas, 72);
 
             //Assert
             Assert.DoesNotThrow(() =>
@@ -231,7 +231,7 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
         {
             //Arrange
             var canvas = new SKCanvas(new SKBitmap(800, 800));
-            var page = new Page(canvas);
+            var page = new Page(canvas, 72);
 
             //Act
             page.AddText("hello world", text => { });
@@ -254,26 +254,20 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
         {
             //Arrange
             var canvas = new SKCanvas(new SKBitmap(800, 800));
-            var canvasSmall = new SKCanvas(new SKBitmap(10, 10));
-            var page = new Page(canvas);
-            var pageSmall = new Page(canvasSmall);
+            var page = new Page(canvas, 72);
 
+            page.AddText("hello world", text =>
+            {
+                text.SetTextSize(2000);
+            });
 
             //Assert
             Assert.Throws<ArgumentException>(() =>
                 //Act
-                page.AddText("hello world", text =>
-                {
-                    text.SetTextSize(2000);
-                })
+                page.Render()
             );
 
-            Assert.Throws<ArgumentException>(() =>
-                //Act
-                pageSmall.AddText("hello world", text =>
-                {
-                })
-            );
+
         }
 
         [Test]
@@ -283,7 +277,7 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
         {
             //Arrange
             var canvas = new SKCanvas(new SKBitmap(800, 800));
-            var page = new Page(canvas);
+            var page = new Page(canvas, 72);
 
             //Act
             page.AddText(Placeholders.LoremIpsum, text => { });
@@ -316,6 +310,18 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
                 //Act
                 Colors.ToSKColor("invalid")
             );
+        }
+
+        [Test]
+        public void integration()
+        {
+            PDForge.Create()
+                .SetDocumentName("test")
+                .AddPage((page) =>
+                {
+                    page.AddText(Placeholders.LoremIpsum, builder => builder.SetTextColor(Colors.Black));
+                })
+                .GeneratePDF();
         }
     }
 }

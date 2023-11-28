@@ -12,10 +12,12 @@ namespace PDForgeAPI.Document.Pages.Elements
         internal bool isStrikethrough = false;
         internal Alignment alignment = Alignment.Left;
         public float lastYPosition { get; private set; }
+        internal float margin = 72;
 
 
-        public Text(string text, float yPosition)
+        public Text(string text, float margin, float yPosition)
         {
+            this.margin = margin;
             content = text;
             styling = new SKPaint
             {
@@ -99,14 +101,14 @@ namespace PDForgeAPI.Document.Pages.Elements
 
         public override void Draw(SKCanvas canvas, float currentYPosition)
         {
-            var position = new SKPoint(0, currentYPosition + styling.FontSpacing);
+            var position = new SKPoint(margin, currentYPosition + styling.FontSpacing);
             switch (alignment)
             {
                 case Alignment.Center:
                     position.X = canvas.LocalClipBounds.Width / 2;
                     break;
                 case Alignment.Right:
-                    position.X = canvas.LocalClipBounds.Width;
+                    position.X = canvas.LocalClipBounds.Width - margin;
                     break;
             }
 
@@ -115,6 +117,10 @@ namespace PDForgeAPI.Document.Pages.Elements
 
             foreach (var line in lines)
             {
+                if (position.Y > canvas.LocalClipBounds.Height)
+                {
+                    throw new ArgumentException("Text is too big for this page, change the dimensions of this page!");
+                }
                 canvas.DrawText(line, position, styling);
 
                 // Draw underline or strikethrough if necessary

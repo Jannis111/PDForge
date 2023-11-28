@@ -20,7 +20,7 @@ namespace PDForgeAPI.Document
         internal string path = AppDomain.CurrentDomain.BaseDirectory;
 
         internal SKDocument document;
-        internal SKRect margin { get; set; } = new SKRect(72, 72, (float)525.6, (float)770.4);
+        internal float margin { get; set; } = 72;
 
 
         public PDF()
@@ -60,8 +60,8 @@ namespace PDForgeAPI.Document
 
         public IPDFBuilderBase AddPage(Action<IPageBuilder> action)
         {
-            var canvas = document.BeginPage(width, height, margin);
-            var pageBuilder = new Page(canvas);
+            var canvas = document.BeginPage(width, height);
+            var pageBuilder = new Page(canvas, margin);
             action(pageBuilder);
             pageBuilder.Render();
             document.EndPage();
@@ -106,7 +106,7 @@ namespace PDForgeAPI.Document
             var marginInPoints = CalculateMargin(margin, unit);
             if (marginInPoints * 2 <= width && marginInPoints * 2 <= height)
             {
-                this.margin = CalculateSKRect(marginInPoints);
+                this.margin = marginInPoints;
             }
             else
             {
@@ -123,16 +123,6 @@ namespace PDForgeAPI.Document
                 Unit.INCH => margin * inchConvert,
                 _ => 0
             };
-        }
-
-        private SKRect CalculateSKRect(float marginInPoints)
-        {
-            var leftX = marginInPoints;
-            var leftY = marginInPoints;
-            var rightX = width - marginInPoints;
-            var rightY = height - marginInPoints;
-
-            return new SKRect(leftX, leftY, rightX, rightY);
         }
     }
 }
