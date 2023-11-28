@@ -4,6 +4,6 @@ namespace PDForgeAPI.Document.Pages.Elements
 
     public abstract class Element
     {
-        public abstract void Draw(SKCanvas canvas, float lastYPosition);
+        public abstract void Draw(SKCanvas canvas, float lastYPosition, float margin);
     }
 }

@@ -12,12 +12,11 @@ namespace PDForgeAPI.Document.Pages.Elements
         internal bool isStrikethrough = false;
         internal Alignment alignment = Alignment.Left;
         public float lastYPosition { get; private set; }
-        internal float margin = 72;
 
 
-        public Text(string text, float margin)
+        public Text(string text)
         {
-            this.margin = margin;
+
             content = text;
             styling = new SKPaint
             {
@@ -98,7 +97,7 @@ namespace PDForgeAPI.Document.Pages.Elements
             return this;
         }
 
-        public override void Draw(SKCanvas canvas, float currentYPosition)
+        public override void Draw(SKCanvas canvas, float currentYPosition, float margin)
         {
             var position = new SKPoint(margin, currentYPosition + styling.FontSpacing);
             switch (alignment)
@@ -111,7 +110,7 @@ namespace PDForgeAPI.Document.Pages.Elements
                     break;
             }
 
-            float maxWidth = canvas.LocalClipBounds.Width;
+            float maxWidth = canvas.LocalClipBounds.Width - margin*2;
             var lines = SplitTextIntoLines(content, maxWidth, styling);
 
             foreach (var line in lines)
@@ -141,13 +140,45 @@ namespace PDForgeAPI.Document.Pages.Elements
 
             if (isUnderlined)
             {
-                canvas.DrawLine(position.X, lineY, position.X + textWidth, lineY, styling);
+                float underlineX = position.X;
+
+                switch (alignment)
+                {
+                    case Alignment.Left:
+                        canvas.DrawLine(position.X, lineY, textWidth, lineY, styling);
+                        break;
+                    case Alignment.Center:
+                        underlineX -= textWidth / 2;
+                        float underlineX2 = position.X + textWidth / 2;
+                        canvas.DrawLine(underlineX, lineY, underlineX2, lineY, styling);
+                        break;
+                    case Alignment.Right:
+                        underlineX -= textWidth;
+                        canvas.DrawLine(underlineX, lineY, position.X, lineY, styling);
+                        break;
+                }
             }
 
             if (isStrikethrough)
             {
                 float strikeY = position.Y - lineHeight / 2;
-                canvas.DrawLine(position.X, strikeY, position.X + textWidth, strikeY, styling);
+                float underlineX = position.X;
+
+                switch (alignment)
+                {
+                    case Alignment.Left:
+                        canvas.DrawLine(position.X, strikeY, textWidth, strikeY, styling);
+                        break;
+                    case Alignment.Center:
+                        underlineX -= textWidth / 2;
+                        float underlineX2 = position.X + textWidth / 2;
+                        canvas.DrawLine(underlineX, strikeY, underlineX2, strikeY, styling);
+                        break;
+                    case Alignment.Right:
+                        underlineX -= textWidth;
+                        canvas.DrawLine(underlineX, strikeY, position.X, strikeY, styling);
+                        break;
+                }
             }
         }
 

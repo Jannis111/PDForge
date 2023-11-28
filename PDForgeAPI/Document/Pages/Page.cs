@@ -34,7 +34,7 @@ namespace PDForgeAPI.Document.Pages
 
         public IPageBuilder AddText(string text, Action<ITextBuilder> action)
         {
-            var newText = new Text(text, margin);
+            var newText = new Text(text);
             action(newText);
             elements.Add(newText);
             return this;
@@ -43,7 +43,7 @@ namespace PDForgeAPI.Document.Pages
         {
             foreach (var element in elements)
             {
-                element.Draw(canvas, currentVerticalPosition);
+                element.Draw(canvas, currentVerticalPosition, margin);
                 currentVerticalPosition = element is Text textElement ? textElement.lastYPosition : currentVerticalPosition;
             }
         }

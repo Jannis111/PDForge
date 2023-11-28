@@ -19,7 +19,7 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
         [SetUp]
         public void SetUp()
         {
-            text = new Text("hello wlrd", 72);
+            text = new Text("hello wlrd");
         }
 
         [Test]
