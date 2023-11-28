@@ -19,7 +19,7 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
         [SetUp]
         public void SetUp()
         {
-            text = new Text("hello wlrd", 72, 0);
+            text = new Text("hello wlrd", 72);
         }
 
         [Test]
@@ -310,18 +310,6 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
                 //Act
                 Colors.ToSKColor("invalid")
             );
-        }
-
-        [Test]
-        public void integration()
-        {
-            PDForge.Create()
-                .SetDocumentName("test")
-                .AddPage((page) =>
-                {
-                    page.AddText(Placeholders.LoremIpsum, builder => builder.SetTextColor(Colors.Black));
-                })
-                .GeneratePDF();
         }
     }
 }

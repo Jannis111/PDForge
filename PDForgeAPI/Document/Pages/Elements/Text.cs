@@ -15,7 +15,7 @@ namespace PDForgeAPI.Document.Pages.Elements
         internal float margin = 72;
 
 
-        public Text(string text, float margin, float yPosition)
+        public Text(string text, float margin)
         {
             this.margin = margin;
             content = text;
@@ -23,7 +23,6 @@ namespace PDForgeAPI.Document.Pages.Elements
             {
                 Typeface = SKTypeface.FromFamilyName(Fonts.Arial)
             };
-            lastYPosition = yPosition;
         }
 
         public SKPaint Styling => styling;

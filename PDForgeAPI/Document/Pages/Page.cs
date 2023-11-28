@@ -34,7 +34,7 @@ namespace PDForgeAPI.Document.Pages
 
         public IPageBuilder AddText(string text, Action<ITextBuilder> action)
         {
-            var newText = new Text(text, margin, currentVerticalPosition);
+            var newText = new Text(text, margin);
             action(newText);
             elements.Add(newText);
             return this;
