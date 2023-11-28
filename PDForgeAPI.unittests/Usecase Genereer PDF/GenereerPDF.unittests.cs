@@ -1,9 +1,10 @@
 ﻿using FluentAssertions;
 using NUnit.Framework;
 using PDForgeAPI.Document;
+using PDForgeAPI.Utility;
 using SkiaSharp;
 
-namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
+namespace PDForgeAPI.Usecase_Genereer_PDF
 {
     public class GenereerPDF
     {
@@ -106,17 +107,17 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
         public void WhenSetMarginsIsCalled_ThenReturnSKDocumentWithGivenMargins()
         {
             //Arrange
-            var margin = 1;
+            var margin = 3;
+            var expectedMargin = 3 * 72;
             var width = 10;
             var height = 20;
-            var expectedRect = new SKRect(margin * 72, margin * 72, (width - margin) * 72, (height - margin) * 72);
             //Act
             var result = (PDF)PDForge.Create()
                 .SetDimensions(width, height, Unit.INCH)
                 .SetMargins(margin, Unit.INCH);
 
             //assert
-            (result.margin).Should().BeEquivalentTo(expectedRect);
+            Assert.AreEqual(result.margin, expectedMargin);
         }
 
         [Test]
@@ -125,13 +126,13 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
         public void WhenSetMarginsIsNotCalled_ThenReturnSKDocumentWithDefaultMargins()
         {
             //arrange
-            SKRect expectedSKRect = new(72, 72, (float)525.6, (float)770.4);
+            float expectedMargin = 72;
 
             //act
             PDF result = (PDF)PDForge.Create();
 
             //assert
-            (result.margin).Should().BeEquivalentTo(expectedSKRect);
+            Assert.AreEqual(result.margin, expectedMargin);
         }
 
         [Test]
@@ -176,7 +177,10 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
             //Act
             PDForge
                 .Create()
-                .AddPage((page) => { })
+                .AddPage((page) =>
+                {
+                    page.AddText(Placeholders.LoremIpsum, builder => builder.SetTextColor(Colors.Black));
+                })
                 .GeneratePDF()
             );
         }

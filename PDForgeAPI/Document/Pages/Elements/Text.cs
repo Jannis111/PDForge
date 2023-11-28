@@ -12,10 +12,12 @@ namespace PDForgeAPI.Document.Pages.Elements
         internal bool isStrikethrough = false;
         internal Alignment alignment = Alignment.Left;
         public float lastYPosition { get; private set; }
+        internal float margin = 72;
 
 
-        public Text(string text, float yPosition)
+        public Text(string text, float margin, float yPosition)
         {
+            this.margin = margin;
             content = text;
             styling = new SKPaint
             {
@@ -97,18 +99,16 @@ namespace PDForgeAPI.Document.Pages.Elements
             return this;
         }
 
-        public override void Draw(SKCanvas canvas)
+        public override void Draw(SKCanvas canvas, float currentYPosition)
         {
-            var position = new SKPoint(0, lastYPosition + styling.FontSpacing);
+            var position = new SKPoint(margin, currentYPosition + styling.FontSpacing);
             switch (alignment)
             {
                 case Alignment.Center:
-                    var center = canvas.LocalClipBounds.Width / 2;
-                    position = new SKPoint(center, lastYPosition + styling.FontSpacing);
+                    position.X = canvas.LocalClipBounds.Width / 2;
                     break;
                 case Alignment.Right:
-                    var right = canvas.LocalClipBounds.Width;
-                    position = new SKPoint(right, lastYPosition + styling.FontSpacing);
+                    position.X = canvas.LocalClipBounds.Width - margin;
                     break;
             }
 
@@ -129,6 +129,8 @@ namespace PDForgeAPI.Document.Pages.Elements
                 // Move to the next line
                 position.Y += styling.FontSpacing;
             }
+
+            // Update the last Y position to the end of the last line of text
             lastYPosition = position.Y;
         }
 

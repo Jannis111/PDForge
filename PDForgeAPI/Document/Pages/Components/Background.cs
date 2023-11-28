@@ -5,6 +5,8 @@ namespace PDForgeAPI.Document.Pages.Components
     {
         public SKColor color { get; set; } = SKColors.White;
 
+        public SKImage image { get; set; }
+
     }
 }
 
