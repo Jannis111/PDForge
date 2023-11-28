@@ -20,13 +20,11 @@ namespace PDForgeAPI.Document.Pages
         {
             this.margin = margin;
             this.currentVerticalPosition = margin;
+
+            page.Clear(background.color);
             if (background.image != null)
             {
                 page.DrawImage(background.image, new SKRect(0, 0, page.LocalClipBounds.Width, page.LocalClipBounds.Height));
-            }
-            else
-            {
-                page.Clear(background.color);
             }
 
             canvas = page;
