@@ -10,7 +10,7 @@ namespace PDForgeAPI.Document.Pages.Elements
 
         private int alignment;
 
-        public override void Draw(SKCanvas canvas)
+        public override void Draw(SKCanvas canvas, float lastYPosition)
         {
             throw new NotImplementedException();
         }

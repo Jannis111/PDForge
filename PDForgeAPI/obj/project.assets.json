@@ -189,27 +189,25 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\pasca\\.nuget\\packages\\": {}
+    "/Users/frejkeyser/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForgeAPI\\PDForgeAPI.csproj",
+      "projectUniqueName": "/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForgeAPI/PDForgeAPI.csproj",
       "projectName": "PDForgeAPI",
-      "projectPath": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForgeAPI\\PDForgeAPI.csproj",
-      "packagesPath": "C:\\Users\\pasca\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForgeAPI\\obj\\",
+      "projectPath": "/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForgeAPI/PDForgeAPI.csproj",
+      "packagesPath": "/Users/frejkeyser/.nuget/packages/",
+      "outputPath": "/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForgeAPI/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\pasca\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        "/Users/frejkeyser/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net7.0"
       ],
       "sources": {
-        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForge\\bin\\Release": {},
+        "/usr/local/share/dotnet/library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -249,7 +247,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.403\\RuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.100/RuntimeIdentifierGraph.json"
       }
     }
   }

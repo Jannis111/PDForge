@@ -13,6 +13,7 @@ namespace PDForgeAPI.Document.Pages
         private Background background = new();
 
         internal float currentVerticalPosition = 0;
+        private List<Element> elements = new List<Element>();
 
         public Page(SKCanvas page)
         {
@@ -24,9 +25,19 @@ namespace PDForgeAPI.Document.Pages
         {
             var newText = new Text(text, currentVerticalPosition);
             action(newText);
-            newText.Draw(canvas);
+            elements.Add(newText);
             currentVerticalPosition = newText.lastYPosition;
             return this;
+        }
+        public void Render()
+        {
+            canvas.Clear(background.color);
+
+            foreach (var element in elements)
+            {
+                element.Draw(canvas, currentVerticalPosition);
+                currentVerticalPosition = element is Text textElement ? textElement.lastYPosition : currentVerticalPosition;
+            }
         }
 
     }

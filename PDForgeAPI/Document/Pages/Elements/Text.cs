@@ -97,18 +97,16 @@ namespace PDForgeAPI.Document.Pages.Elements
             return this;
         }
 
-        public override void Draw(SKCanvas canvas)
+        public override void Draw(SKCanvas canvas, float currentYPosition)
         {
-            var position = new SKPoint(0, lastYPosition + styling.FontSpacing);
+            var position = new SKPoint(0, currentYPosition + styling.FontSpacing);
             switch (alignment)
             {
                 case Alignment.Center:
-                    var center = canvas.LocalClipBounds.Width / 2;
-                    position = new SKPoint(center, lastYPosition + styling.FontSpacing);
+                    position.X = canvas.LocalClipBounds.Width / 2;
                     break;
                 case Alignment.Right:
-                    var right = canvas.LocalClipBounds.Width;
-                    position = new SKPoint(right, lastYPosition + styling.FontSpacing);
+                    position.X = canvas.LocalClipBounds.Width;
                     break;
             }
 
@@ -117,10 +115,6 @@ namespace PDForgeAPI.Document.Pages.Elements
 
             foreach (var line in lines)
             {
-                if (position.Y > canvas.LocalClipBounds.Height)
-                {
-                    throw new ArgumentException("Text is too big for this page, change the dimensions of this page!");
-                }
                 canvas.DrawText(line, position, styling);
 
                 // Draw underline or strikethrough if necessary
@@ -129,6 +123,8 @@ namespace PDForgeAPI.Document.Pages.Elements
                 // Move to the next line
                 position.Y += styling.FontSpacing;
             }
+
+            // Update the last Y position to the end of the last line of text
             lastYPosition = position.Y;
         }
 

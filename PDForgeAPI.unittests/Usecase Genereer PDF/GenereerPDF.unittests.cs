@@ -1,9 +1,10 @@
 ﻿using FluentAssertions;
 using NUnit.Framework;
 using PDForgeAPI.Document;
+using PDForgeAPI.Utility;
 using SkiaSharp;
 
-namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
+namespace PDForgeAPI.Usecase_Genereer_PDF
 {
     public class GenereerPDF
     {
@@ -176,7 +177,9 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
             //Act
             PDForge
                 .Create()
-                .AddPage((page) => { })
+                .AddPage((page) =>
+                {
+                    page.AddText(Placeholders.LoremIpsum, builder => builder.SetTextColor(Colors.Black)); })
                 .GeneratePDF()
             );
         }

@@ -235,13 +235,17 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
 
             //Act
             page.AddText("hello world", text => { });
+            page.Render();
             var result1 = page.currentVerticalPosition;
+
             page.AddText("hello world", text => { });
+            page.Render();
             var result2 = page.currentVerticalPosition;
 
             //Assert
             Assert.Less(result1, result2);
         }
+
 
         [Test]
         [Author("Pascal")]
@@ -283,10 +287,12 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
 
             //Act
             page.AddText(Placeholders.LoremIpsum, text => { });
+            page.Render();
 
             //Assert
             Assert.NotZero(page.currentVerticalPosition);
         }
+
 
         [Test]
         [Author("Pascal")]
