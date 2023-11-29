@@ -1,7 +1,3 @@
-using PDForgeAPI.Document.Interfaces;
-using PDForgeAPI.Document.Pages;
-using SkiaSharp;
-
 namespace PDForgeAPI.Document
 {
     public class PDF : IPDFBuilder
@@ -22,6 +18,7 @@ namespace PDForgeAPI.Document
         internal string name = "untitled";
 
         internal SKDocument document;
+        internal SKRect margin { get; set; } = new SKRect(72, 72, (float)525.6, (float)770.4);
 
         internal float margin = 72;
 
@@ -67,7 +64,10 @@ namespace PDForgeAPI.Document
             SKRect rectMargin = CalculateSKRect(this.margin);
             var canvas = document.BeginPage(width, height, rectMargin);
             var pageBuilder = new Page(canvas);
+            var canvas = document.BeginPage(width, height);
+            var pageBuilder = new Page(canvas, margin);
             action(pageBuilder);
+            pageBuilder.Render();
             document.EndPage();
             nPages++;
             return this;
@@ -102,7 +102,14 @@ namespace PDForgeAPI.Document
         public IPDFBuilderBase SetMargins(float margin, Unit unit)
         {
             var marginInPoints = CalculateMargin(margin, unit);
-            this.margin = marginInPoints;
+            if (marginInPoints * 2 <= width && marginInPoints * 2 <= height)
+            {
+                this.margin = marginInPoints;
+            }
+            else
+            {
+                throw new ArgumentException("Margin is too big for this page, change the margin or the dimensions of this page!");
+            }
             return this;
         }
 
