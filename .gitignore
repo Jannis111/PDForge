@@ -13,4 +13,11 @@ PDForge.unittests/obj
 # Per user settings files
 Folder.DotSettings.user
 PDForge.sln.DotSettings.user
-.DS_Store
+
+#Frej's stoute files
+# Ignore macOS system files
+**/.DS_Store
+
+# Ignore build output directories
+**/bin/
+**/obj/
