@@ -110,7 +110,7 @@ namespace PDForgeAPI.Document.Pages.Elements
                     break;
             }
 
-            float maxWidth = canvas.LocalClipBounds.Width - margin*2;
+            float maxWidth = canvas.LocalClipBounds.Width - margin * 2;
             var lines = SplitTextIntoLines(content, maxWidth, styling);
 
             foreach (var line in lines)

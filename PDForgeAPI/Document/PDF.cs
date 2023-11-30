@@ -19,47 +19,51 @@ namespace PDForgeAPI.Document
 
         internal string path = AppDomain.CurrentDomain.BaseDirectory;
 
+        internal string name = "untitled";
+
         internal SKDocument document;
-        internal float margin { get; set; } = 72;
 
+        internal float margin = 72;
 
-        public PDF()
-        {
-            document = SKDocument.CreatePdf(Path.Combine(path, "untitled.pdf"));
-        }
+        internal Stream? stream;
 
         public IPDFBuilderBase SetDocumentName(string name)
         {
-            _ = name.Replace(' ', '_');
-            SKDocumentPdfMetadata metadata = new()
-            {
-                Title = name,
-                Creation = DateTime.Now
-            };
-
-            document.Close();
-            document.Dispose();
-            File.Delete(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "untitled.pdf"));
+            name = name.Replace(' ', '_');
 
             if (Path.Exists(Path.Combine(path, name + ".pdf")))
             {
                 throw new IOException($"File already exists for filepath: {Path.Combine(path, name + ".pdf")}");
             }
 
-            document = SKDocument.CreatePdf(Path.Combine(path, name + ".pdf"), metadata);
+            this.name = name;
 
             return this;
         }
 
-        public IPDFBuilderReduced SetFilePath(string path)
+        public IPDFBuilderReduced SaveToFilePath(string path)
         {
+            if (!Directory.Exists(path))
+            {
+                throw new DirectoryNotFoundException($"Directory not found:{path}");
+            }
             this.path = path;
+            return this;
+        }
+
+        public IPDFBuilderBase SaveToStream(Stream stream)
+        {
+            this.stream = stream;
             return this;
         }
 
 
         public IPDFBuilderBase AddPage(Action<IPageBuilder> action)
         {
+            if (this.document == null)
+            {
+                this.document = CreateDocument();
+            }
             var canvas = document.BeginPage(width, height);
             var pageBuilder = new Page(canvas, margin);
             action(pageBuilder);
@@ -92,12 +96,6 @@ namespace PDForgeAPI.Document
             {
                 throw new InvalidOperationException("No pages added to document");
             }
-
-            var directory = Path.GetDirectoryName(path);
-            if (!Directory.Exists(directory))
-            {
-                throw new DirectoryNotFoundException($"Directory not found:{directory}");
-            }
             document.Close();
         }
 
@@ -123,6 +121,24 @@ namespace PDForgeAPI.Document
                 Unit.INCH => margin * inchConvert,
                 _ => 0
             };
+        }
+
+        private SKDocument CreateDocument()
+        {
+            SKDocumentPdfMetadata metadata = new()
+            {
+                Title = name,
+                Creation = DateTime.Now
+            };
+
+            if (this.stream != null)
+            {
+                return SKDocument.CreatePdf(this.stream, metadata);
+            }
+            else
+            {
+                return SKDocument.CreatePdf(Path.Combine(path, this.name + ".pdf"), metadata);
+            }
         }
     }
 }
