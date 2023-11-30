@@ -1,7 +1,5 @@
-﻿using System.Drawing;
-using NUnit.Framework;
+﻿using NUnit.Framework;
 using PDForgeAPI.Document.Pages;
-using PDForgeAPI.Document.Pages.Components;
 using PDForgeAPI.Document.Pages.Elements;
 using PDForgeAPI.Utility;
 using SkiaSharp;
@@ -216,9 +214,9 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
             //Assert
             Assert.DoesNotThrow(() =>
                 //Act
-                page.AddHeader((header =>
+                page.AddBody((body =>
                         {
-                            header.AddText("hello world", text =>
+                            body.AddText("hello world", text =>
                             {
                                 text.SetBold()
                                     .SetStrikethrough()
@@ -250,35 +248,35 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
         //     //Assert
         //     Assert.Less(result1, result2);
         // }
-        
+
         [Test]
         [Author("Frej")]
         [Description("Verifies that text is placed under each other when AddText is called twice")]
-        public void WhenAddTextIsCalledTwice_ThenDrawTextUnderEachOther_2()
+        public void WhenAddTextIsCalledTwice_ThenDrawTextUnderEachOther()
         {
             // Arrange
             var canvas = new SKCanvas(new SKBitmap(800, 800));
             var page = new Page(canvas, 72);
 
             // Act
-            page.AddHeader(header =>
+            page.AddBody(body =>
             {
-                header.AddText("hello world", text => { });
+                body.AddText("hello world", text => { });
             });
             page.Render();
             var result1 = page.currentVerticalPosition;
-            
-            page.AddHeader(header =>
+
+            page.AddBody(body =>
             {
-                header.AddText("hello world", text => { });
+                body.AddText("hello world", text => { });
             });
             page.Render();
             var result2 = page.currentVerticalPosition;
-            
+
             Assert.Less(result1, result2);
         }
 
-        
+
 
         [Test]
         [Author("Frej Keyser")]
@@ -289,9 +287,9 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
             var canvas = new SKCanvas(new SKBitmap(800, 800));
             var page = new Page(canvas, 72);
 
-            page.AddHeader(header =>
+            page.AddBody(body =>
             {
-                header.AddText("hello world", text => { text.SetTextSize(2000); });
+                body.AddText("hello world", text => { text.SetTextSize(2000); });
             });
 
             // Act & Assert
@@ -309,7 +307,7 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
             var page = new Page(canvas, 72);
 
             //Act
-            page.AddHeader(Header => { Header.AddText(Placeholders.LoremIpsum, text => { }); });
+            page.AddBody(body => { body.AddText(Placeholders.LoremIpsum, text => { }); });
             page.Render();
 
             //Assert
@@ -340,24 +338,24 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
                 Colors.ToSKColor("invalid")
             );
         }
-        
+
         [Test]
         public void IntegratieTest()
         {
             PDForge.Create()
                 .AddPage(pageBuilder =>
                 {
-                    pageBuilder.AddHeader(header =>
+                    pageBuilder.AddBody(body =>
                     {
-                        header.AddText(Placeholders.LoremIpsum,
+                        body.AddText(Placeholders.LoremIpsum,
                             textBuilder => { textBuilder.SetItalics().SetUnderline().SetStrikethrough(); }
-                        );
-                            header.AddText(Placeholders.LoremIpsum,
-                                builder => { builder.SetItalics().SetUnderline().SetStrikethrough(); })
-                            ;
-                            header.AddText(Placeholders.LoremIpsum,
-                                builder => { builder.SetItalics().SetUnderline().SetStrikethrough().SetTextColor(Colors.Blue.Accent1).SetTextSize(14); })
-                            ;
+                        )
+                        .AddText(Placeholders.LoremIpsum,
+                            builder => { builder.SetItalics().SetUnderline().SetStrikethrough(); })
+
+                        .AddText(Placeholders.LoremIpsum,
+                            builder => { builder.SetItalics().SetUnderline().SetStrikethrough().SetTextColor(Colors.Blue.Accent1).SetTextSize(14); })
+                        ;
                     });
                 })
                 .GeneratePDF()
@@ -365,6 +363,7 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
             ;
 
         }
+
     }
 }
 

@@ -16,7 +16,7 @@ namespace PDForgeAPI.Document.Pages
 
         internal float currentVerticalPosition = 72;
         internal float margin;
-        
+
         public List<ElementContainer> containers = new List<ElementContainer>();
 
 
@@ -33,12 +33,20 @@ namespace PDForgeAPI.Document.Pages
             canvas = page;
         }
 
-        
-        
+
+
         public void Render()
         {
+            if (!(containers.Any(obj => obj.GetType() == typeof(Header))))
+            {
+                var header = new Header();
+                //headerAction(header);
+                containers.Add(header);
+            }
+
             foreach (var container in containers)
             {
+
                 foreach (var element in container.Elements)
                 {
                     element.Draw(canvas, currentVerticalPosition, margin);
@@ -52,6 +60,22 @@ namespace PDForgeAPI.Document.Pages
             ElementContainer header = new Header();
             configureHeader(header);
             containers.Add(header);
+            return this;
+        }
+
+        public IPageBuilder AddBody(Action<ElementContainer> configureBody)
+        {
+            ElementContainer body = new Body();
+            configureBody(body);
+            containers.Add(body);
+            return this;
+        }
+
+        public IPageBuilder AddFooter(Action<ElementContainer> configureFooter)
+        {
+            ElementContainer footer = new Footer();
+            configureFooter(footer);
+            containers.Add(footer);
             return this;
         }
     }

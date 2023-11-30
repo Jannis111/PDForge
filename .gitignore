@@ -13,3 +13,4 @@ PDForge.unittests/obj
 # Per user settings files
 Folder.DotSettings.user
 PDForge.sln.DotSettings.user
+.DS_Store
