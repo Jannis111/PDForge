@@ -1,4 +1,5 @@
-﻿using PDForgeAPI.Document.Pages.Components;
+﻿using PDForgeAPI.Document.Interfaces;
+using PDForgeAPI.Document.Pages.Components;
 using PDForgeAPI.Document.Pages.Elements;
 using SkiaSharp;
 
@@ -8,19 +9,21 @@ namespace PDForgeAPI.Document.Pages
     public class Page : IPageBuilder
     {
 
+
         private SKCanvas canvas;
 
         private Background background = new();
 
         internal float currentVerticalPosition = 72;
-        private List<Element> elements = new List<Element>();
         internal float margin;
+
+        public List<ElementContainer> containers = new List<ElementContainer>();
+
 
         public Page(SKCanvas page, float margin)
         {
             this.margin = margin;
             this.currentVerticalPosition = margin;
-
             page.Clear(background.color);
             if (background.image != null)
             {
@@ -30,22 +33,51 @@ namespace PDForgeAPI.Document.Pages
             canvas = page;
         }
 
-        public IPageBuilder AddText(string text, Action<ITextBuilder> action)
-        {
-            var newText = new Text(text);
-            action(newText);
-            elements.Add(newText);
-            return this;
-        }
+
+
         public void Render()
         {
-            foreach (var element in elements)
+            if (!(containers.Any(obj => obj.GetType() == typeof(Header))))
             {
-                element.Draw(canvas, currentVerticalPosition, margin);
-                currentVerticalPosition = element is Text textElement ? textElement.lastYPosition : currentVerticalPosition;
+                var header = new Header();
+                //headerAction(header);
+                containers.Add(header);
+            }
+
+            foreach (var container in containers)
+            {
+
+                foreach (var element in container.Elements)
+                {
+                    element.Draw(canvas, currentVerticalPosition, margin);
+                    currentVerticalPosition = element is Text textElement ? textElement.lastYPosition : currentVerticalPosition;
+                }
             }
         }
 
+        public IPageBuilder AddHeader(Action<ElementContainer> configureHeader)
+        {
+            ElementContainer header = new Header();
+            configureHeader(header);
+            containers.Add(header);
+            return this;
+        }
+
+        public IPageBuilder AddBody(Action<ElementContainer> configureBody)
+        {
+            ElementContainer body = new Body();
+            configureBody(body);
+            containers.Add(body);
+            return this;
+        }
+
+        public IPageBuilder AddFooter(Action<ElementContainer> configureFooter)
+        {
+            ElementContainer footer = new Footer();
+            configureFooter(footer);
+            containers.Add(footer);
+            return this;
+        }
     }
 }
 

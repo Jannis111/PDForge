@@ -214,61 +214,88 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
             //Assert
             Assert.DoesNotThrow(() =>
                 //Act
-                page.AddText("hello world", text =>
-                {
-                    text.SetBold()
-                    .SetStrikethrough()
-                    .SetItalics()
-                    .SetUnderline();
-                })
-            );
+                page.AddBody((body =>
+                        {
+                            body.AddText("hello world", text =>
+                            {
+                                text.SetBold()
+                                    .SetStrikethrough()
+                                    .SetItalics()
+                                    .SetUnderline();
+                            });
+                        }
+                    )));
         }
 
+        // [Test]
+        // [Author("Pascal")]
+        // [Description("Verifieert dat tekst onderelkaar wordt geplaatst nadat het twee keer wordt aangeroepen")]
+        // public void WhenAddTextIsCalledTwice_ThenDrawTextUnderEachOther()
+        // {
+        //     //Arrange
+        //     var canvas = new SKCanvas(new SKBitmap(800, 800));
+        //     var page = new Page(canvas, 72);
+        //
+        //     //Act
+        //     page.Header.AddText("hello world", text => { });
+        //     page.Render();
+        //     var result1 = page.currentVerticalPosition;
+        //
+        //     page.Header.AddText("hello world", text => { });
+        //     page.Render();
+        //     var result2 = page.currentVerticalPosition;
+        //
+        //     //Assert
+        //     Assert.Less(result1, result2);
+        // }
+
         [Test]
-        [Author("Pascal")]
-        [Description("Verifieert dat tekst onderelkaar wordt geplaatst nadat het twee keer wordt aangeroepen")]
+        [Author("Frej")]
+        [Description("Verifies that text is placed under each other when AddText is called twice")]
         public void WhenAddTextIsCalledTwice_ThenDrawTextUnderEachOther()
         {
-            //Arrange
+            // Arrange
             var canvas = new SKCanvas(new SKBitmap(800, 800));
             var page = new Page(canvas, 72);
 
-            //Act
-            page.AddText("hello world", text => { });
+            // Act
+            page.AddBody(body =>
+            {
+                body.AddText("hello world", text => { });
+            });
             page.Render();
             var result1 = page.currentVerticalPosition;
 
-            page.AddText("hello world", text => { });
+            page.AddBody(body =>
+            {
+                body.AddText("hello world", text => { });
+            });
             page.Render();
             var result2 = page.currentVerticalPosition;
 
-            //Assert
             Assert.Less(result1, result2);
         }
 
 
+
         [Test]
-        [Author("Pascal")]
+        [Author("Frej Keyser")]
         [Description("Verifieert dat tekst die te groot voor de pagina is een exception gooit")]
-        public void WhenTextIsTooBigForGivenPage_ThenThrowException()
+        public void WhenTextIsTooBigForGivenPage_ThenThrowException_2()
         {
-            //Arrange
+            // Arrange
             var canvas = new SKCanvas(new SKBitmap(800, 800));
             var page = new Page(canvas, 72);
 
-            page.AddText("hello world", text =>
+            page.AddBody(body =>
             {
-                text.SetTextSize(2000);
+                body.AddText("hello world", text => { text.SetTextSize(2000); });
             });
 
-            //Assert
-            Assert.Throws<ArgumentException>(() =>
-                //Act
-                page.Render()
-            );
-
-
+            // Act & Assert
+            Assert.Throws<ArgumentException>(() => page.Render());
         }
+
 
         [Test]
         [Author("Pascal")]
@@ -280,7 +307,7 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
             var page = new Page(canvas, 72);
 
             //Act
-            page.AddText(Placeholders.LoremIpsum, text => { });
+            page.AddBody(body => { body.AddText(Placeholders.LoremIpsum, text => { }); });
             page.Render();
 
             //Assert
@@ -311,6 +338,32 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
                 Colors.ToSKColor("invalid")
             );
         }
+
+        [Test]
+        public void IntegratieTest()
+        {
+            PDForge.Create()
+                .AddPage(pageBuilder =>
+                {
+                    pageBuilder.AddBody(body =>
+                    {
+                        body.AddText(Placeholders.LoremIpsum,
+                            textBuilder => { textBuilder.SetItalics().SetUnderline().SetStrikethrough(); }
+                        )
+                        .AddText(Placeholders.LoremIpsum,
+                            builder => { builder.SetItalics().SetUnderline().SetStrikethrough(); })
+
+                        .AddText(Placeholders.LoremIpsum,
+                            builder => { builder.SetItalics().SetUnderline().SetStrikethrough().SetTextColor(Colors.Blue.Accent1).SetTextSize(14); })
+                        ;
+                    });
+                })
+                .GeneratePDF()
+                ;
+            ;
+
+        }
+
     }
 }
 
