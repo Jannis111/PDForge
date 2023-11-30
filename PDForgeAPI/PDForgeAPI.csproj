@@ -6,7 +6,17 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <Title>PDForge API</Title>
-    <Description>API created for Covadis that can be used to generate PDF files.</Description>
+    <Description>API created for Covadis that can be used to generate PDF files.
+
+Created during the OOSE-project 2023/24 by projectgroup Bennekum.
+
+Authors:
+- Can Isguzar
+- Frej Keyser
+- Jannis Geerts
+- Koen Frohn
+- Pascal Osterop</Description>
+    <PackageIcon>PDForge logo 1.png</PackageIcon>
   </PropertyGroup>
 
   <ItemGroup>
@@ -23,6 +33,13 @@
 	<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
 		<_Parameter1>PDForgeAPI.unittests</_Parameter1>
 		</AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\..\Downloads\PDForge logo 1.png">
+      <Pack>True</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
   </ItemGroup>
 	
 </Project>
