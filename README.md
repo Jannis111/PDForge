@@ -1,1 +1,1 @@
-![Example Image](https://imgur.com/a/gzvy6a4)
+![Example Image](https://imgur.com/X6lvZhd)
