@@ -1,1 +1,1 @@
-![Example Image](https://imgur.com/X6lvZhd)
+![PDForge logo](https://i.imgur.com/X6lvZhd.png)
