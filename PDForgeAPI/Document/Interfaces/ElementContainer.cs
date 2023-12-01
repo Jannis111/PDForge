@@ -5,12 +5,13 @@ namespace PDForgeAPI.Document.Interfaces;
 
 public class ElementContainer
 {
-    public List<Element> Elements = new List<Element>();
+    public List<Element> elements = new();
+
     public ElementContainer AddText(string text, Action<ITextBuilder> action)
     {
         var newText = new Text(text);
         action(newText);
-        Elements.Add(newText);
+        elements.Add(newText);
         return this;
     }
 
@@ -18,13 +19,16 @@ public class ElementContainer
     {
         throw new NotImplementedException();
     }
-    public ElementContainer AddImage(byte[] image, Action<ITextBuilder> configureText){
+    public ElementContainer AddImage(byte[] image, Action<ITextBuilder> configureText)
+    {
         throw new NotImplementedException();
     }
-    public ElementContainer AddImage(FileStream image, Action<ITextBuilder> configureText){
+    public ElementContainer AddImage(FileStream image, Action<ITextBuilder> configureText)
+    {
         throw new NotImplementedException();
     }
-    public ElementContainer AddTable(Action<ITableBuilder> tableChain){
+    public ElementContainer AddTable(Action<ITableBuilder> tableChain)
+    {
         throw new NotImplementedException();
     }
 }

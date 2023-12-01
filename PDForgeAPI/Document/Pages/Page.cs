@@ -47,7 +47,7 @@ namespace PDForgeAPI.Document.Pages
             foreach (var container in containers)
             {
 
-                foreach (var element in container.Elements)
+                foreach (var element in container.elements)
                 {
                     element.Draw(canvas, currentVerticalPosition, margin);
                     currentVerticalPosition = element is Text textElement ? textElement.lastYPosition : currentVerticalPosition;
