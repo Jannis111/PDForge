@@ -10,7 +10,7 @@ namespace PDForgeAPI.Document.Pages
     {
 
 
-        private SKCanvas canvas;
+        internal SKCanvas canvas;
 
         private Background background = new();
 
