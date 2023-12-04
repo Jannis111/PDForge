@@ -10,6 +10,6 @@ namespace PDForgeAPI.Document.Pages.Elements.Interfaces
 
         public void DrawColumns(SKCanvas canvas, float currentY, float margin);
 
-        public void DrawColumnsINContainer(SKCanvas canvas, SKRect container);
+        public void DrawColumnsInContainer(SKCanvas canvas, SKRect container);
     }
 }
