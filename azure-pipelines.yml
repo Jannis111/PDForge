@@ -31,7 +31,7 @@ steps:
   displayName: 'Unittests'
   inputs:
     command: 'test'
-    projects: '**/PDForge.unittests.csproj'
+    projects: '**/PDForgeAPI.unittests.csproj'
     arguments: '--configuration $(BuildConfiguration) --collect "XPlat Code Coverage"'
 
 - task: PublishCodeCoverageResults@1
