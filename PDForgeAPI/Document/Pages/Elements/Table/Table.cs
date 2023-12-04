@@ -31,6 +31,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
             foreach (var row in rows)
             {
+                row.SetBorderLineWidth(borderLineWidth);
                 row.DrawColumns(canvas, currentY, margin);
                 currentY = row.GetLastY();
 
@@ -39,11 +40,27 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
                     throw new IOException("Table is too big to fit on the page with given margins");
                 }
             }
+
+            this.lastYPosition = currentY;
         }
 
         public void Draw(SKCanvas canvas, SKRect container)
         {
-            throw new NotImplementedException();
+            var currentY = container.Top;
+
+            foreach (var row in rows)
+            {
+                row.SetBorderLineWidth(borderLineWidth);
+                row.DrawColumnsInContainer(canvas, container);
+                currentY = row.GetLastY();
+
+                if (currentY > canvas.LocalClipBounds.Height - margin)
+                {
+                    throw new IOException("Table is too big to fit on the page with given margins");
+                }
+            }
+
+            this.lastYPosition = currentY;
         }
 
         public float GetLastY()
@@ -61,7 +78,8 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
         public ITableBuilder SetBorderLineWidth(float borderLineWidth)
         {
-            throw new NotImplementedException();
+            this.borderLineWidth = borderLineWidth;
+            return this;
         }
     }
 }

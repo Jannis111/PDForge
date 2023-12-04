@@ -1,10 +1,5 @@
 ﻿using PDForgeAPI.Document.Pages.Elements.Interfaces;
 using SkiaSharp;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace PDForgeAPI.Document.Pages.Elements.Table
 {
@@ -27,28 +22,47 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             var currentX = margin;
 
             foreach (var column in columns)
-            {   
-                var width = CalculateColumnWidth(canvas, margin);
+            {
+                var width = CalculateColumnWidth(canvas.LocalClipBounds.Width - 2 * margin);
+                column.SetBorderLineWidth(borderLineWidth);
                 column.DrawColumn(canvas, currentX, currentY, width);
                 currentX += width;
                 currentY = column.GetLastY();
             }
+
+            this.currentY = currentY;
         }
 
-        private float CalculateColumnWidth(SKCanvas canvas, float margin)
+        public void DrawColumnsInContainer(SKCanvas canvas, SKRect container)
         {
-            var pageWidth = canvas.LocalClipBounds.Width - margin * 2;
-            return pageWidth / columns.Count;
+            var currentX = container.Left;
+            var currentY = container.Top;
+
+            foreach (var column in columns)
+            {
+                var width = CalculateColumnWidth(container.Width);
+                column.SetBorderLineWidth(borderLineWidth);
+                column.DrawColumn(canvas, currentX, currentY, width);
+                currentX += width;
+                currentY = column.GetLastY();
+            }
+
+            this.currentY = currentY;
+        }
+
+        private float CalculateColumnWidth(float width)
+        {
+            return width / columns.Count;
         }
 
         public float GetLastY()
         {
-            throw new NotImplementedException();
+            return currentY;
         }
 
         public void SetBorderLineWidth(float borderLineWidth)
         {
-            throw new NotImplementedException();
+            this.borderLineWidth = borderLineWidth;
         }
     }
 }

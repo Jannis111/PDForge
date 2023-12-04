@@ -1,5 +1,3 @@
-using PDForgeAPI.Document.Pages.Elements.Table;
-
 namespace PDForgeAPI.Document.Pages.Elements.Interfaces;
 
 public interface ITableBuilder
