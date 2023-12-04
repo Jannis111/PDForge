@@ -23,6 +23,8 @@ using System.IO;
         }
         
         [Test]
+        [Author("Frej Keyser")]
+        [Description("Verifies that an image with a valid path is correctly added to the list of elements.")]
         public void WhenAddImageElement_ThenShouldBeStoredInContainer()
         {
             // Arrange
@@ -39,6 +41,8 @@ using System.IO;
         }
 
         [Test]
+        [Author("Frej Keyser")]
+        [Description("Verifies that an image with a valid path is correctly added to the canvas")]
         public void WhenSetValidImagePath_ThenShouldAddImage()
         {
             // Arrange
@@ -53,6 +57,8 @@ using System.IO;
         }
 
         [Test]
+        [Author("Frej Keyser")]
+        [Description("Checks the behavior when an invalid image path is provided.")]
         public void WhenSetInvalidImagePath_ThenShouldShowFileNotFoundError()
         {
             // Arrange
@@ -64,6 +70,8 @@ using System.IO;
         }
 
         [Test]
+        [Author("Frej Keyser")]
+        [Description("Ensures an error is thrown for unsupported image formats.")]
         public void WhenSetUnsupportedImageFormat_ThenShouldShowUnsupportedFormatError()
         {
             // Arrange
@@ -75,6 +83,8 @@ using System.IO;
         }
 
         [Test]
+        [Author("Frej Keyser")]
+        [Description("Tests the handling of custom dimensions for an image.")]
         public void WhenSetCustomImageDimensions_ThenShouldUpdateDimensions()
         {
             // Arrange
@@ -91,6 +101,8 @@ using System.IO;
         }
         
         [Test]
+        [Author("Frej Keyser")]
+        [Description("Tests the handling of custom DPI and scaling for an image.")]
         public void WhenSetCustomDpi_ThenShouldScaleImageAccordingly()
         {
             // Arrange
@@ -110,6 +122,9 @@ using System.IO;
         }
 
         [Test]
+        [Author("Frej Keyser")]
+        [Description("Tests the handling of custom quality for an image.")]
+
         public void WhenSetQuality_ThenPropertyShouldBeUpdated()
         {
             // Arrange
