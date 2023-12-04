@@ -139,10 +139,10 @@ namespace PDForgeAPI.Document.Pages.Elements
             switch (alignment)
             {
                 case Alignment.Center:
-                    position.X = container.Width / 2;
+                    position.X += container.Width / 2;
                     break;
                 case Alignment.Right:
-                    position.X = container.Width;
+                    position.X += container.Width;
                     break;
             }
 
@@ -152,7 +152,7 @@ namespace PDForgeAPI.Document.Pages.Elements
             {
                 if (position.Y > container.Bottom)
                 {
-                    throw new ArgumentException("Text is too big for this container, change the dimensions of the field that contains this text!");
+                    throw new ArgumentException($"Text: '{content}' is too big for this container, change the dimensions of the field that contains this text!");
                 }
                 canvas.DrawText(line, position, styling);
 
@@ -170,7 +170,7 @@ namespace PDForgeAPI.Document.Pages.Elements
         private void DrawTextDecorations(SKCanvas canvas, string text, SKPoint position)
         {
             float textWidth = styling.MeasureText(text);
-            float lineHeight = styling.TextSize * 0.3f;
+            float lineHeight = styling.TextSize * 0.2f;
             float lineY = position.Y + lineHeight;
 
             if (isUnderlined)
@@ -180,7 +180,7 @@ namespace PDForgeAPI.Document.Pages.Elements
                 switch (alignment)
                 {
                     case Alignment.Left:
-                        canvas.DrawLine(position.X, lineY, textWidth, lineY, styling);
+                        canvas.DrawLine(position.X, lineY, position.X + textWidth, lineY, styling);
                         break;
                     case Alignment.Center:
                         underlineX -= textWidth / 2;
@@ -196,13 +196,13 @@ namespace PDForgeAPI.Document.Pages.Elements
 
             if (isStrikethrough)
             {
-                float strikeY = position.Y - lineHeight / 2;
+                float strikeY = position.Y - lineHeight;
                 float underlineX = position.X;
 
                 switch (alignment)
                 {
                     case Alignment.Left:
-                        canvas.DrawLine(position.X, strikeY, textWidth, strikeY, styling);
+                        canvas.DrawLine(position.X, strikeY, position.X + textWidth, strikeY, styling);
                         break;
                     case Alignment.Center:
                         underlineX -= textWidth / 2;

@@ -38,10 +38,12 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
                 column.DrawColumn(canvas, currentX, currentY, width);
                 currentX += width;
-                currentY = column.GetLastY();
-            }
 
-            this.currentY = currentY;
+                if (this.currentY < column.GetLastY())
+                {
+                    this.currentY = column.GetLastY();
+                }
+            }
         }
 
         public void DrawColumnsInContainer(SKCanvas canvas, SKRect container)
@@ -66,10 +68,12 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
                 column.DrawColumn(canvas, currentX, currentY, width);
                 currentX += width;
-                currentY = column.GetLastY();
-            }
 
-            this.currentY = currentY;
+                if (this.currentY < column.GetLastY())
+                {
+                    this.currentY = column.GetLastY();
+                }
+            }
         }
 
         private float CalculateColumnWidth(float width)
