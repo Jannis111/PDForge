@@ -13,8 +13,6 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
         public override void DrawColumn(SKCanvas canvas, float currentX, float startYPosition, float width)
         {
-            currentY = startYPosition;
-
             if (maxWidth != 0 && width > maxWidth)
             {
                 width = maxWidth;
@@ -24,28 +22,40 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
                 maxWidth = width;
             }
 
+            DrawColumnBackground(canvas, currentX, startYPosition, width);
 
-            foreach (var element in elements)
-            {
-                var container = CalculateSKRect(currentY, currentX, width, element);
+            currentY = DrawElements(canvas, currentX, startYPosition, width);
 
-                element.Draw(canvas, container);
-                currentY = element.GetLastY() + columnPadding;
-            }
-
-            var height = currentY - startYPosition;
-            DrawTableCell(canvas, currentX, startYPosition, width, height);
+            DrawTableCell(canvas, currentX, startYPosition, width, currentY - startYPosition);
         }
 
-        private void DrawTableCell(SKCanvas canvas, float startX, float startY, float width, float height)
+        private float DrawElements(SKCanvas canvas, float currentX, float startYPosition, float width)
         {
+            var localCurrentY = startYPosition;
+            foreach (var element in elements)
+            {
+                var container = CalculateSKRect(localCurrentY, currentX, width, element);
+
+                element.Draw(canvas, container);
+                localCurrentY = element.GetLastY() + columnPadding;
+            }
+            return localCurrentY;
+        }
+
+        private void DrawColumnBackground(SKCanvas canvas, float currentX, float startYPosition, float width)
+        {
+            var localCurrentY = DrawElements(canvas, currentX, startYPosition, width);
+
             if (backgroundColor != SKColor.Empty)
             {
                 using var paint = new SKPaint();
                 paint.Color = backgroundColor;
-                canvas.DrawRect(new SKRect(startX, startY, startX + width, startY + height), paint);
+                canvas.DrawRect(new SKRect(currentX, startYPosition, currentX + width, localCurrentY), paint);
             }
+        }
 
+        private void DrawTableCell(SKCanvas canvas, float startX, float startY, float width, float height)
+        {
             using (var paint = new SKPaint())
             {
                 paint.Style = SKPaintStyle.Stroke;
@@ -85,9 +95,9 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
         private SKRect CalculateSKRect(float currentY, float currentX, float width, Element element)
         {
-            var height = element.CalculateHeight(width-columnPadding*2) + 2 * columnPadding;
+            var height = element.CalculateHeight(width - columnPadding * 2 - borderLineWidth) + 2 * columnPadding;
 
-            return new SKRect(currentX + columnPadding, currentY + columnPadding, currentX + width - columnPadding, currentY + height);
+            return new SKRect(currentX + columnPadding + borderLineWidth, currentY + columnPadding + borderLineWidth, currentX + width - columnPadding - borderLineWidth, currentY + height);
         }
 
         internal float CalculateHeight(float width)
@@ -104,7 +114,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
                 calculatedHeigth += element.CalculateHeight(width);
             }
 
-            return calculatedHeigth + columnPadding*2;
+            return calculatedHeigth + columnPadding * 2;
         }
     }
 }

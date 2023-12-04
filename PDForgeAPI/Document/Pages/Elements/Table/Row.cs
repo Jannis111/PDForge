@@ -21,23 +21,25 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
         {
             var currentX = margin;
 
+            CalculateAllColumnWidths(canvas.LocalClipBounds.Width - 2 * margin);
+
             foreach (var column in columns)
             {
-                var width = CalculateColumnWidth(canvas.LocalClipBounds.Width - 2 * margin);
+                //var width = CalculateColumnWidth(canvas.LocalClipBounds.Width - 2 * margin);
                 column.SetBorderLineWidth(borderLineWidth);
 
                 var elementsHeight = 0f;
                 foreach (var element in column.elements)
                 {
-                    elementsHeight += element.CalculateHeight(width);
+                    elementsHeight += element.CalculateHeight(column.maxWidth);
                 }
                 if (elementsHeight + currentY > canvas.LocalClipBounds.Height - margin)
                 {
                     throw new ArgumentException("Table with given elements is too big to fit on this page");
                 }
 
-                column.DrawColumn(canvas, currentX, currentY, width);
-                currentX += width;
+                column.DrawColumn(canvas, currentX, currentY, column.maxWidth);
+                currentX += column.maxWidth;
 
                 if (this.currentY < column.GetLastY())
                 {
@@ -51,23 +53,25 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             var currentX = container.Left;
             var currentY = container.Top;
 
+            CalculateAllColumnWidths(container.Width);
+
             foreach (var column in columns)
             {
-                var width = CalculateColumnWidth(container.Width);
+                //var width = CalculateColumnWidth(container.Width);
                 column.SetBorderLineWidth(borderLineWidth);
 
                 var elementsHeight = 0f;
                 foreach (var element in column.elements)
                 {
-                    elementsHeight += element.CalculateHeight(width);
+                    elementsHeight += element.CalculateHeight(column.maxWidth);
                 }
                 if (elementsHeight + currentY > container.Bottom)
                 {
                     throw new ArgumentException("Table with given elements is too big to fit in this container");
                 }
 
-                column.DrawColumn(canvas, currentX, currentY, width);
-                currentX += width;
+                column.DrawColumn(canvas, currentX, currentY, column.maxWidth);
+                currentX += column.maxWidth;
 
                 if (this.currentY < column.GetLastY())
                 {
@@ -76,10 +80,36 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             }
         }
 
+        private void CalculateAllColumnWidths(float width)
+        {
+            var totalWidth = 0f;
+            List<Column> columnsWithoutMaxWidth = new();
+
+            foreach (var column in columns)
+            {
+                if (column.maxWidth == 0)
+                {
+                    columnsWithoutMaxWidth.Add(column);
+                }
+                totalWidth += column.maxWidth;
+            }
+
+            if (columnsWithoutMaxWidth.Count > 0)
+            {
+                var widthForColumnsWithoutMaxWidth = (width - totalWidth) / columnsWithoutMaxWidth.Count;
+                foreach (var column in columnsWithoutMaxWidth)
+                {
+                    column.maxWidth = widthForColumnsWithoutMaxWidth;
+                }
+            }
+        }
+
+        /*
         private float CalculateColumnWidth(float width)
         {
             return width / columns.Count;
         }
+        */
 
         public float GetLastY()
         {
