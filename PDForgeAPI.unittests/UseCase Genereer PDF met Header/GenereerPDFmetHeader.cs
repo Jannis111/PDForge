@@ -10,6 +10,8 @@ using PDForgeAPI.Document;
 using PDForgeAPI.Document.Pages;
 using PDForgeAPI.Document.Pages.Elements;
 using SkiaSharp;
+using NSubstitute;
+using PDForgeAPI.Document.Pages.Components;
 
 namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
 {
@@ -19,13 +21,17 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
         private Text text;
         private Image image;
         private Page page;
+        private SKCanvas MockCanvas;
+
+        
 
         [SetUp]
-        public void Setup()
+        public void SetUp()
         {
-            var canvas = new SKCanvas(new SKBitmap (800,800));
-            Page page = new Page(canvas,72);
 
+            MockCanvas = Substitute.For<SKCanvas>();
+
+            Page page = new Page(MockCanvas, 72);
             Text text = new Text("hello world");
         }
 
@@ -34,15 +40,20 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
         [Description("Unittest: 1. De ontwikkelaar geeft aan een header toe te willen voegen.")]
         public void WhenSetDefaultHeaderisCalled_ThenReturnLambdaContent()
         {
+
+            Action<Header> defaultHeaderConfig = header => header.AddText("Default Header", text => { }
+            ).SetMargin(1);
+
             // Arrange
-            Action<ElementContainer> defaultHeaderConfig = header => header.AddText("Default Header", text => { });
-            Page.SetDefaultHeader(defaultHeaderConfig);
+
+
+            var result = (PDF)PDForge.Create();
+
+            result.SetDefaultHeader(defaultHeaderConfig);
  
-            // Act
-            var page = new Page(new SKCanvas(), 10);
- 
+            
             // Assert
-            // Check if the default header is present in the page
+            Assert.Equals(result.defaultHeaderConfig, defaultHeaderConfig);
 
         }
 
@@ -70,6 +81,12 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
         public void WhenSetHeaderMarginsIsCalled_ThenReturn()
         {
             // Arrange
+            var pdfForge = PDForge.Create();
+
+
+
+            /*
+            // Arrange
             var resultMargin = 2;
             var expectedResultMargin = 2;
             
@@ -88,7 +105,8 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
 
             // Assert
                     Assert.AreEqual(resultMargin, expectedResultMargin);
-                }
+            */
+        }
 
 
         [Test]

@@ -2,9 +2,10 @@ using PDForgeAPI.Document.Interfaces;
 using PDForgeAPI.Document.Pages.Elements;
 using SkiaSharp;
 
+
 namespace PDForgeAPI.Document.Pages.Components
 {
-    public class Header : ElementContainer
+    public class Header : ElementContainer, IHeaderBuilder
     {
         public Header()
         {
@@ -15,9 +16,15 @@ namespace PDForgeAPI.Document.Pages.Components
             throw new NotImplementedException();
         }
         
-        public void SetHeaderMargins(int margin)
+        public IHeaderBuilder SetMargin(int margin)
+        { 
+            return this;
+        }
+
+        public new IHeaderBuilder AddText(string text, Action<ITextBuilder> action)
         {
-            throw new NotImplementedException();
+            base.AddText(text, action);
+            return this;
         }
         
     }

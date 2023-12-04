@@ -1,5 +1,6 @@
 using PDForgeAPI.Document.Interfaces;
 using PDForgeAPI.Document.Pages;
+using PDForgeAPI.Document.Pages.Components;
 using SkiaSharp;
 
 namespace PDForgeAPI.Document
@@ -26,6 +27,7 @@ namespace PDForgeAPI.Document
         internal float margin = 72;
 
         internal Stream? stream;
+        internal object defaultHeaderConfig;
 
         public IPDFBuilderBase SetDocumentName(string name)
         {
@@ -139,6 +141,11 @@ namespace PDForgeAPI.Document
             {
                 return SKDocument.CreatePdf(Path.Combine(path, this.name + ".pdf"), metadata);
             }
+        }
+
+        internal void SetDefaultHeader(Action<Header> expectedResult)
+        {
+            throw new NotImplementedException();
         }
     }
 }
