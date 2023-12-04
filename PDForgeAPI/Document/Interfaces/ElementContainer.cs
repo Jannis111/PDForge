@@ -33,6 +33,10 @@ public class ElementContainer
     {
         var tableBuilder = new Table();
         tableChain(tableBuilder);
+        if (tableBuilder.rows.Count == 0)
+        {
+            throw new ArgumentException("Table must have at least one row");
+        }
         elements.Add(tableBuilder);
         return this;
     }

@@ -25,6 +25,17 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             {
                 var width = CalculateColumnWidth(canvas.LocalClipBounds.Width - 2 * margin);
                 column.SetBorderLineWidth(borderLineWidth);
+
+                var elementsHeight = 0f;
+                foreach (var element in column.elements)
+                {
+                    elementsHeight += element.CalculateHeight(width);
+                }
+                if (elementsHeight + currentY > canvas.LocalClipBounds.Height - margin)
+                {
+                    throw new ArgumentException("Table with given elements is too big to fit on this page");
+                }
+
                 column.DrawColumn(canvas, currentX, currentY, width);
                 currentX += width;
                 currentY = column.GetLastY();
@@ -42,6 +53,17 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             {
                 var width = CalculateColumnWidth(container.Width);
                 column.SetBorderLineWidth(borderLineWidth);
+
+                var elementsHeight = 0f;
+                foreach (var element in column.elements)
+                {
+                    elementsHeight += element.CalculateHeight(width);
+                }
+                if (elementsHeight + currentY > container.Bottom)
+                {
+                    throw new ArgumentException("Table with given elements is too big to fit in this container");
+                }
+
                 column.DrawColumn(canvas, currentX, currentY, width);
                 currentX += width;
                 currentY = column.GetLastY();

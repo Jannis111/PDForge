@@ -15,6 +15,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
             foreach (var row in rows)
             {
+
                 foreach (var column in row.columns)
                 {
                     var columnWidth = width / row.columns.Count;
@@ -27,6 +28,11 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
         public void Draw(SKCanvas canvas, float lastYPosition, float margin)
         {
+            if (rows.Count == 0)
+            {
+                throw new ArgumentException("Table must have at least one row");
+            }
+
             var currentY = lastYPosition;
 
             foreach (var row in rows)
@@ -46,6 +52,11 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
         public void Draw(SKCanvas canvas, SKRect container)
         {
+            if (rows.Count == 0)
+            {
+                throw new ArgumentException("Table must have at least one row");
+            }
+
             var currentY = container.Top;
 
             foreach (var row in rows)
@@ -72,6 +83,13 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
         {
             var rowBuilder = new Row();
             action(rowBuilder);
+
+            if (rowBuilder.columns.Count == 0)
+            {
+                var emptyColumn = new Column();
+                rowBuilder.columns.Add(emptyColumn);
+            }
+
             rows.Add(rowBuilder);
             return this;
         }

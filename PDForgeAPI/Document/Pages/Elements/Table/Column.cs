@@ -18,10 +18,16 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             {
                 width = maxWidth;
             }
+            else
+            {
+                maxWidth = width;
+            }
+
 
             foreach (var element in elements)
             {
                 var container = CalculateSKRect(currentY, currentX, width, element);
+
                 element.Draw(canvas, container);
                 currentY = element.GetLastY();
             }

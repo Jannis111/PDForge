@@ -1,9 +1,6 @@
 ﻿using NUnit.Framework;
 using PDForgeAPI.Document;
-using PDForgeAPI.Document.Interfaces;
 using PDForgeAPI.Document.Pages;
-using PDForgeAPI.Document.Pages.Components;
-using PDForgeAPI.Document.Pages.Elements.Interfaces;
 using PDForgeAPI.Document.Pages.Elements.Table;
 using SkiaSharp;
 
@@ -40,9 +37,9 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                 });
 
             //Assert
-            var resultTable = (ElementContainer)result.containers.Where(container => container.GetType() == typeof(Body));
+            var resultTable = result.containers[0];
 
-            Assert.IsTrue(resultTable.elements.Any(obj => obj.GetType() == typeof(ITableBuilder)));
+            Assert.IsTrue(resultTable.elements.Any(obj => obj.GetType() == typeof(Table)));
         }
 
         [Test]
@@ -65,8 +62,8 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                     });
 
             //Assert
-            var resultTable = (ElementContainer)result.containers.Where(container => container.GetType() == typeof(Body));
-            var tableInstance = resultTable.elements.OfType<ITableBuilder>().FirstOrDefault() as Table;
+            var resultTable = result.containers[0];
+            var tableInstance = resultTable.elements.OfType<Table>().FirstOrDefault();
             Assert.AreEqual(borderLineWidth, tableInstance.borderLineWidth);
         }
 
@@ -89,8 +86,8 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                     });
 
             //Assert
-            var resultTable = (ElementContainer)result.containers.Where(container => container.GetType() == typeof(Body));
-            var tableInstance = resultTable.elements.OfType<ITableBuilder>().FirstOrDefault() as Table;
+            var resultTable = result.containers[0];
+            var tableInstance = resultTable.elements.OfType<Table>().FirstOrDefault();
             Assert.AreEqual(defaultBorderLineWidth, tableInstance.borderLineWidth);
         }
 
@@ -110,9 +107,9 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                     });
 
             //Assert
-            var resultTable = (ElementContainer)result.containers.Where(container => container.GetType() == typeof(Body));
+            var resultTable = result.containers[0];
 
-            var tableInstance = resultTable.elements.OfType<ITableBuilder>().FirstOrDefault() as Table;
+            var tableInstance = resultTable.elements.OfType<Table>().FirstOrDefault();
 
             Assert.IsTrue(tableInstance.rows.Count > 0);
         }
@@ -130,7 +127,6 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                 {
                     body.AddTable(table =>
                     {
-                        table.Row(rows => { });
                     });
                 });
             });
@@ -149,19 +145,16 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                         {
                             table.Row(row =>
                             {
-                                row.Column(column => { });
-                            })
-                            .Row(row =>
-                            {
-                                row.Column(column => { });
+                                row.Column(column => { })
+                                .Column(column => { });
                             });
                         });
                     });
 
             //Assert
-            var resultTable = (ElementContainer)result.containers.Where(container => container.GetType() == typeof(Body));
+            var resultTable = result.containers[0];
 
-            var tableInstance = resultTable.elements.OfType<ITableBuilder>().FirstOrDefault() as Table;
+            var tableInstance = resultTable.elements.OfType<Table>().FirstOrDefault();
 
             Assert.IsTrue(tableInstance.rows[0].columns.Count > 1);
         }
@@ -185,11 +178,11 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                     });
 
             //Assert
-            var resultTable = (ElementContainer)result.containers.Where(container => container.GetType() == typeof(Body));
+            var resultTable = result.containers[0];
 
-            var tableInstance = resultTable.elements.OfType<ITableBuilder>().FirstOrDefault() as Table;
+            var tableInstance = resultTable.elements.OfType<Table>().FirstOrDefault();
 
-            Assert.IsTrue(tableInstance.rows[0].columns.Count > 1);
+            Assert.IsTrue(tableInstance.rows[0].columns.Count > 0);
         }
 
         [Test]
@@ -218,9 +211,9 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                 });
 
             //Assert
-            var resultTable = (ElementContainer)result.containers.Where(container => container.GetType() == typeof(Body));
+            var resultTable = result.containers[0];
 
-            var tableInstance = resultTable.elements.OfType<ITableBuilder>().FirstOrDefault() as Table;
+            var tableInstance = resultTable.elements.OfType<Table>().FirstOrDefault();
 
             var resultColor = tableInstance.rows[0].columns[0].backgroundColor;
 
@@ -248,9 +241,9 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                 });
 
             //Assert
-            var resultTable = (ElementContainer)result.containers.Where(container => container.GetType() == typeof(Body));
+            var resultTable = result.containers[0];
 
-            var tableInstance = resultTable.elements.OfType<ITableBuilder>().FirstOrDefault() as Table;
+            var tableInstance = resultTable.elements.OfType<Table>().FirstOrDefault();
 
             var resultColor = tableInstance.rows[0].columns[0].backgroundColor;
 
@@ -283,9 +276,9 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                 });
 
             //Assert
-            var resultTable = (ElementContainer)result.containers.Where(container => container.GetType() == typeof(Body));
+            var resultTable = result.containers[0];
 
-            var tableInstance = resultTable.elements.OfType<ITableBuilder>().FirstOrDefault() as Table;
+            var tableInstance = resultTable.elements.OfType<Table>().FirstOrDefault();
 
             var resultMaxWidth = tableInstance.rows[0].columns[0].maxWidth;
 
@@ -326,10 +319,12 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                     });
                 });
 
-            //Assert
-            var resultTable = (ElementContainer)result.containers.Where(container => container.GetType() == typeof(Body));
+            result.Render();
 
-            var tableInstance = resultTable.elements.OfType<ITableBuilder>().FirstOrDefault() as Table;
+            //Assert
+            var resultTable = result.containers[0];
+
+            var tableInstance = resultTable.elements.OfType<Table>().FirstOrDefault();
 
             var resultMaxWidth = tableInstance.rows[0].columns[0].maxWidth;
 
@@ -362,9 +357,9 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                 });
 
             //Assert
-            var resultTable = (ElementContainer)result.containers.Where(container => container.GetType() == typeof(Body));
+            var resultTable = result.containers[0];
 
-            var tableInstance = resultTable.elements.OfType<ITableBuilder>().FirstOrDefault() as Table;
+            var tableInstance = resultTable.elements.OfType<Table>().FirstOrDefault();
 
             var resultColumn = tableInstance.rows[0].columns[0];
 
@@ -392,9 +387,9 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                 });
 
             //Assert
-            var resultTable = (ElementContainer)result.containers.Where(container => container.GetType() == typeof(Body));
+            var resultTable = result.containers[0];
 
-            var tableInstance = resultTable.elements.OfType<ITableBuilder>().FirstOrDefault() as Table;
+            var tableInstance = resultTable.elements.OfType<Table>().FirstOrDefault();
 
             var resultColumn = tableInstance.rows[0].columns[0];
 
@@ -425,12 +420,14 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                                 column.AddText("test", text =>
                                 {
                                     text.SetFont("Arial")
-                                    .SetTextSize(200);
+                                    .SetTextSize(20000);
                                 });
                             });
                         });
                     });
                 });
+
+                page.Render();
             });
         }
     }
