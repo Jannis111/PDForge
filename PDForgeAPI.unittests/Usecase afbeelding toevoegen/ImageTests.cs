@@ -1,4 +1,4 @@
-namespace PDForgeAPI.Usecase_afbeelding_toevoegen;
+namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding;
 
 using PDForgeAPI.Document.Interfaces;
 using NUnit.Framework;
@@ -12,14 +12,14 @@ using System.IO;
     [TestFixture]
     public class ImageTests
     {
-        private SKCanvas _mockCanvas;
-        private ElementContainer _container;
+        private SKCanvas mockCanvas;
+        private ElementContainer container;
 
         [SetUp]
         public void SetUp()
         {
-            _mockCanvas = Substitute.For<SKCanvas>();
-            _container = new ElementContainer();
+            mockCanvas = Substitute.For<SKCanvas>();
+            container = new ElementContainer();
         }
         
         [Test]
@@ -33,11 +33,11 @@ using System.IO;
             var expectedElementCount = 1;
 
             // Act
-            _container.Elements.Add(image);
+            container.Elements.Add(image);
 
             // Assert
-            Assert.AreEqual(expectedElementCount, _container.Elements.Count);
-            Assert.IsInstanceOf<Image>(_container.Elements[0]);
+            Assert.AreEqual(expectedElementCount, container.Elements.Count);
+            Assert.IsInstanceOf<Image>(container.Elements[0]);
         }
 
         [Test]
@@ -50,10 +50,10 @@ using System.IO;
             var image = new Image(imagePath);
 
             // Act
-            image.Draw(_mockCanvas, 0, 0);
+            image.Draw(mockCanvas, 0, 0);
 
             // Assert
-            _mockCanvas.Received(1).DrawImage(Arg.Any<SKImage>(), Arg.Any<SKRect>());
+            mockCanvas.Received(1).DrawImage(Arg.Any<SKImage>(), Arg.Any<SKRect>());
         }
 
         [Test]
@@ -66,7 +66,7 @@ using System.IO;
             var image = new Image(imagePath);
 
             // Act & Assert
-            Assert.Throws<FileNotFoundException>(() => image.Draw(_mockCanvas, 0, 0));
+            Assert.Throws<FileNotFoundException>(() => image.Draw(mockCanvas, 0, 0));
         }
 
         [Test]
@@ -79,7 +79,7 @@ using System.IO;
             var image = new Image(imagePath);
 
             // Act & Assert
-            Assert.Throws<UnsupportedImageFormatException>(() => image.Draw(_mockCanvas, 0, 0));
+            Assert.Throws<UnsupportedImageFormatException>(() => image.Draw(mockCanvas, 0, 0));
         }
 
         [Test]
@@ -94,10 +94,10 @@ using System.IO;
             image.SetDimensions(0, 0, 200, 100);
 
             // Act
-            image.Draw(_mockCanvas, 0, 0);
+            image.Draw(mockCanvas, 0, 0);
 
             // Assert
-            _mockCanvas.Received(1).DrawImage(Arg.Any<SKImage>(), customDimensions);
+            mockCanvas.Received(1).DrawImage(Arg.Any<SKImage>(), customDimensions);
         }
         
         [Test]
@@ -114,11 +114,11 @@ using System.IO;
             image.SetDimensions(0, 0, 200, 100);
 
             // Act
-            image.Draw(_mockCanvas, 0, 0);
+            image.Draw(mockCanvas, 0, 0);
             var expectedRect = new SKRect(0, 0, 200 * expectedScaleFactor, 100 * expectedScaleFactor);
 
             // Assert
-            _mockCanvas.Received(1).DrawImage(Arg.Any<SKImage>(), expectedRect);
+            mockCanvas.Received(1).DrawImage(Arg.Any<SKImage>(), expectedRect);
         }
 
         [Test]
