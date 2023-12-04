@@ -54,9 +54,9 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
                 row.DrawColumnsInContainer(canvas, container);
                 currentY = row.GetLastY();
 
-                if (currentY > canvas.LocalClipBounds.Height - margin)
+                if (currentY > container.Bottom)
                 {
-                    throw new IOException("Table is too big to fit on the page with given margins");
+                    throw new IOException("Table is too big to fit in the given container");
                 }
             }
 
