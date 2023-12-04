@@ -21,3 +21,8 @@ PDForge.sln.DotSettings.user
 # Ignore build output directories
 **/bin/
 **/obj/
+*.dll
+*.info
+PDForgeAPI/obj/project.nuget.cache
+*.json
+*.props

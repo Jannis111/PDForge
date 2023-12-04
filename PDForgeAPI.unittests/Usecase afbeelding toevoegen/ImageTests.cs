@@ -1,0 +1,127 @@
+namespace PDForgeAPI.Usecase_afbeelding_toevoegen;
+
+using PDForgeAPI.Document.Interfaces;
+using NUnit.Framework;
+using NSubstitute;
+using PDForgeAPI.Document.Pages.Elements;
+using SkiaSharp;
+using System;
+using System.IO;
+
+{
+    [TestFixture]
+    public class ImageTests
+    {
+        private SKCanvas _mockCanvas;
+        private ElementContainer _container;
+
+        [SetUp]
+        public void SetUp()
+        {
+            _mockCanvas = Substitute.For<SKCanvas>();
+            _container = new ElementContainer();
+        }
+        
+        [Test]
+        public void WhenAddImageElement_ThenShouldBeStoredInContainer()
+        {
+            // Arrange
+            var imagePath = "path/to/valid/image.png";
+            var image = new Image(imagePath);
+            var expectedElementCount = 1;
+
+            // Act
+            _container.Elements.Add(image);
+
+            // Assert
+            Assert.AreEqual(expectedElementCount, _container.Elements.Count);
+            Assert.IsInstanceOf<Image>(_container.Elements[0]);
+        }
+
+        [Test]
+        public void WhenSetValidImagePath_ThenShouldAddImage()
+        {
+            // Arrange
+            var imagePath = "path/to/valid/image.png";
+            var image = new Image(imagePath);
+
+            // Act
+            image.Draw(_mockCanvas, 0, 0);
+
+            // Assert
+            _mockCanvas.Received(1).DrawImage(Arg.Any<SKImage>(), Arg.Any<SKRect>());
+        }
+
+        [Test]
+        public void WhenSetInvalidImagePath_ThenShouldShowFileNotFoundError()
+        {
+            // Arrange
+            var imagePath = "path/to/invalid/image.png";
+            var image = new Image(imagePath);
+
+            // Act & Assert
+            Assert.Throws<FileNotFoundException>(() => image.Draw(_mockCanvas, 0, 0));
+        }
+
+        [Test]
+        public void WhenSetUnsupportedImageFormat_ThenShouldShowUnsupportedFormatError()
+        {
+            // Arrange
+            var imagePath = "path/to/unsupported/image.bmp";
+            var image = new Image(imagePath);
+
+            // Act & Assert
+            Assert.Throws<UnsupportedImageFormatException>(() => image.Draw(_mockCanvas, 0, 0));
+        }
+
+        [Test]
+        public void WhenSetCustomImageDimensions_ThenShouldUpdateDimensions()
+        {
+            // Arrange
+            var imagePath = "path/to/valid/image.png";
+            var customDimensions = new SKRect(0, 0, 200, 100);
+            var image = new Image(imagePath);
+            image.SetDimensions(0, 0, 200, 100);
+
+            // Act
+            image.Draw(_mockCanvas, 0, 0);
+
+            // Assert
+            _mockCanvas.Received(1).DrawImage(Arg.Any<SKImage>(), customDimensions);
+        }
+        
+        [Test]
+        public void WhenSetCustomDpi_ThenShouldScaleImageAccordingly()
+        {
+            // Arrange
+            var imagePath = "path/to/valid/image.png";
+            var customDpi = 150;
+            var expectedScaleFactor = customDpi / 96f;
+            var image = new Image(imagePath);
+            image.SetDpi(customDpi);
+            image.SetDimensions(0, 0, 200, 100);
+
+            // Act
+            image.Draw(_mockCanvas, 0, 0);
+            var expectedRect = new SKRect(0, 0, 200 * expectedScaleFactor, 100 * expectedScaleFactor);
+
+            // Assert
+            _mockCanvas.Received(1).DrawImage(Arg.Any<SKImage>(), expectedRect);
+        }
+
+        [Test]
+        public void WhenSetQuality_ThenPropertyShouldBeUpdated()
+        {
+            // Arrange
+            var imagePath = "path/to/valid/image.png";
+            var expectedQuality = 80;
+            var image = new Image(imagePath);
+
+            // Act
+            image.Quality = expectedQuality;
+
+            // Assert
+            Assert.AreEqual(expectedQuality, image.Quality);
+        }
+    }
+}
