@@ -81,24 +81,6 @@ using System.IO;
             // Act & Assert
             Assert.Throws<UnsupportedImageFormatException>(() => image.Draw(mockCanvas, 0, 0));
         }
-
-        [Test]
-        [Author("Frej Keyser")]
-        [Description("Tests the handling of custom dimensions for an image.")]
-        public void WhenSetCustomImageDimensions_ThenShouldUpdateDimensions()
-        {
-            // Arrange
-            var imagePath = "path/to/valid/image.png";
-            var customDimensions = new SKRect(0, 0, 200, 100);
-            var image = new Image(imagePath);
-            image.SetDimensions(0, 0, 200, 100);
-
-            // Act
-            image.Draw(mockCanvas, 0, 0);
-
-            // Assert
-            mockCanvas.Received(1).DrawImage(Arg.Any<SKImage>(), customDimensions);
-        }
         
         [Test]
         [Author("Frej Keyser")]
@@ -120,23 +102,135 @@ using System.IO;
             // Assert
             mockCanvas.Received(1).DrawImage(Arg.Any<SKImage>(), expectedRect);
         }
-
+        
         [Test]
         [Author("Frej Keyser")]
-        [Description("Tests the handling of custom quality for an image.")]
+        [Description("Tests adding an image provided as a binary array. Checks for successful processing or appropriate error handling.")]
+        public void WhenSetImageAsBinaryArray_ThenShouldProcessOrError()
+        {
+            // Arrange
+            byte[] validImageData = File.ReadAllBytes("path/to/valid/image.png");
+            byte[] invalidImageData = new byte[] { 1, 2, 3 };
+            var image = new Image();
 
-        public void WhenSetQuality_ThenPropertyShouldBeUpdated()
+            // Act & Assert - Valid Image Data
+            Assert.DoesNotThrow(() => image.LoadFromByteArray(validImageData));
+            image.Draw(mockCanvas, 0, 0);
+            mockCanvas.Received(1).DrawImage(Arg.Any<SKImage>(), Arg.Any<SKRect>());
+
+            // Act & Assert - Invalid Image Data
+            Assert.Throws<InvalidImageDataException>(() => image.LoadFromByteArray(invalidImageData));
+        }
+        
+        [Test]
+        [Author("Frej Keyser")]
+        [Description("Tests adding an image provided as a stream. Verifies successful addition to the ElementContainer.")]
+        public void WhenSetImageAsStream_ThenShouldAddImage()
         {
             // Arrange
             var imagePath = "path/to/valid/image.png";
-            var expectedQuality = 80;
+            using (var imageStream = new FileStream(imagePath, FileMode.Open))
+            {
+                var image = new Image();
+                var expectedElementCount = 1;
+
+                // Act
+                image.LoadFromStream(imageStream);
+                container.Elements.Add(image);
+
+                // Assert
+                Assert.AreEqual(expectedElementCount, container.Elements.Count);
+                Assert.IsInstanceOf<Image>(container.Elements[0]);
+            }
+        }
+        
+        [Test]
+        [Author("Frej Keyser")]
+        [Description("Tests the system's response to an unreadable stream. An appropriate error message or exception should be thrown.")]
+        public void WhenSetUnreadableStream_ThenShouldShowReadStreamError()
+        {
+            // Arrange
+            var unreadableStream = new MemoryStream(new byte[] { 0, 1, 2 }); // Creating a stream that doesn't represent a valid image
+            var image = new Image();
+
+            // Act & Assert
+            Assert.Throws<ReadStreamErrorException>(() => image.LoadFromStream(unreadableStream));
+        }
+        
+        [Test]
+        [Author("Frej Keyser")]
+        [Description("Verifies that the default quality setting is used when no specific quality is set.")]
+        public void WhenSetNoSpecificQuality_ThenShouldUseDefaultQuality()
+        {
+            // Arrange
+            var image = new Image("path/to/valid/image.png");
+            var defaultQuality = Image.DefaultQuality;
+
+            // Act & Assert
+            Assert.AreEqual(defaultQuality, image.Quality);
+        }
+
+        [Test]
+        [Author("Frej Keyser")]
+        [Description("Tests if the system defaults to pre-set DPI values when no DPI is specified.")]
+        public void WhenSetNoSpecificDPI_ThenShouldUseDefaultDPI()
+        {
+            // Arrange
+            var image = new Image("path/to/valid/image.png");
+            var defaultDPI = Image.DefaultDPI;
+
+            // Act & Assert
+            Assert.AreEqual(defaultDPI, image.DPI);
+        }
+        
+        [Test]
+        [Author("Frej Keyser")]
+        [Description("Ensures that default image dimensions are used when none are provided by the user.")]
+        public void WhenSetNoDimensions_ThenShouldUseDefaultDimensions()
+        {
+            // Arrange
+            var image = new Image("path/to/valid/image.png");
+            var defaultDimensions = Image.DefaultDimensions;
+
+            // Act & Assert
+            Assert.AreEqual(defaultDimensions, image.Dimensions);
+        }
+        
+        [Test]
+        [Author("Frej Keyser")]
+        [Description("Tests the handling of custom dimensions for an image.")]
+        public void WhenSetCustomImageDimensions_ThenShouldUpdateDimensions()
+        {
+            // Arrange
+            var imagePath = "path/to/valid/image.png";
+            var customDimensions = new SKRect(0, 0, 200, 100);
             var image = new Image(imagePath);
+            image.SetDimensions(0, 0, 200, 100);
 
             // Act
-            image.Quality = expectedQuality;
+            image.Draw(mockCanvas, 0, 0);
 
             // Assert
-            Assert.AreEqual(expectedQuality, image.Quality);
+            mockCanvas.Received(1).DrawImage(Arg.Any<SKImage>(), customDimensions);
+        }
+        
+        [Test]
+        [Author("Frej Keyser")]
+        [Description("Evaluates the system's ability to handle custom quality and DPI settings.")]
+        public void WhenSetCustomQualityAndDPI_ThenShouldApplySettings()
+        {
+            // Arrange
+            var image = new Image("path/to/valid/image.png");
+            var customQuality = 85;
+            var customDPI = 150;
+
+            // Act
+            image.Quality = customQuality;
+            image.Dpi = customDPI;
+
+            // Assert
+            Assert.AreEqual(customQuality, image.Quality);
+            Assert.AreEqual(customDPI, image.Dpi);
         }
     }
 }
