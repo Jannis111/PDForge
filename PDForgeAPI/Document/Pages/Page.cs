@@ -8,8 +8,7 @@ namespace PDForgeAPI.Document.Pages
 
     public class Page : IPageBuilder
     {
-
-
+        
         private SKCanvas canvas;
 
         private Background background = new();
@@ -54,10 +53,16 @@ namespace PDForgeAPI.Document.Pages
                 }
             }
         }
+        
+        public static void SetDefaultHeader(Action<ElementContainer> headerAction)
+        {
+            defaultHeaderConfig = headerAction;
+        }
 
         public IPageBuilder AddHeader(Action<ElementContainer> configureHeader)
         {
-            ElementContainer header = new Header();
+            Header header = new Header();
+            header.AddHeader();
             configureHeader(header);
             containers.Add(header);
             return this;
@@ -79,5 +84,13 @@ namespace PDForgeAPI.Document.Pages
             return this;
         }
     }
+    
+    public void AddGHeader(Action<Header> HeaderAction)
+    {
+        var header = new Header();
+        headerAction(header);
+        containers.Add(header);
+    }
+
 }
 

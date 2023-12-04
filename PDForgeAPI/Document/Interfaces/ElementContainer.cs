@@ -14,17 +14,19 @@ public class ElementContainer
         return this;
     }
 
-    public ElementContainer AddImage(SKImage image, Action<ITextBuilder> configureText)
+    public ElementContainer AddImage(SKImage image, Action<IImageBuilder> configureText)
     {
         throw new NotImplementedException();
     }
-    public ElementContainer AddImage(byte[] image, Action<ITextBuilder> configureText){
+    public ElementContainer AddImage(byte[] image, Action<IImageBuilder> configureText){
         throw new NotImplementedException();
     }
-    public ElementContainer AddImage(FileStream image, Action<ITextBuilder> configureText){
+    public ElementContainer AddImage(FileStream image, Action<IImageBuilder> configureText){
         throw new NotImplementedException();
     }
     public ElementContainer AddTable(Action<ITableBuilder> tableChain){
         throw new NotImplementedException();
     }
+    
 }
+
