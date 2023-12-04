@@ -1,17 +1,19 @@
 using PDForgeAPI.Document.Pages.Elements;
+using PDForgeAPI.Document.Pages.Elements.Interfaces;
+using PDForgeAPI.Document.Pages.Elements.Table;
 using SkiaSharp;
 
 namespace PDForgeAPI.Document.Interfaces;
 
 public class ElementContainer
 {
-    public List<Element> elements = new();
+    internal List<Element> elements = new();
 
     public ElementContainer AddText(string text, Action<ITextBuilder> action)
     {
-        var newText = new Text(text);
-        action(newText);
-        elements.Add(newText);
+        var textBuilder = new Text(text);
+        action(textBuilder);
+        elements.Add(textBuilder);
         return this;
     }
 
@@ -29,6 +31,9 @@ public class ElementContainer
     }
     public ElementContainer AddTable(Action<ITableBuilder> tableChain)
     {
-        throw new NotImplementedException();
+        var tableBuilder = new Table();
+        tableChain(tableBuilder);
+        elements.Add(tableBuilder);
+        return this;
     }
 }

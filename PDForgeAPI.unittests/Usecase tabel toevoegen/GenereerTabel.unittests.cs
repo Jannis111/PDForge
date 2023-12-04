@@ -3,7 +3,8 @@ using PDForgeAPI.Document;
 using PDForgeAPI.Document.Interfaces;
 using PDForgeAPI.Document.Pages;
 using PDForgeAPI.Document.Pages.Components;
-using PDForgeAPI.Document.Pages.Elements;
+using PDForgeAPI.Document.Pages.Elements.Interfaces;
+using PDForgeAPI.Document.Pages.Elements.Table;
 using SkiaSharp;
 
 namespace PDForgeAPI.Usecase_tekst_toevoegen
@@ -228,7 +229,6 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                         {
                             row.Column(column =>
                             {
-                                column.SetBackgroundColor(backgroundColor);
                             });
                         });
                     });

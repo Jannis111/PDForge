@@ -2,8 +2,11 @@ namespace PDForgeAPI.Document.Pages.Elements
 {
     using SkiaSharp;
 
-    public abstract class Element
+    public interface Element
     {
-        public abstract void Draw(SKCanvas canvas, float lastYPosition, float margin);
+        public void Draw(SKCanvas canvas, float lastYPosition, float margin);
+        public void Draw(SKCanvas canvas, SKRect container);
+        public float GetLastY();
+        public float CalculateHeight(float width);
     }
 }
