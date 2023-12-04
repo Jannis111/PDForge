@@ -1,18 +1,12 @@
-﻿using PDForgeAPI.Document.Interfaces;
-using PDForgeAPI.Document.Pages.Elements.Interfaces;
+﻿using PDForgeAPI.Document.Pages.Elements.Interfaces;
 using SkiaSharp;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace PDForgeAPI.Document.Pages.Elements.Table
 {
     public class Column : IColumnBuilder
     {
         private float currentY;
-        internal SKColor backgroundColor = 0;
+        internal SKColor backgroundColor = SKColor.Empty;
         internal float maxWidth;
         internal float borderLineWidth = 1;
 
@@ -38,7 +32,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
         private void DrawTableCell(SKCanvas canvas, float startX, float startY, float width, float height)
         {
-            if (backgroundColor != 0)
+            if (backgroundColor != SKColor.Empty)
             {
                 using var paint = new SKPaint();
                 paint.Color = backgroundColor;
@@ -85,7 +79,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
         private SKRect CalculateSKRect(float currentY, float currentX, float width, Element element)
         {
             var height = element.CalculateHeight(width);
-            
+
             return new SKRect(currentX, currentY, currentX + width, currentY + height);
         }
 
