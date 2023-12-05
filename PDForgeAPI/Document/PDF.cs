@@ -1,5 +1,6 @@
 using PDForgeAPI.Document.Interfaces;
 using PDForgeAPI.Document.Pages;
+using PDForgeAPI.Document.Pages.Components;
 using SkiaSharp;
 
 namespace PDForgeAPI.Document
@@ -27,6 +28,7 @@ namespace PDForgeAPI.Document
 
         internal Stream? stream;
 
+        internal Background background;
         public IPDFBuilderBase SetDocumentName(string name)
         {
             name = name.Replace(' ', '_');
@@ -140,5 +142,14 @@ namespace PDForgeAPI.Document
                 return SKDocument.CreatePdf(Path.Combine(path, this.name + ".pdf"), metadata);
             }
         }
+
+        public IPDFBuilder SetBackgroundImage(string imagePath) {
+            return null;
+        }
+
+        public IPDFBuilder SetBackgroundColor(string hexCodeColor) {
+            return null;
+        }
+
     }
 }
