@@ -5,6 +5,7 @@
 
 trigger:
 - development
+- master
 
 pool:
   vmImage: 'windows-latest'
@@ -34,8 +35,17 @@ steps:
     projects: '**/PDForgeAPI.unittests.csproj'
     arguments: '--configuration $(BuildConfiguration) --collect "XPlat Code Coverage"'
 
+- task: reportgenerator@5
+  displayName: 'Merge code coverage reports'
+  inputs:
+    reports: '$(Agent.TempDirectory)/**/coverage.cobertura.xml'
+    targetdir: '$(Pipeline.Workspace)/coverlet'
+    reporttypes: 'Cobertura'
+    verbosity: 'Verbose'
+
+
 - task: PublishCodeCoverageResults@1
   displayName: 'Publish code coverage'
   inputs:
     codeCoverageTool: 'Cobertura'
-    summaryFileLocation: '$(Agent.TempDirectory)/**/coverage.cobertura.xml'
+    summaryFileLocation: '$(Pipeline.Workspace)/coverlet/Cobertura.xml'
