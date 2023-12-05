@@ -223,3 +223,4 @@ PDForgeAPI/obj/Debug/net7.0/PDForgeAPI.assets.cache
 PDForgeAPI/obj/Debug/net7.0/PDForgeAPI.csproj.AssemblyReference.cache
 PDForgeAPI/obj/Debug/net7.0/PDForgeAPI.GeneratedMSBuildEditorConfig.editorconfig
 PDForgeAPI/obj/rider.project.model.nuget.info
+PDForgeAPI.unittests/bin/Debug/net7.0/.DS_Store
