@@ -9,9 +9,8 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
 {
     public class GenereerTabel
     {
-#pragma warning disable CS8618 // SetUp-methode wordt altijd aangeroepen voordat de testmethodes worden aangeroepen
         Page page;
-#pragma warning restore CS8618
+
 
         [SetUp]
         public void Setup()
@@ -42,7 +41,7 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
             //Assert
             var resultTable = result.containers[0];
 
-            Assert.IsTrue(resultTable.elements.Any(obj => obj.GetType() == typeof(Table)));
+            Assert.IsTrue(resultTable.elements.Exists(obj => obj.GetType() == typeof(Table)));
         }
 
         [Test]
@@ -564,8 +563,7 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
         public void WhenAddTableCalledInsideColumn_ReturnTableWithAddedTable()
         {
             //Act
-            var result = (Page)
-                page.AddBody(body =>
+            page.AddBody(body =>
                 {
                     body.AddTable(table =>
                     {
@@ -586,10 +584,9 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                             });
                         });
                     });
-                });
+            });
             page.Render();
 
-            //Assert
             //Assert
             var resultTable = page.containers[0];
 
