@@ -28,19 +28,21 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
             var newYPosition = DrawElements(canvas, currentX, startYPosition, width);
 
-            var height = newYPosition - startYPosition;
-            if (newYPosition == currentY)
+            
+
+            if (newYPosition == startYPosition)
             {
-                height = borderLineWidth + columnPadding * 2;
-                currentY += height;
-            } else if (newYPosition < currentY)
-            {
-                height = currentY - startYPosition;
-            }
-            else
+                if (currentY < startYPosition + borderLineWidth + columnPadding * 2)
+                {
+                    currentY = startYPosition + borderLineWidth + columnPadding * 2;
+                }
+
+            } else if (newYPosition > currentY)
             {
                 currentY = newYPosition;
             }
+
+            var height = currentY - startYPosition;
 
             DrawTableCell(canvas, currentX, startYPosition, width, height);
         }
