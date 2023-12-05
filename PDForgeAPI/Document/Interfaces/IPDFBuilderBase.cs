@@ -12,5 +12,7 @@ namespace PDForgeAPI.Document.Interfaces
         void GeneratePDF();
 
         IPDFBuilderBase SetMargins(float margin, Unit unit);
+
+        IPDFBuilderBase SetDefaultHeader(Action<IHeaderBuilder> headerAction);
     }
 }

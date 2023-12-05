@@ -29,6 +29,8 @@ namespace PDForgeAPI.Document
         internal Stream? stream;
         internal object defaultHeaderConfig;
 
+        internal Action<IHeaderBuilder> header;
+
         public IPDFBuilderBase SetDocumentName(string name)
         {
             name = name.Replace(' ', '_');
@@ -143,9 +145,11 @@ namespace PDForgeAPI.Document
             }
         }
 
-        internal void SetDefaultHeader(Action<Header> expectedResult)
+
+        public IPDFBuilderBase SetDefaultHeader(Action<IHeaderBuilder> headerAction)
         {
-            throw new NotImplementedException();
+            this.header = headerAction;
+            return this;
         }
     }
 }
