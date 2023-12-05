@@ -584,7 +584,7 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                             });
                         });
                     });
-            });
+                });
             page.Render();
 
             //Assert
@@ -636,6 +636,5 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
 
             Assert.IsTrue(result.currentVerticalPosition > tableHeight);
         }
-
     }
 }

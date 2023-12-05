@@ -28,6 +28,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             {
                 column.SetBorderLineWidth(borderLineWidth);
                 column.SetTableLineColor(tableLineColor);
+                column.currentY = this.currentY;
 
                 var elementsHeight = 0f;
                 foreach (var element in column.elements)
