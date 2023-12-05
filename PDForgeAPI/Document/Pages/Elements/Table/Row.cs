@@ -8,6 +8,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
         internal List<Column> columns = new();
         private float currentY;
         private float borderLineWidth = 1;
+        internal string tableLineColor = "#000000";
 
         public IRowBuilder Column(Action<IColumnBuilder> action)
         {
@@ -25,8 +26,8 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
             foreach (var column in columns)
             {
-                //var width = CalculateColumnWidth(canvas.LocalClipBounds.Width - 2 * margin);
                 column.SetBorderLineWidth(borderLineWidth);
+                column.SetTableLineColor(tableLineColor);
 
                 var elementsHeight = 0f;
                 foreach (var element in column.elements)
@@ -57,8 +58,8 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
             foreach (var column in columns)
             {
-                //var width = CalculateColumnWidth(container.Width);
                 column.SetBorderLineWidth(borderLineWidth);
+                column.SetTableLineColor(tableLineColor);
 
                 var elementsHeight = 0f;
                 foreach (var element in column.elements)
@@ -104,13 +105,6 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             }
         }
 
-        /*
-        private float CalculateColumnWidth(float width)
-        {
-            return width / columns.Count;
-        }
-        */
-
         public float GetLastY()
         {
             return currentY;
@@ -119,6 +113,11 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
         public void SetBorderLineWidth(float borderLineWidth)
         {
             this.borderLineWidth = borderLineWidth;
+        }
+
+        public void SetTableLineColor(string tableLineColor)
+        {
+            this.tableLineColor = tableLineColor;
         }
     }
 }

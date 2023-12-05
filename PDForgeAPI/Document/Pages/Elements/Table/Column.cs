@@ -1,4 +1,5 @@
 ﻿using PDForgeAPI.Document.Pages.Elements.Interfaces;
+using PDForgeAPI.Utility;
 using SkiaSharp;
 
 namespace PDForgeAPI.Document.Pages.Elements.Table
@@ -10,6 +11,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
         internal float maxWidth;
         internal float borderLineWidth = 1;
         internal float columnPadding = 5f;
+        internal SKColor tableLineColor = SKColors.Black;
 
         public override void DrawColumn(SKCanvas canvas, float currentX, float startYPosition, float width)
         {
@@ -60,7 +62,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             {
                 paint.Style = SKPaintStyle.Stroke;
                 paint.StrokeWidth = this.borderLineWidth;
-                paint.Color = SKColors.Black;
+                paint.Color = this.tableLineColor;
 
                 canvas.DrawRect(new SKRect(startX, startY, startX + width, startY + height), paint);
             }
@@ -73,13 +75,19 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
         public override IColumnBuilder SetBackgroundColor(string color)
         {
-            this.backgroundColor = SKColor.Parse(color);
+            this.backgroundColor = Colors.ToSKColor(color);
             return this;
         }
 
-        public override void SetBorderLineWidth(float borderLineWidth)
+        internal override void SetBorderLineWidth(float borderLineWidth)
         {
             this.borderLineWidth = borderLineWidth;
+        }
+
+        public override IColumnBuilder SetColumnPadding(float columnPadding)
+        {
+            this.columnPadding = columnPadding;
+            return this;
         }
 
         public override IColumnBuilder SetMaxWidth(float maxWidth, Unit unit)
@@ -91,6 +99,11 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
                 _ => throw new NotImplementedException("The entered unit for the max width of a column does not exist")
             };
             return this;
+        }
+
+        internal override void SetTableLineColor(string tableLineColor)
+        {
+            this.tableLineColor = Colors.ToSKColor(tableLineColor);
         }
 
         private SKRect CalculateSKRect(float currentY, float currentX, float width, Element element)

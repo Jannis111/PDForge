@@ -2,6 +2,7 @@
 using PDForgeAPI.Document;
 using PDForgeAPI.Document.Pages;
 using PDForgeAPI.Document.Pages.Elements.Table;
+using PDForgeAPI.Utility;
 using SkiaSharp;
 
 namespace PDForgeAPI.Usecase_tekst_toevoegen

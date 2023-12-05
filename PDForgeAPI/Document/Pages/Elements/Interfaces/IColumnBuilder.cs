@@ -9,6 +9,8 @@ namespace PDForgeAPI.Document.Pages.Elements.Interfaces
         public abstract float GetLastY();
         public abstract IColumnBuilder SetBackgroundColor(string color);
         public abstract IColumnBuilder SetMaxWidth(float maxWidth, Unit unit);
-        public abstract void SetBorderLineWidth(float borderLineWidth);
+        public abstract IColumnBuilder SetColumnPadding(float columnPadding);
+        internal abstract void SetBorderLineWidth(float borderLineWidth);
+        internal abstract void SetTableLineColor(string tableLineColor);
     }
 }

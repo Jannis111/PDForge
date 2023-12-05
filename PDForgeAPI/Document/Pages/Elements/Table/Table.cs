@@ -8,6 +8,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
         internal List<Row> rows = new();
         internal float borderLineWidth = 1;
         private float lastYPosition;
+        internal string tableLinecolor = "#000000";
 
         public float CalculateHeight(float width)
         {
@@ -38,6 +39,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             foreach (var row in rows)
             {
                 row.SetBorderLineWidth(borderLineWidth);
+                row.SetTableLineColor(tableLinecolor);
                 row.DrawColumns(canvas, currentY, margin);
                 currentY = row.GetLastY();
 
@@ -62,6 +64,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             foreach (var row in rows)
             {
                 row.SetBorderLineWidth(borderLineWidth);
+                row.SetTableLineColor(tableLinecolor);
                 row.DrawColumnsInContainer(canvas, container);
                 currentY = row.GetLastY();
 
@@ -97,6 +100,12 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
         public ITableBuilder SetBorderLineWidth(float borderLineWidth)
         {
             this.borderLineWidth = borderLineWidth;
+            return this;
+        }
+
+        public ITableBuilder SetTableLineColor(string color)
+        {
+            this.tableLinecolor = color;
             return this;
         }
     }
