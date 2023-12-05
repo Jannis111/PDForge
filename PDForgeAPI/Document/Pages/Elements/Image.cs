@@ -24,66 +24,123 @@ namespace PDForgeAPI.Document.Pages.Elements
         public Image(string filePath)
         {
             skImage = LoadImageFromFilePath(filePath);
+            dimensions = DefaultDimensions;
+        }
+        
+        public Image()
+        {
+            dimensions = DefaultDimensions;
         }
         
         private SKImage LoadImageFromFilePath(string filePath)
         {
+            if (!File.Exists(filePath))
+            {
+                throw new FileNotFoundException("The specified image file was not found.", filePath);
+            }
+
             using (var data = SKData.Create(filePath))
             {
+                if (data == null)
+                {
+                    throw new Exception("Failed to create image data from file path. The file may be corrupted or in an unsupported format.");
+                }
+
                 SKImage image = SKImage.FromEncodedData(data);
                 if (image == null)
-                    throw new Exception("Unable to load the image.");
-                else
                 {
-                    return image;
+                    throw new Exception("Unable to load the image from the file.");
                 }
+
+                string extension = Path.GetExtension(filePath).ToLowerInvariant();
+                if (extension != ".jpeg" && extension != ".png" && extension != ".webp")
+                {
+                    throw new UnsupportedImageFormatException();
+                }
+
+                return image;
             }
         }
+
+
 
         public SKImage LoadFromStream(Stream stream)
         {
             if (stream == null)
             {
                 throw new ReadStreamErrorException("Stream is empty");
-            }
-                SKImage image = SKImage.FromEncodedData(stream);
+            } 
+            var image = SKImage.FromEncodedData(stream);
                 return image;
             
         }
 
-        public SKImage LoadFromByteArray(byte[] array)
+        public IImageBuilder LoadFromByteArray(byte[] imageData)
         {
-            throw new NotImplementedException();
-        }
+            if (imageData == null || imageData.Length == 0)
+            {
+                throw new ArgumentException("Image data is null or empty.");
+            }
 
+            try
+            {
+                using (var data = SKData.CreateCopy(imageData))
+                {
+                    var image = SKImage.FromEncodedData(data);
+                    if (image == null)
+                    {
+                        throw new InvalidOperationException("Failed to create image from provided data. Data may be in an unsupported format or corrupted.");
+                    }
+
+                    this.skImage = image;
+                }
+            }
+            catch (Exception ex)
+            {
+                throw new InvalidOperationException("An error occurred while loading the image.", ex);
+            }
+
+            return this;
+        }
+        
         public IImageBuilder SetDimensions(int x1, int y1, int x2, int y2)
         {
-            dimensions = new SKRect(x1, y1, x2, y2);
+            var dpiScale = Dpi / 96f;
+            var scaledWidth = (x2 - x1) * dpiScale;
+            var scaledHeight = (y2 - y1) * dpiScale;
+
+            dimensions = new SKRect(x1, y1, x1 + scaledWidth, y1 + scaledHeight);
             return this;
         }
 
-        public Image()
-        {
-            
-        }
+
+        
         
         public override void Draw(SKCanvas canvas, float lastYPosition, float margin)
         {
-            if (skImage != null)
+            try
             {
+                if (skImage == null)
+                {
+                    throw new FileNotFoundException("Image is not loaded.");
+                }
+
                 var dpiScale = Dpi / 96f;
+                var scaledWidth = dimensions.Width * dpiScale;
+                var scaledHeight = dimensions.Height * dpiScale;
+
                 var destRect = new SKRect(
                     (dimensions.Left + margin) * dpiScale,
                     (lastYPosition + dimensions.Top) * dpiScale,
-                    (dimensions.Right + margin) * dpiScale,
-                    (lastYPosition + dimensions.Bottom) * dpiScale
+                    (dimensions.Left + margin + scaledWidth) * dpiScale,
+                    (lastYPosition + dimensions.Top + scaledHeight) * dpiScale
                 );
 
                 canvas.DrawImage(skImage, destRect);
             }
-            else
+            catch (Exception ex)
             {
-                throw new Exception();
+                throw new Exception("Failed to draw image: " + ex.Message, ex);
             }
         }
 
