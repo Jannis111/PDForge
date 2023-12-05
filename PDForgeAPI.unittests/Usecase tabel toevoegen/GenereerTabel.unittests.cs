@@ -443,5 +443,82 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                 page.Render();
             });
         }
+
+        [Test]
+        [Author("Pascal")]
+        [Description("Extra functies: De ontwikkelaar kan een eigen kleur voor de tabel zelf aangeven")]
+        public void WhenSetTableLineColorIsCalled_ThenReturnTableWithGivenLineColor()
+        {
+            //Arrange
+            var tableLineColor = "#FF0000";
+            var expectedTableLineColor = new SKColor(255, 0, 0);
+
+            //Act
+            page.AddBody(body =>
+            {
+                body.AddTable(table =>
+                {
+                    table.SetTableLineColor(tableLineColor)
+                    .Row(row =>
+                    {
+                        row.Column(column =>
+                        {
+
+                        });
+                    });
+                });
+            });
+
+            page.Render();
+
+            //Assert
+            var resultTable = page.containers[0];
+
+            var tableInstance = resultTable.elements.OfType<Table>().FirstOrDefault();
+
+            var resultColumn = tableInstance.rows[0].columns[0];
+
+            Assert.AreEqual(expectedTableLineColor, resultColumn.tableLineColor);
+        }
+
+        [Test]
+        [Author("Pascal")]
+        [Description("Extra functies: De ontwikkelaar kan zelf een padding toevoegen voor een kolom")]
+        public void WhenSetColumnPaddingIsCalled_ThenReturnColumnWithGivenPadding()
+        {
+            //Arrange
+            var columnPadding = 10;
+
+            //Act
+            page.AddBody(body =>
+            {
+                body.AddTable(table =>
+                {
+                    table.Row(row =>
+                    {
+                        row.Column(column =>
+                        {
+                            column.SetColumnPadding(columnPadding)
+                            .AddText("test", text =>
+                            {
+                                text.SetFont("Arial")
+                                .SetTextSize(10);
+                            });
+                        });
+                    });
+                });
+            });
+
+            page.Render();
+
+            //Assert
+            var resultTable = page.containers[0];
+
+            var tableInstance = resultTable.elements.OfType<Table>().FirstOrDefault();
+
+            var resultColumn = tableInstance.rows[0].columns[0];
+
+            Assert.AreEqual(columnPadding, resultColumn.columnPadding);
+        }
     }
 }
