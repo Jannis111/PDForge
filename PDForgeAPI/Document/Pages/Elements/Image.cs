@@ -39,23 +39,18 @@ namespace PDForgeAPI.Document.Pages.Elements
                 throw new FileNotFoundException("The specified image file was not found.", filePath);
             }
 
-            using (var data = SKData.Create(filePath))
+            string extension = Path.GetExtension(filePath).ToLowerInvariant();
+            if (extension != ".jpeg" && extension != ".png" && extension != ".webp")
             {
-                if (data == null)
-                {
-                    throw new Exception("Failed to create image data from file path. The file may be corrupted or in an unsupported format.");
-                }
+                throw new UnsupportedImageFormatException("Unsupported image format.");
+            }
 
-                SKImage image = SKImage.FromEncodedData(data);
+            using (var stream = File.OpenRead(filePath))
+            {
+                var image = SKImage.FromEncodedData(stream);
                 if (image == null)
                 {
                     throw new Exception("Unable to load the image from the file.");
-                }
-
-                string extension = Path.GetExtension(filePath).ToLowerInvariant();
-                if (extension != ".jpeg" && extension != ".png" && extension != ".webp")
-                {
-                    throw new UnsupportedImageFormatException();
                 }
 
                 return image;
@@ -64,16 +59,36 @@ namespace PDForgeAPI.Document.Pages.Elements
 
 
 
+
         public SKImage LoadFromStream(Stream stream)
         {
             if (stream == null)
             {
-                throw new ReadStreamErrorException("Stream is empty");
-            } 
-            var image = SKImage.FromEncodedData(stream);
+                throw new ArgumentNullException(nameof(stream), "Stream is null.");
+            }
+
+            if (!stream.CanRead)
+            {
+                throw new ArgumentException("Stream is not readable.", nameof(stream));
+            }
+
+            try
+            {
+                var image = SKImage.FromEncodedData(stream);
+
+                if (image == null)
+                {
+                    throw new InvalidOperationException("Failed to load image from stream. The stream may contain invalid or unsupported data.");
+                }
+
                 return image;
-            
+            }
+            catch (Exception ex)
+            {
+                throw new ReadStreamErrorException("An error occurred while reading from the stream.", ex);
+            }
         }
+
 
         public IImageBuilder LoadFromByteArray(byte[] imageData)
         {
