@@ -14,12 +14,14 @@
           "NUnit": "3.14.0",
           "NUnit3TestAdapter": "4.5.0",
           "PDForgeAPI": "1.0.0",
+          "altcover": "4.0.644",
           "coverlet.collector": "6.0.0"
         },
         "runtime": {
           "PDForgeAPI.unittests.dll": {}
         }
       },
+      "altcover/4.0.644": {},
       "Castle.Core/5.1.1": {
         "dependencies": {
           "System.Diagnostics.EventLog": "6.0.0"
@@ -454,6 +456,13 @@
       "type": "project",
       "serviceable": false,
       "sha512": ""
+    },
+    "altcover/4.0.644": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-QGf6v26SK0Xk0yr5jkqZZQhXtEMLOwBazij5TanYrsnDSy0o8CHg+fjXkfDKgrRI51tB4YjOPMVxRq8rpMoMPQ==",
+      "path": "altcover/4.0.644",
+      "hashPath": "altcover.4.0.644.nupkg.sha512"
     },
     "Castle.Core/5.1.1": {
       "type": "package",
