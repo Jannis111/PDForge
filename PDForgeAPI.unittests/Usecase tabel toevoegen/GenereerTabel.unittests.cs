@@ -2,6 +2,7 @@
 using PDForgeAPI.Document;
 using PDForgeAPI.Document.Pages;
 using PDForgeAPI.Document.Pages.Elements.Table;
+using PDForgeAPI.Utility;
 using SkiaSharp;
 
 namespace PDForgeAPI.Usecase_tekst_toevoegen
@@ -266,8 +267,8 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
         public void WhenSetMaxWidthIsCalled_ThenReturnColumnWithGivenMaxWidth()
         {
             //Arrange
-            var maxWidth = 1.5f; //;INCH
-            var expectedMaxWidth = 1.5 * 72; //*72 want INCH
+            var maxWidth = 0.01f; //;INCH
+            var expectedMaxWidth = maxWidth * 72f; //*72 want INCH
 
             //Act
             var result = (Page)
@@ -280,6 +281,10 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                             row.Column(column =>
                             {
                                 column.SetMaxWidth(maxWidth, Unit.INCH);
+                            })
+                            .Column(column =>
+                            {
+                                column.SetMaxWidth(maxWidth, Unit.CM);
                             });
                         });
                     });
@@ -291,9 +296,9 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
 
             var tableInstance = resultTable.elements.OfType<Table>().FirstOrDefault();
 
-            var resultMaxWidth = tableInstance.rows[0].columns[0].maxWidth;
+            var resultMaxWidth1 = tableInstance.rows[0].columns[0].maxWidth;
 
-            Assert.AreEqual(expectedMaxWidth, resultMaxWidth);
+            Assert.AreEqual(expectedMaxWidth, resultMaxWidth1);
         }
 
         [Test]
@@ -360,6 +365,7 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                                 column.AddText("test", text =>
                                 {
                                     text.SetFont("Arial")
+                                    .SetAlignment(Alignment.Center)
                                     .SetTextSize(12);
                                 });
                             });
@@ -502,6 +508,7 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                             .AddText("test", text =>
                             {
                                 text.SetFont("Arial")
+                                .SetAlignment(Alignment.Right)
                                 .SetTextSize(10);
                             });
                         });
@@ -520,5 +527,118 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
 
             Assert.AreEqual(columnPadding, resultColumn.columnPadding);
         }
+
+        [Test]
+        [Author("Pascal")]
+        [Description("Extra functies: Het systeem kan de hoogte van een tabel berekenen")]
+        public void WhenCalculateHeightIsCalledOnTable_ReturnEstimatedHeight()
+        {
+            //Act
+            page.AddBody(body =>
+            {
+                body.AddTable(table =>
+                {
+                    table.Row(row =>
+                    {
+                        row.Column(column =>
+                        {
+                            column
+                            .AddText("test", text =>
+                            {
+                                text.SetFont("Arial")
+                                .SetTextSize(10);
+                            });
+                        });
+                    });
+                });
+            });
+
+            //Assert
+            var height = (page.containers[0].elements.OfType<Table>().FirstOrDefault().CalculateHeight(100));
+            Assert.IsNotNull(height);
+        }
+
+        [Test]
+        [Author("Pascal")]
+        [Description("Extra functies: De ontwikkelaar kan een tabel in een tabel tekenen")]
+        public void WhenAddTableCalledInsideColumn_ReturnTableWithAddedTable()
+        {
+            //Act
+            var result = (Page)
+                page.AddBody(body =>
+                {
+                    body.AddTable(table =>
+                    {
+                        table.Row(row =>
+                        {
+                            row.Column(column =>
+                            {
+                                column.AddTable(table =>
+                                {
+                                    table.Row(row =>
+                                    {
+                                        row.Column(column =>
+                                        {
+
+                                        });
+                                    });
+                                });
+                            });
+                        });
+                    });
+                });
+            page.Render();
+
+            //Assert
+            //Assert
+            var resultTable = page.containers[0];
+
+            var tableInstance = resultTable.elements.OfType<Table>().FirstOrDefault();
+
+            var resultColumn = tableInstance.rows[0].columns[0];
+
+            Assert.IsInstanceOf<Table>(resultColumn.elements[0]);
+        }
+
+        [Test]
+        [Author("Pascal")]
+        [Description("Extra functies: De ontwikkelaar kan meerdere elementen onder een tabel toevoegen op de pagina")]
+        public void WhenAddTextIsCalledAfterAddTable_ReturnPageWithHigherYPosition()
+        {
+            //Act
+            var result = (Page)
+                page.AddBody(body =>
+                {
+                    body.AddTable(table =>
+                    {
+                        table.Row(row =>
+                        {
+                            row.Column(column =>
+                            {
+                            });
+                        });
+                    })
+                    .AddText("test", text =>
+                    {
+                        text.SetFont("Arial")
+                        .SetAlignment(Alignment.Center)
+                        .SetTextSize(10);
+                    })
+                    .AddText("test", text =>
+                    {
+                        text.SetFont("Arial")
+                        .SetAlignment(Alignment.Right)
+                        .SetTextSize(10);
+                    });
+                });
+
+            page.Render();
+
+            //Assert
+            var tableHeight = result.containers[0].elements.OfType<Table>().FirstOrDefault().CalculateHeight(page.canvas.LocalClipBounds.Width - 2 * page.margin);
+
+            Assert.IsTrue(result.currentVerticalPosition > tableHeight);
+        }
+
     }
 }
