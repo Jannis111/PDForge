@@ -26,6 +26,12 @@ namespace PDForgeAPI.Document.Pages.Components
             base.AddText(text, action);
             return this;
         }
+
+        public new IHeaderBuilder AddImage(SKImage image, Action<IImageBuilder> configureText)
+        {
+            base.AddImage(image, configureText);
+            return this;
+        }
         
     }
 }
