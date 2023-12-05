@@ -2,7 +2,6 @@
 using PDForgeAPI.Document;
 using PDForgeAPI.Document.Pages;
 using PDForgeAPI.Document.Pages.Elements.Table;
-using PDForgeAPI.Utility;
 using SkiaSharp;
 
 namespace PDForgeAPI.Usecase_tekst_toevoegen
@@ -37,6 +36,8 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                     });
                 });
 
+            page.Render();
+
             //Assert
             var resultTable = result.containers[0];
 
@@ -61,6 +62,7 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                             .Row(rows => { });
                         });
                     });
+            page.Render();
 
             //Assert
             var resultTable = result.containers[0];
@@ -85,6 +87,7 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                             table.Row(rows => { });
                         });
                     });
+            page.Render();
 
             //Assert
             var resultTable = result.containers[0];
@@ -106,6 +109,7 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                             table.Row(rows => { });
                         });
                     });
+            page.Render();
 
             //Assert
             var resultTable = result.containers[0];
@@ -130,6 +134,7 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                     {
                     });
                 });
+                page.Render();
             });
         }
 
@@ -151,6 +156,7 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                             });
                         });
                     });
+            page.Render();
 
             //Assert
             var resultTable = result.containers[0];
@@ -177,6 +183,7 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                             });
                         });
                     });
+            page.Render();
 
             //Assert
             var resultTable = result.containers[0];
@@ -210,6 +217,7 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                         });
                     });
                 });
+            page.Render();
 
             //Assert
             var resultTable = result.containers[0];
@@ -240,6 +248,7 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                         });
                     });
                 });
+            page.Render();
 
             //Assert
             var resultTable = result.containers[0];
@@ -275,6 +284,7 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                         });
                     });
                 });
+            page.Render();
 
             //Assert
             var resultTable = result.containers[0];
@@ -356,6 +366,7 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                         });
                     });
                 });
+            page.Render();
 
             //Assert
             var resultTable = result.containers[0];
@@ -386,6 +397,7 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                         });
                     });
                 });
+            page.Render();
 
             //Assert
             var resultTable = result.containers[0];
