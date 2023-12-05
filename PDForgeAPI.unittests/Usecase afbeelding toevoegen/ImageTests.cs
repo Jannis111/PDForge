@@ -24,7 +24,7 @@ using System.IO;
         
         [Test]
         [Author("Frej Keyser")]
-        [Description("Verifies that an image with a valid path is correctly added to the list of elements.")]
+        [Description("Test of er een Image met een valide bestandspad naar een afbeelding wordt toegevoegd aan de ElementContainer.")]
         public void WhenAddImageElement_ThenShouldBeStoredInContainer()
         {
             // Arrange
@@ -42,7 +42,7 @@ using System.IO;
 
         [Test]
         [Author("Frej Keyser")]
-        [Description("Verifies that an image with a valid path is correctly added to the canvas")]
+        [Description("Test of er met succes een afbeelding aan het document wordt toevoegt aan de ElementContainer wanneer een geldig bestandspad wordt opgegeven.")]
         public void WhenSetValidImagePath_ThenShouldAddImage()
         {
             // Arrange
@@ -58,7 +58,7 @@ using System.IO;
 
         [Test]
         [Author("Frej Keyser")]
-        [Description("Checks the behavior when an invalid image path is provided.")]
+        [Description("Test wanneer er een ongeldig bestandspad wordt opgegeven een foutmelding komt dat het bestand niet gevonden is.")]
         public void WhenSetInvalidImagePath_ThenShouldShowFileNotFoundError()
         {
             // Arrange
@@ -71,7 +71,7 @@ using System.IO;
 
         [Test]
         [Author("Frej Keyser")]
-        [Description("Ensures an error is thrown for unsupported image formats.")]
+        [Description("Valideert wanneer het afbeeldingsformaat niet wordt ondersteund (niet JPEG, PNG, WEBP). Moet een foutmelding verwachten over het niet-ondersteunde formaat.")]
         public void WhenSetUnsupportedImageFormat_ThenShouldShowUnsupportedFormatError()
         {
             // Arrange
@@ -84,7 +84,7 @@ using System.IO;
         
         [Test]
         [Author("Frej Keyser")]
-        [Description("Tests the handling of custom DPI and scaling for an image.")]
+        [Description("Valideert het gebruik van zelfgedefinieerde DPI en scaling voor een afbeelding")]
         public void WhenSetCustomDpi_ThenShouldScaleImageAccordingly()
         {
             // Arrange
@@ -105,7 +105,7 @@ using System.IO;
         
         [Test]
         [Author("Frej Keyser")]
-        [Description("Tests adding an image provided as a binary array. Checks for successful processing or appropriate error handling.")]
+        [Description("Test het toevoegen van een afbeelding die als binaire array wordt aangeleverd. Controleert op succesvolle toevoeging of passende foutafhandeling.")]
         public void WhenSetImageAsBinaryArray_ThenShouldProcessOrError()
         {
             // Arrange
@@ -124,7 +124,7 @@ using System.IO;
         
         [Test]
         [Author("Frej Keyser")]
-        [Description("Tests adding an image provided as a stream. Verifies successful addition to the ElementContainer.")]
+        [Description("Test de functionaliteit van het toevoegen van een afbeelding die als stream wordt gegeven. Verifieert succesvolle toevoeging aan de ElementContainer.")]
         public void WhenSetImageAsStream_ThenShouldAddImage()
         {
             // Arrange
@@ -146,7 +146,7 @@ using System.IO;
         
         [Test]
         [Author("Frej Keyser")]
-        [Description("Tests the system's response to an unreadable stream. An appropriate error message or exception should be thrown.")]
+        [Description("Controleert de reactie van het systeem op een onleesbare stream. Er moet een passende foutmelding worden weergegeven.")]
         public void WhenSetUnreadableStream_ThenShouldShowReadStreamError()
         {
             // Arrange
@@ -159,7 +159,7 @@ using System.IO;
         
         [Test]
         [Author("Frej Keyser")]
-        [Description("Verifies that the default quality setting is used when no specific quality is set.")]
+        [Description("Verifieert dat het systeem standaard kwaliteitsinstellingen gebruikt wanneer er geen specifieke kwaliteit door de gebruiker wordt opgegeven.")]
         public void WhenSetNoSpecificQuality_ThenShouldUseDefaultQuality()
         {
             // Arrange
@@ -172,7 +172,7 @@ using System.IO;
 
         [Test]
         [Author("Frej Keyser")]
-        [Description("Tests if the system defaults to pre-set DPI values when no DPI is specified.")]
+        [Description("Test het gedrag van het systeem wanneer DPI niet is gespecificeerd. Het zou moeten terugvallen op vooraf ingestelde DPI-waarden.")]
         public void WhenSetNoSpecificDPI_ThenShouldUseDefaultDPI()
         {
             // Arrange
@@ -185,7 +185,7 @@ using System.IO;
         
         [Test]
         [Author("Frej Keyser")]
-        [Description("Ensures that default image dimensions are used when none are provided by the user.")]
+        [Description("Test of de standaard afbeeldingsafmetingen gebruikt worden wanneer deze niet worden opgegeven.")]
         public void WhenSetNoDimensions_ThenShouldUseDefaultDimensions()
         {
             // Arrange
@@ -198,7 +198,7 @@ using System.IO;
         
         [Test]
         [Author("Frej Keyser")]
-        [Description("Tests the handling of custom dimensions for an image.")]
+        [Description("Test het toevoegen van een afbeelding met door de gebruiker gespecificeerde afmetingen om de functionaliteit van aangepaste afmetingen te verifiëren.")]
         public void WhenSetCustomImageDimensions_ThenShouldUpdateDimensions()
         {
             // Arrange
@@ -216,7 +216,7 @@ using System.IO;
         
         [Test]
         [Author("Frej Keyser")]
-        [Description("Evaluates the system's ability to handle custom quality and DPI settings.")]
+        [Description("Test het vermogen van het systeem om door de gebruiker gespecificeerde kwaliteits- en DPI-instellingen in te stellen.")]
         public void WhenSetCustomQualityAndDPI_ThenShouldApplySettings()
         {
             // Arrange
