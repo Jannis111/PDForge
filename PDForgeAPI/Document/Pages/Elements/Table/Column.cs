@@ -29,10 +29,15 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             var newYPosition = DrawElements(canvas, currentX, startYPosition, width);
 
             var height = newYPosition - startYPosition;
-            if (newYPosition <=  currentY)
+            if (newYPosition == currentY)
+            {
+                height = borderLineWidth + columnPadding * 2;
+                currentY += height;
+            } else if (newYPosition < currentY)
             {
                 height = currentY - startYPosition;
-            } else
+            }
+            else
             {
                 currentY = newYPosition;
             }
@@ -61,6 +66,18 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             {
                 using var paint = new SKPaint();
                 paint.Color = backgroundColor;
+
+                if (localCurrentY == startYPosition)
+                {
+                    if (currentY > startYPosition + borderLineWidth + columnPadding * 2)
+                    {
+                        localCurrentY = currentY;
+                    }
+                    else
+                    {
+                        localCurrentY += borderLineWidth + columnPadding * 2;
+                    }
+                }
                 canvas.DrawRect(new SKRect(currentX, startYPosition, currentX + width, localCurrentY), paint);
             }
         }

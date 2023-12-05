@@ -636,5 +636,54 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
 
             Assert.IsTrue(result.currentVerticalPosition > tableHeight);
         }
+
+        [Test]
+        public void testeset()
+        {
+            PDForge.Create()
+            .SetDocumentName("Tabel integratie test")
+            .AddPage(page =>
+            {
+                page.AddBody(body =>
+                {
+                    body.AddTable(table =>
+                    {
+                        table.SetBorderLineWidth(10)
+                        .Row(row =>
+                        {
+                            row.Column(column =>
+                            {
+                                column
+                                .SetBackgroundColor(Colors.LightBlue.Medium)
+                                ;
+                            })
+                            .Column(column =>
+                            {
+
+                            });
+                        })
+                        .Row(row =>
+                        {
+                            row.Column(column => { column.SetBackgroundColor(Colors.LightBlue.Medium); })
+                            .Column(column =>
+                            {
+                                column
+                                .AddText("TestTest", text =>
+                                {
+                                    text
+                                    .SetTextSize(20)
+                                    .SetTextColor(Colors.Black);
+                                });
+                            })
+                            .Column(column =>
+                            {
+                                column.SetBackgroundColor(Colors.LightBlue.Medium);
+                            });
+                        });
+                    });
+                });
+            })
+            .GeneratePDF();
+        }
     }
 }
