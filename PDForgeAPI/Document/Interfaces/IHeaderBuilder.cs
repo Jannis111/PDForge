@@ -7,8 +7,8 @@ public interface IHeaderBuilder
 {
     IHeaderBuilder AddText(string text, Action<ITextBuilder> action);
 
-    IHeaderBuilder AddImage(SKImage image, Action<IImageBuilder> configureText);
+    IHeaderBuilder AddImage(SKImage image, Action<IImageBuilder> action);
 
-    IHeaderBuilder SetMargin(int margin);
+    IHeaderBuilder SetMargins(float margin, Unit unit);
     
 }
