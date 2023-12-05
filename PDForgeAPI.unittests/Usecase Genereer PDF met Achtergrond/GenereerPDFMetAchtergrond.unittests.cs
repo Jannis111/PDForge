@@ -51,7 +51,18 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
 
         [Test]
         [Author("Jannis")]
-        [Description("Usecase stap 3: De ontwikkelaar kiest een afbeelding als achtergrond.")]
+        [Description("Alternatief scenario usecase stap 3: De ontwikkelaar kiest een ongeldige kleur.")]
+        public void WhenToSKColorCalledWrongHexCodeColor_ThenThrowException()
+        {
+            //Assert
+            Assert.Throws<ArgumentException>(() => document.SetBackgroundColor("test"));
+
+        }
+
+
+        [Test]
+        [Author("Jannis")]
+        [Description("Usecase stap 4: De ontwikkelaar kiest een afbeelding als achtergrond.")]
         public void WhenSetBackgroundImageCalled_ThenCreateBackground()
         {
             //Act
@@ -64,7 +75,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
 
         [Test]
         [Author("Jannis")]
-        [Description("Usecase stap 4: De ontwikkelaar kiest een afbeelding die geldig is.")]
+        [Description("Usecase stap 5: De ontwikkelaar kiest een afbeelding die geldig is.")]
         public void WhenSetBackgroundImageCalled_ThenChangeVariableImage() {
             // arrange
            
@@ -80,7 +91,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
 
         [Test]
         [Author("Jannis")]
-        [Description("Alternatief scenario usecase stap 5: De ontwikkelaar geeft een foute path mee.")]
+        [Description("Alternatief scenario usecase stap 6: De ontwikkelaar geeft een foute path mee.")]
         public void WhenSetBackgroundImageWrongPath_ThenThrowException() {
             //Assert
             Assert.Throws<ArgumentException>(() => document.SetBackgroundImage("wrongPath"));
@@ -90,7 +101,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
         }
         [Test]
         [Author("Jannis")]
-        [Description("Alternatief scenario unittest 6: De ontwikkelaar verwijst met de path naar een bastand dat geen image is.")]
+        [Description("Alternatief scenario unittest 7: De ontwikkelaar verwijst met de path naar een bastand dat geen image is.")]
         public void WhenSetBackgroundImageWrongFile_ThenThrowException()
         {
             //Assert

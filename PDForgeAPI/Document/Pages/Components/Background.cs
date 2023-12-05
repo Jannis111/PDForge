@@ -8,8 +8,12 @@ namespace PDForgeAPI.Document.Pages.Components
 
         public SKImage image { get; set; }
 
-        public Background SetBackgroundIamge(string imagePath)
+        public Background SetBackgroundImage(string imagePath)
         {
+            return null;
+        }
+
+        public Background SetBackgroundColor(string imagePath) {
             return null;
         }
     }
