@@ -66,7 +66,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
                 if (height > maxHeight)
                 {
-                    maxHeight = height;
+                    maxHeight = height + column.columnPadding;
                 }
             }
             return maxHeight;

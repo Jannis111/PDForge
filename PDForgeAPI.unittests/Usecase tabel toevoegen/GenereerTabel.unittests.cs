@@ -667,7 +667,7 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                             .Column(column =>
                             {
                                 column
-                                .AddText("TestTest", text =>
+                                .AddText("testtest", text =>
                                 {
                                     text
                                     .SetTextSize(20)
@@ -727,7 +727,7 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                             {
                                 row.Column(column =>
                                 {
-                                    column.SetColumnPadding(10)
+                                    column.SetColumnPadding(2)
                                     .AddText("test2.1", text =>
                                     {
                                         text.SetFont("Arial")
@@ -772,7 +772,7 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
 
                                     .AddTable(table =>
                                     {
-                                        table.SetBorderLineWidth(5)
+                                        table.SetBorderLineWidth(2)
                                         .Row(row =>
                                         {
                                             row.Column(column =>

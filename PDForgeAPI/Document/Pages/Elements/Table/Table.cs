@@ -28,7 +28,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
                     if (columnHeight > calculatedHeigth)
                     {
-                        calculatedHeigth = columnHeight + column.columnPadding/2;
+                        calculatedHeigth = columnHeight + column.columnPadding;
                     }
                 }
             }

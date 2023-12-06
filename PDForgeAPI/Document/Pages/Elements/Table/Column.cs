@@ -52,7 +52,6 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             foreach (var element in elements)
             {
                 var container = CalculateSKRect(localCurrentY, currentX, width, element);
-                canvas.DrawRect(container, new SKPaint() { Color = SKColors.Red, Style = SKPaintStyle.Stroke });
                 element.Draw(canvas, container);
                 localCurrentY = element.GetLastY() + columnPadding;
             }
@@ -79,7 +78,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
                         localCurrentY += borderLineWidth + columnPadding * 2;
                     }
                 }
-                canvas.DrawRect(new SKRect(currentX, startYPosition, currentX + width, localCurrentY), paint);
+                canvas.DrawRect(new SKRect(currentX, startYPosition, currentX + width, localCurrentY + columnPadding), paint);
             }
         }
 
