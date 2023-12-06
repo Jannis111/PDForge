@@ -21,10 +21,7 @@ namespace PDForgeAPI.Document.Pages.Components
         public IHeaderBuilder SetMargins(float margin, Unit unit)
         {
 
-           if (margin >= 5*72)
-            {
-                throw new ArgumentException("Margin must be smaller than 5", nameof(margin));
-            }
+          
 
             switch (unit)
             {
@@ -36,6 +33,12 @@ namespace PDForgeAPI.Document.Pages.Components
                     break;
                 
             };
+
+            if ((unit == Unit.INCH && this.margin >= (5 * 72)) || (unit ==  Unit.CM && this.margin >= (5 * 28.3464566929)))
+            {
+                throw new ArgumentException("Margin must be smaller than 5", nameof(margin));
+            }
+
             return this;
         }
 
