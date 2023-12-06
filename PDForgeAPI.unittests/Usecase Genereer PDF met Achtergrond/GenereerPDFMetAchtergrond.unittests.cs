@@ -1,6 +1,7 @@
 ﻿using FluentAssertions;
 using NUnit.Framework;
 using PDForgeAPI.Document;
+using PDForgeAPI.Document.Interfaces;
 using PDForgeAPI.Document.Pages;
 using PDForgeAPI.Document.Pages.Components;
 using PDForgeAPI.Utility;
@@ -13,7 +14,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
         PDF document;
         [SetUp]
         public void setup() {
-            document = new PDF();
+            document = new PDF();  
         }
 
         [Test]
@@ -23,10 +24,11 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
 
 
             //Act
-            var result = document.SetBackgroundColor(Colors.Blue.Accent1);
+            document.SetBackgroundColor(Colors.Blue.Accent1);
 
             //Assert
-            document.background.Should().NotBeNull();
+            Assert.NotNull(document.backgroundBuilder);
+            //document.background.Should().NotBeNull();
            
         }
 
@@ -37,15 +39,11 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
         {
             // arrange
             string color = Colors.Blue.Accent1;
-
-           document.SetBackgroundColor(color);
-
             SKColor expectedResult = Colors.ToSKColor(color);
-            
             //Act
-
+            document.SetBackgroundColor(color);
             //Assert
-            document.background.color.Equals(expectedResult);
+            //document.backgroundBuilder.color.Equals(expectedResult);
 
         }
 
@@ -66,10 +64,10 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
         public void WhenSetBackgroundImageCalled_ThenCreateBackground()
         {
             //Act
-            var result = document.SetBackgroundImage("test");
+            var result = document.SetBackgroundImage("C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForgeAPI.unittests\\Usecase Genereer PDF met Achtergrond\\images\\Bill.jpeg");
 
             //Assert
-            document.background.Should().NotBeNull();
+            Assert.IsNotNull(document.backgroundBuilder);
 
         }
 
@@ -79,12 +77,12 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
         public void WhenSetBackgroundImageCalled_ThenChangeVariableImage() {
             // arrange
            
-            document.SetBackgroundImage("../images/Bill.jpeg");
+            document.SetBackgroundImage("C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForgeAPI.unittests\\Usecase Genereer PDF met Achtergrond\\images\\Bill.jpeg");
 
             //Act
 
             //Assert
-            Assert.IsNotNull(document.background.image);
+            Assert.IsNotNull(document.backgroundBuilder.image);
           
 
         }
@@ -105,7 +103,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
         public void WhenSetBackgroundImageWrongFile_ThenThrowException()
         {
             //Assert
-            Assert.Throws<ArgumentException>(() => document.SetBackgroundImage("../images/test.docx"));
+            Assert.Throws<ArgumentException>(() => document.SetBackgroundImage("C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForgeAPI.unittests\\Usecase Genereer PDF met Achtergrond\\images\\test.docx"));
             //Act
 
 

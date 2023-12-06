@@ -9,7 +9,8 @@ namespace PDForgeAPI.Document.Interfaces
 {
     public interface IBackgroundBuilder
     {
-        Background SetBackgroundIamge(string imagePath);
+        void SetBackgroundImage(string imagePath);
+        void SetBackgroundColor(string hexCodeColor);
 
     }
 }

@@ -19,6 +19,9 @@ namespace PDForgeAPI.Document.Interfaces
 
         new IPDFBuilderBase SetMargins(float margin, Unit unit);
 
+        new IPDFBuilderBase SetBackgroundImage(string imagePath);
+
+        new IPDFBuilderBase SetBackgroundColor(string hexCodeColor);
     }
 }
 

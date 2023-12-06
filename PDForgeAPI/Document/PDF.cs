@@ -28,7 +28,7 @@ namespace PDForgeAPI.Document
 
         internal Stream? stream;
 
-        internal Background background;
+        internal Background backgroundBuilder;
         public IPDFBuilderBase SetDocumentName(string name)
         {
             name = name.Replace(' ', '_');
@@ -143,12 +143,16 @@ namespace PDForgeAPI.Document
             }
         }
 
-        public IPDFBuilder SetBackgroundImage(string imagePath) {
-            return null;
+        public IPDFBuilderBase SetBackgroundImage(string imagePath) {
+            this.backgroundBuilder = new Background();
+            backgroundBuilder.SetBackgroundImage(imagePath);
+            return this;
         }
 
-        public IPDFBuilder SetBackgroundColor(string hexCodeColor) {
-            return null;
+        public IPDFBuilderBase SetBackgroundColor(string hexCodeColor) {
+            this.backgroundBuilder = new Background();
+            backgroundBuilder.SetBackgroundColor(hexCodeColor);
+            return this;
         }
 
     }
