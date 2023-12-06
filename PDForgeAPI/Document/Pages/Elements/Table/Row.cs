@@ -44,11 +44,12 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
                 column.DrawColumn(canvas, currentX, currentY, column.maxWidth);
                 currentX += column.maxWidth;
-
+                
                 if (this.currentY < column.GetLastY())
                 {
                     this.currentY = column.GetLastY();
                 }
+                
             }
         }
 
@@ -57,16 +58,12 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             var maxHeight = 0f;
             foreach (var column in columns)
             {
-                var height = 0f;
-                foreach (var element in column.elements)
-                {
-                    height += element.CalculateHeight((column.maxWidth - column.columnPadding * 2 - borderLineWidth) + 2 * column.columnPadding);
-                }
-                height += column.columnPadding * 2 + column.borderLineWidth;
+                var fakeCanvas = new SKCanvas(new SKBitmap(10000, 10000));
+                var height = column.calculateTableCell(fakeCanvas, 0, 0, column.maxWidth).Bottom;
 
                 if (height > maxHeight)
                 {
-                    maxHeight = height + column.columnPadding;
+                    maxHeight = height;
                 }
             }
             return maxHeight;
