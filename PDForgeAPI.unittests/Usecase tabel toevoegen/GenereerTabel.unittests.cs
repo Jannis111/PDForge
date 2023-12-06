@@ -638,6 +638,54 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
         }
 
         [Test]
+        public void integration()
+        {
+            PDForge.Create()
+            .SetDocumentName("Tabel integratie test")
+            .AddPage(page =>
+            {
+                page.AddBody(body =>
+                {
+                    body.AddTable(table =>
+                    {
+                        table.SetBorderLineWidth(10)
+                        .Row(row =>
+                        {
+                            row.Column(column =>
+                            {
+                                column
+                                .SetBackgroundColor(Colors.LightBlue.Medium);
+                            })
+                            .Column(column =>
+                            {
+
+                            });
+                        })
+                        .Row(row =>
+                        {
+                            row.Column(column => { })
+                            .Column(column =>
+                            {
+                                column
+                                .AddText("TestTest", text =>
+                                {
+                                    text
+                                    .SetTextSize(20)
+                                    .SetTextColor(Colors.Black);
+                                });
+                            })
+                            .Column(column =>
+                            {
+
+                            });
+                        });
+                    });
+                });
+            })
+            .GeneratePDF();
+        }
+
+        [Test]
         public void integrationtest()
         {
             PDForge.Create()
@@ -720,10 +768,11 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                                         .SetAlignment(Utility.Alignment.Center)
                                         .SetTextSize(25);
                                     })
+
+
                                     .AddTable(table =>
                                     {
                                         table.SetBorderLineWidth(5)
-                                        .SetTableLineColor("#FF0000")
                                         .Row(row =>
                                         {
                                             row.Column(column =>
@@ -765,11 +814,8 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                         });
                     });
                 })
-                .AddPage(page =>
-                {
-
-                })
                 .GeneratePDF();
         }
+
     }
 }

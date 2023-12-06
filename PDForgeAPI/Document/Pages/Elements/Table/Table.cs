@@ -16,11 +16,20 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
             foreach (var row in rows)
             {
-
+                var totalPadding = 0f;
                 foreach (var column in row.columns)
                 {
-                    var columnWidth = width / row.columns.Count;
-                    calculatedHeigth += column.CalculateHeight(columnWidth);
+                    totalPadding += column.columnPadding;
+                }
+                row.CalculateAllColumnWidths(width-totalPadding);
+                foreach (var column in row.columns)
+                {
+                    var columnHeight = column.CalculateHeight(column.maxWidth);
+
+                    if (columnHeight > calculatedHeigth)
+                    {
+                        calculatedHeigth = columnHeight + column.columnPadding/2;
+                    }
                 }
             }
 

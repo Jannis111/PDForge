@@ -107,7 +107,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             }
         }
 
-        private void CalculateAllColumnWidths(float width)
+        internal void CalculateAllColumnWidths(float width)
         {
             var totalWidth = 0f;
             List<Column> columnsWithoutMaxWidth = new();

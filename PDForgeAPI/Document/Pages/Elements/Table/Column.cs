@@ -135,9 +135,9 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
         private SKRect CalculateSKRect(float currentY, float currentX, float width, Element element)
         {
-            var height = element.CalculateHeight(width - columnPadding * 2 - borderLineWidth) + 2 * columnPadding;
+            var height = element.CalculateHeight(width - columnPadding * 2 - borderLineWidth);
 
-            return new SKRect(currentX + columnPadding + borderLineWidth/2, currentY + columnPadding + borderLineWidth/2, currentX + width - columnPadding - borderLineWidth/2, currentY + height + columnPadding + borderLineWidth/2);
+            return new SKRect(currentX + columnPadding + borderLineWidth/2, currentY + borderLineWidth/2 + columnPadding, currentX + width - columnPadding - borderLineWidth/2, currentY + height + borderLineWidth/2);
         }
 
         internal float CalculateHeight(float width)
@@ -151,10 +151,10 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
             foreach (var element in elements)
             {
-                calculatedHeigth += element.CalculateHeight(width);
+                calculatedHeigth += element.CalculateHeight(width) + columnPadding*2 + borderLineWidth;
             }
 
-            return calculatedHeigth + columnPadding * 2;
+            return calculatedHeigth + columnPadding;
         }
     }
 }
