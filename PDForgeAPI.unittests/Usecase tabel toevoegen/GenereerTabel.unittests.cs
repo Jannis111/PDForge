@@ -638,52 +638,138 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
         }
 
         [Test]
-        public void testeset()
+        public void integrationtest()
         {
             PDForge.Create()
-            .SetDocumentName("Tabel integratie test")
-            .AddPage(page =>
-            {
-                page.AddBody(body =>
+                .SetDocumentName("tableTest")
+                .AddPage(page =>
                 {
-                    body.AddTable(table =>
+                    page.AddBody(body =>
                     {
-                        table.SetBorderLineWidth(10)
-                        .Row(row =>
+                        body.AddText("MyAwesomeTable", text =>
                         {
-                            row.Column(column =>
-                            {
-                                column
-                                .SetBackgroundColor(Colors.LightBlue.Medium)
-                                ;
-                            })
-                            .Column(column =>
-                            {
-
-                            });
+                            text.SetFont(Fonts.TimesNewRoman)
+                            .SetAlignment(Utility.Alignment.Center)
+                            .SetBold()
+                            .SetTextSize(32);
                         })
-                        .Row(row =>
+                        .AddTable(table =>
                         {
-                            row.Column(column => { column.SetBackgroundColor(Colors.LightBlue.Medium); })
-                            .Column(column =>
+                            table.Row(row =>
                             {
-                                column
-                                .AddText("TestTest", text =>
+                                row.Column(column =>
                                 {
-                                    text
-                                    .SetTextSize(20)
-                                    .SetTextColor(Colors.Black);
+                                    column.AddText("test1", text =>
+                                    {
+                                        text.SetFont("Arial")
+                                        .SetTextSize(12);
+                                    });
+                                })
+                                .Column(column =>
+                                {
+                                    column.SetBackgroundColor("#88d5b9")
+                                    .AddText("test2", text =>
+                                    {
+                                        text.SetFont("Arial")
+                                        .SetTextSize(12);
+                                    });
                                 });
                             })
-                            .Column(column =>
+                            .Row(row =>
                             {
-                                column.SetBackgroundColor(Colors.LightBlue.Medium);
+                                row.Column(column =>
+                                {
+                                    column.SetColumnPadding(10)
+                                    .AddText("test2.1", text =>
+                                    {
+                                        text.SetFont("Arial")
+                                        .SetTextSize(12);
+                                    });
+                                })
+                                .Column(column =>
+                                {
+                                    column.SetColumnPadding(10)
+                                    .SetMaxWidth(1, Unit.INCH)
+                                    .AddText("test2.2", text =>
+                                    {
+                                        text.SetFont("Arial")
+                                        .SetAlignment(Utility.Alignment.Center)
+                                        .SetTextSize(12);
+                                    });
+                                })
+                                .Column(column =>
+                                {
+                                    column.SetColumnPadding(10)
+                                    .AddText("test2.3", text =>
+                                    {
+                                        text.SetFont("Arial")
+                                        .SetAlignment(Utility.Alignment.Right)
+                                        .SetTextSize(12);
+                                    });
+                                });
+                            })
+                            .Row(row =>
+                            {
+                                row.Column(column =>
+                                {
+                                    column.AddText("TABLECEPTION", text =>
+                                    {
+                                        text.SetFont("Arial")
+                                        .SetBold()
+                                        .SetTextColor("#00FF00")
+                                        .SetAlignment(Utility.Alignment.Center)
+                                        .SetTextSize(25);
+                                    })
+                                    .AddTable(table =>
+                                    {
+                                        table.SetBorderLineWidth(5)
+                                        .SetTableLineColor("#FF0000")
+                                        .Row(row =>
+                                        {
+                                            row.Column(column =>
+                                            {
+                                                column.AddText("table", text =>
+                                                {
+                                                    text.SetFont("Arial")
+                                                    .SetStrikethrough()
+                                                    .SetTextColor("#FF0000")
+                                                    .SetTextSize(12);
+                                                });
+                                            })
+                                            .Column(column =>
+                                            {
+                                                column.AddText("table2", text =>
+                                                {
+                                                    text.SetFont("Arial")
+                                                    .SetUnderline()
+                                                    .SetTextSize(12);
+                                                });
+                                            });
+                                        });
+                                    });
+                                });
+                            })
+                            .Row(row =>
+                            {
+                                row.Column(column =>
+                                {
+                                    column.AddText(Placeholders.LoremIpsum, text =>
+                                    {
+                                        text.SetFont("Arial")
+                                .SetItalics()
+                                .SetAlignment(Utility.Alignment.Center)
+                                .SetTextSize(12);
+                                    });
+                                });
                             });
                         });
                     });
-                });
-            })
-            .GeneratePDF();
+                })
+                .AddPage(page =>
+                {
+
+                })
+                .GeneratePDF();
         }
     }
 }

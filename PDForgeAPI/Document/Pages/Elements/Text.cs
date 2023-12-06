@@ -100,7 +100,7 @@ namespace PDForgeAPI.Document.Pages.Elements
 
         public void Draw(SKCanvas canvas, float lastYPosition, float margin)
         {
-            var position = new SKPoint(margin, lastYPosition + styling.FontSpacing);
+            var position = new SKPoint(margin, lastYPosition);
             switch (alignment)
             {
                 case Alignment.Center:
@@ -125,7 +125,7 @@ namespace PDForgeAPI.Document.Pages.Elements
                 // Draw underline or strikethrough if necessary
                 DrawTextDecorations(canvas, line, position);
 
-                // Move to the next line
+                // Move to the next line if there is one left
                 position.Y += styling.FontSpacing;
             }
 
@@ -159,7 +159,7 @@ namespace PDForgeAPI.Document.Pages.Elements
                 // Draw underline or strikethrough if necessary
                 DrawTextDecorations(canvas, line, position);
 
-                // Move to the next line
+                // Move to the next line if there is one left
                 position.Y += styling.FontSpacing;
             }
 
@@ -241,7 +241,14 @@ namespace PDForgeAPI.Document.Pages.Elements
 
             if (currentLine.Length > 0)
             {
-                lines.Add(currentLine);
+                if (paint.MeasureText(currentLine) > maxWidth)
+                {
+                    throw new ArgumentException($"Text: '{content}' is too big for this container, try breaking the text up in words or lower the textsize!");
+                }
+                else
+                {
+                    lines.Add(currentLine);
+                }
             }
 
             return lines;
@@ -262,7 +269,7 @@ namespace PDForgeAPI.Document.Pages.Elements
                 calculatedHeight += styling.FontSpacing;
             }
 
-            return calculatedHeight;
+            return calculatedHeight + styling.FontSpacing;
         }
     }
 }

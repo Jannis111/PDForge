@@ -24,11 +24,13 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
             CalculateAllColumnWidths(canvas.LocalClipBounds.Width - 2 * margin);
 
+            var maxHeight = CalculateAllColumnMaxHeight();
+
             foreach (var column in columns)
             {
                 column.SetBorderLineWidth(borderLineWidth);
                 column.SetTableLineColor(tableLineColor);
-                column.currentY = this.currentY;
+                column.currentY = maxHeight + currentY;
 
                 var elementsHeight = 0f;
                 foreach (var element in column.elements)
@@ -50,6 +52,26 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             }
         }
 
+        private float CalculateAllColumnMaxHeight()
+        {
+            var maxHeight = 0f;
+            foreach (var column in columns)
+            {
+                var height = 0f;
+                foreach (var element in column.elements)
+                {
+                    height += element.CalculateHeight((column.maxWidth - column.columnPadding * 2 - borderLineWidth) + 2 * column.columnPadding);
+                }
+                height += column.columnPadding * 2 + column.borderLineWidth;
+
+                if (height > maxHeight)
+                {
+                    maxHeight = height;
+                }
+            }
+            return maxHeight;
+        }
+
         public void DrawColumnsInContainer(SKCanvas canvas, SKRect container)
         {
             var currentX = container.Left;
@@ -57,11 +79,13 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
             CalculateAllColumnWidths(container.Width);
 
+            var maxHeight = CalculateAllColumnMaxHeight();
+
             foreach (var column in columns)
             {
                 column.SetBorderLineWidth(borderLineWidth);
                 column.SetTableLineColor(tableLineColor);
-                column.currentY = this.currentY;
+                column.currentY = maxHeight + currentY;
 
                 var elementsHeight = 0f;
                 foreach (var element in column.elements)
