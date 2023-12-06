@@ -10,31 +10,32 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
         private float lastYPosition;
         internal string tableLinecolor = "#000000";
 
+        
         public float CalculateHeight(float width)
         {
-            var calculatedHeigth = 0f;
+            var tableHeight = 0f;
 
             foreach (var row in rows)
             {
-                var totalPadding = 0f;
-                foreach (var column in row.columns)
-                {
-                    totalPadding += column.columnPadding;
-                }
-                row.CalculateAllColumnWidths(width-totalPadding);
-                foreach (var column in row.columns)
-                {
-                    var columnHeight = column.CalculateHeight(column.maxWidth);
+                var calculatedHeigth = 0f;
 
-                    if (columnHeight > calculatedHeigth)
+                row.CalculateAllColumnWidths(width);
+
+                foreach (var column in row.columns)
+                {
+                    var columnCell = column.calculateTableCell(0, 0, column.maxWidth);
+
+                    if (columnCell.Bottom + column.columnPadding > calculatedHeigth)
                     {
-                        calculatedHeigth = columnHeight + column.columnPadding;
+                        calculatedHeigth = columnCell.Bottom + column.columnPadding;
                     }
                 }
-            }
 
-            return calculatedHeigth;
+                tableHeight += calculatedHeigth;
+            }
+            return tableHeight;
         }
+        
 
         public void Draw(SKCanvas canvas, float lastYPosition, float margin)
         {
@@ -60,8 +61,33 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
             this.lastYPosition = currentY;
         }
-
         public void Draw(SKCanvas canvas, SKRect container)
+        {
+            var currentY = container.Top;
+
+            if (rows.Count == 0)
+            {
+                throw new ArgumentException("Table must have at least one row");
+            }
+            foreach (var row in rows)
+            {
+                row.SetBorderLineWidth(borderLineWidth);
+                row.SetTableLineColor(tableLinecolor);
+                row.DrawColumnsInContainer(canvas, container.Left, currentY, container.Width);
+                currentY = row.GetLastY();
+
+                
+                if (currentY > container.Bottom)
+                {
+                    throw new IOException("Table is too big to fit in the given container");
+                }
+                
+            }
+            this.lastYPosition = currentY;
+        }
+
+        /*
+            public void Draw(SKCanvas canvas, SKRect container)
         {
             if (rows.Count == 0)
             {
@@ -77,14 +103,17 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
                 row.DrawColumnsInContainer(canvas, container);
                 currentY = row.GetLastY();
 
+                
                 if (currentY > container.Bottom)
                 {
                     throw new IOException("Table is too big to fit in the given container");
                 }
+                
             }
 
             this.lastYPosition = currentY;
         }
+        */
 
         public float GetLastY()
         {

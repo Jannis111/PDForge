@@ -1,5 +1,6 @@
 ﻿using PDForgeAPI.Document.Pages.Elements.Interfaces;
 using SkiaSharp;
+using System.ComponentModel;
 
 namespace PDForgeAPI.Document.Pages.Elements.Table
 {
@@ -52,15 +53,52 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
                 
             }
         }
+        public void DrawColumnsInContainer(SKCanvas canvas, float xPosition, float yPosition, float width)
+        {
+            CalculateAllColumnWidths(width);
 
-        private float CalculateAllColumnMaxHeight()
+            var maxHeight = CalculateAllColumnMaxHeight();
+
+            foreach (var column in columns)
+            {
+                column.SetBorderLineWidth(borderLineWidth);
+                column.SetTableLineColor(tableLineColor);
+                var height = maxHeight + yPosition;
+
+                column.DrawColumnInContainer(canvas, xPosition, yPosition, height);
+                
+                xPosition += column.maxWidth;
+
+                
+                /*
+                column.SetBorderLineWidth(borderLineWidth);
+                column.SetTableLineColor(tableLineColor);
+                column.currentY = maxHeight + this.currentY; //+ yPosition
+
+                column.DrawColumn(canvas, xPosition, yPosition, column.maxWidth);
+                xPosition += column.maxWidth;
+                
+
+                if (this.currentY < column.GetLastY())
+                {
+                    this.currentY = column.GetLastY();
+                }
+                */
+            }
+
+        }
+
+        internal float CalculateAllColumnMaxHeight()
         {
             var maxHeight = 0f;
             foreach (var column in columns)
             {
-                var fakeCanvas = new SKCanvas(new SKBitmap(10000, 10000));
-                var height = column.calculateTableCell(fakeCanvas, 0, 0, column.maxWidth).Bottom;
+                var height = column.calculateTableCell(0, 0, column.maxWidth).Bottom;
 
+                if (height == 0)
+                {
+                    height = column.columnPadding*2;
+                }
                 if (height > maxHeight)
                 {
                     maxHeight = height;
@@ -69,6 +107,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             return maxHeight;
         }
 
+        /*
         public void DrawColumnsInContainer(SKCanvas canvas, SKRect container)
         {
             var currentX = container.Left;
@@ -103,6 +142,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
                 }
             }
         }
+        */
 
         internal void CalculateAllColumnWidths(float width)
         {

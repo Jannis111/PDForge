@@ -150,12 +150,12 @@ namespace PDForgeAPI.Document.Pages.Elements
 
             foreach (var line in lines)
             {
-                /*
+                
                 if (position.Y > container.Bottom)
                 {
                     throw new ArgumentException($"Text: '{content}' is too big for this container, change the dimensions of the field that contains this text!");
                 }
-                */
+                
                 canvas.DrawText(line, position, styling);
 
                 // Draw underline or strikethrough if necessary

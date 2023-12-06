@@ -637,8 +637,197 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
             Assert.IsTrue(result.currentVerticalPosition > tableHeight);
         }
 
+
+        [Test]
+        public void moreIntegration()
+        {
+            PDForge.Create()
+                .SetDocumentName("tableTest2")
+                .AddPage(page =>
+                {
+                    page.AddBody(body =>
+                    {
+                        body.AddTable(table =>
+                        {
+                            table.Row(row =>
+                            {
+                                row.Column(column =>
+                                {
+                                    column.AddTable(table =>
+                                    {
+                                        table.Row(row =>
+                                        {
+                                            row.Column(column =>
+                                            {
+                                                column.SetBackgroundColor("#ffffdd")
+                                                .AddText("test", text =>
+                                                {
+                                                    text.SetFont("Arial")
+                                                    .SetTextSize(12);
+                                                })
+                                                .AddText(Placeholders.LoremIpsum, test =>
+                                                {
+
+                                                });
+                                            })
+                                            .Column(column =>
+                                            {
+                                                column.AddText("test2", text =>
+                                                {
+                                                    text.SetFont("Arial")
+                                                    .SetTextSize(12);
+                                                });
+                                            });
+                                        });
+                                    });
+                                });
+                            })
+                            .Row(row => {
+                                row.Column(column =>
+                                    {
+                                        column.AddTable(table =>
+                                        {
+                                            table.Row(row =>
+                                            {
+                                                row.Column(column =>
+                                                {
+                                                    column.SetBackgroundColor("#ffffdd")
+                                                    .AddText("test", text =>
+                                                    {
+                                                        text.SetFont("Arial")
+                                                        .SetTextSize(12);
+                                                    })
+                                                    .AddText(Placeholders.LoremIpsum, test =>
+                                                    {
+
+                                                    });
+                                                })
+                                                .Column(column =>
+                                                {
+                                                    column.AddTable(table =>
+                                                    {
+                                                        table.Row(row =>
+                                                        {
+                                                            row.Column(column =>
+                                                            {
+                                                                column.SetBackgroundColor("#ffffdd")
+                                                                .AddText("test", text =>
+                                                                {
+                                                                    text.SetFont("Arial")
+                                                                    .SetTextSize(12);
+                                                                })
+                                                                .AddText("testtest", test =>
+                                                                {
+
+                                                                });
+                                                            })
+                                                            .Column(column =>
+                                                            {
+                                                                column.AddText("test2", text =>
+                                                                {
+                                                                    text.SetFont("Arial")
+                                                                    .SetTextSize(12);
+                                                                });
+                                                            });
+                                                        });
+                                                    });
+                                                });
+                                            });
+                                        });
+                                    });
+                            });
+                        });
+                    });
+                })
+                .GeneratePDF();
+        }
+
         [Test]
         public void integrationtest()
+        {
+            PDForge.Create()
+                .SetDocumentName("factuurTest")
+                .SetMargins(1.5f, Unit.CM)
+                .AddPage(page =>
+                {
+                    page.AddBody(body =>
+                    {
+                        body.AddText("ANNEX VII", text =>
+                        {
+                            text.SetFont("Arial")
+                            .SetAlignment(Alignment.Center)
+                            .SetTextSize(10)
+                            .SetBold();
+                        })
+                        .AddText("INFORMATION ACCOMPANYING SHIPMENTS OF WASTE AS REFERRED TO IN ARTICLE 3(2) AND (4)", text =>
+                        {
+                            text.SetFont("Arial")
+                            .SetAlignment(Alignment.Center)
+                            .SetTextSize(6)
+                            .SetBold();
+                        })
+                        .AddTable(table =>
+                        {
+                            table.Row(row =>
+                            {
+                                row.Column(column =>
+                                {
+                                    column.AddText("1. Person who arranges the shipment:", text =>
+                                    {
+                                        text.SetFont("Arial")
+                                        .SetBold()
+                                        .SetTextSize(5);
+                                    })
+                                    .AddText("Name: Covadis B.V.Address: Expeditieweg 6A, 7007 CM, Doetinchem Contact person: Tel: Fax: E-mail", text =>
+                                    {
+                                        text.SetTextSize(5);
+                                    });
+                                })
+                                .Column(column =>
+                                {
+                                    column.AddText("2. Importer/consignee:", text =>
+                                    {
+                                        text.SetFont("Arial")
+                                        .SetBold()
+                                        .SetTextSize(5);
+                                    })
+                                    .AddText("Name: Morssinkhof PlasticsAddress: Mercatorstraat 22, 7131 PX, LICHTENVOORDE Contact person: Tel: Fax: E-mail:", text =>
+                                    {
+                                        text.SetTextSize(5);
+                                    });
+                                });
+                            })
+                            .Row(row =>
+                            {
+                                row.Column(column =>
+                                {
+                                    column.SetBackgroundColor("#ffffdd")
+                                    .AddText("3. Actual quantity: ______                  tonnes (Mg): ______                     m3: ______", text =>
+                                    {
+                                        text.SetBold()
+                                        .SetTextSize(5);
+                                    });
+                                })
+                                .Column(column =>
+                                {
+                                    column.SetBackgroundColor("#ffffdd")
+                                    .AddText("4. Actual date of shipment: ______________________", text =>
+                                    {
+                                        text.SetBold()
+                                        .SetTextSize(5);
+                                    });
+                                });
+                            });
+                        });
+                    }
+                    );
+                }
+                )
+                .GeneratePDF();
+        }
+
+        [Test]
+        public void integrationtest2()
         {
             PDForge.Create()
                 .SetDocumentName("tableTest")
@@ -721,33 +910,35 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                                         .SetTextSize(25);
                                     })
 
-
-                                    .AddTable(table =>
-                                    {
-                                        table.SetBorderLineWidth(5)
-                                        .Row(row =>
+                                        .AddTable(table =>
                                         {
-                                            row.Column(column =>
+                                            table.SetBorderLineWidth(5)
+                                            .Row(row =>
                                             {
-                                                column.AddText("table", text =>
+                                                row.Column(column =>
                                                 {
-                                                    text.SetFont("Arial")
-                                                    .SetStrikethrough()
-                                                    .SetTextColor("#FF0000")
-                                                    .SetTextSize(12);
-                                                });
-                                            })
-                                            .Column(column =>
-                                            {
-                                                column.AddText("table2", text =>
+                                                    column.AddText("table", text =>
+                                                    {
+                                                        text.SetFont("Arial")
+                                                        .SetStrikethrough()
+                                                        .SetTextColor("#FF0000")
+                                                        .SetTextSize(12);
+                                                    });
+                                                })
+                                                .Column(column =>
                                                 {
-                                                    text.SetFont("Arial")
-                                                    .SetUnderline()
-                                                    .SetTextSize(12);
+                                                    column.AddText("table2", text =>
+                                                    {
+                                                        text.SetFont("Arial")
+                                                        .SetUnderline()
+                                                        .SetTextSize(12);
+                                                    });
                                                 });
+
                                             });
+
                                         });
-                                    });
+
                                 });
                             })
                             .Row(row =>
@@ -768,6 +959,7 @@ namespace PDForgeAPI.Usecase_tekst_toevoegen
                 })
                 .GeneratePDF();
         }
+
 
     }
 }

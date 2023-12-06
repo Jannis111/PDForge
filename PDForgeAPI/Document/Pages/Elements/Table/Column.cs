@@ -1,6 +1,7 @@
 ﻿using PDForgeAPI.Document.Pages.Elements.Interfaces;
 using PDForgeAPI.Utility;
 using SkiaSharp;
+using System.Data.Common;
 
 namespace PDForgeAPI.Document.Pages.Elements.Table
 {
@@ -26,7 +27,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
                 maxWidth = width;
             }
 
-            this.tableCell = calculateTableCell(canvas, currentX, startYPosition, width);
+            this.tableCell = calculateTableCell(currentX, startYPosition, width);
 
             DrawColumnBackground(canvas);
 
@@ -35,8 +36,16 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             DrawTableCell(canvas);
         }
 
+        internal void DrawColumnInContainer(SKCanvas canvas, float xPosition, float yPosition, float maxHeight) {
+
+            this.tableCell = new SKRect(xPosition, yPosition, xPosition + maxWidth, maxHeight);
+            DrawColumnBackground(canvas);
+            DrawElements(canvas, xPosition, yPosition, maxWidth);
+            DrawTableCell(canvas);
+        }
+
         private float DrawElements(SKCanvas canvas, float currentX, float startYPosition, float width)
-        {
+            {
             var localCurrentY = startYPosition;
             foreach (var element in elements)
             {
@@ -57,9 +66,10 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             }
         }
 
-        internal SKRect calculateTableCell(SKCanvas canvas, float currentX, float startYPosition, float width)
+        internal SKRect calculateTableCell(float currentX, float startYPosition, float width)
         {
-            var localCurrentY = DrawElements(canvas, currentX, startYPosition, width);
+            var fakeCanvas = new SKCanvas(new SKBitmap(10000, 10000));
+            var localCurrentY = DrawElements(fakeCanvas, currentX, startYPosition, width);
 
             if (localCurrentY == startYPosition)
             {
@@ -138,6 +148,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             return new SKRect(startX + columnPadding + borderLineWidth/2, startY + borderLineWidth/2 + columnPadding, startX + width - columnPadding - borderLineWidth/2, startY + height + borderLineWidth/2);
         }
 
+        /*
         internal float CalculateHeight(float width)
         {
             if (maxWidth != 0 && width > maxWidth)
@@ -152,7 +163,8 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
                 calculatedHeigth += element.CalculateHeight(width);
             }
 
-            return calculatedHeigth + columnPadding;
+            return calculatedHeigth + columnPadding*2;
         }
+        */  
     }
 }

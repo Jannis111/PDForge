@@ -10,7 +10,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Interfaces
 
         public void DrawColumns(SKCanvas canvas, float currentY, float margin);
 
-        public void DrawColumnsInContainer(SKCanvas canvas, SKRect container);
+        public void DrawColumnsInContainer(SKCanvas canvas, float xPosition, float yPosition, float width);
         public void SetTableLineColor(string tableLineColor);
     }
 }
