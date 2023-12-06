@@ -10,6 +10,7 @@ namespace PDForgeAPI.Document.Pages
     {
         
         private SKCanvas canvas;
+        private PDF document;
         
 
         private Background background = new();
@@ -18,9 +19,9 @@ namespace PDForgeAPI.Document.Pages
         internal float margin;
 
         public List<ElementContainer> containers = new List<ElementContainer>();
+        
 
-
-        public Page(SKCanvas page, float margin)
+        public Page(SKCanvas page, float margin,SKDocument document)
         {
             this.margin = margin;
             this.currentVerticalPosition = margin;
@@ -57,13 +58,21 @@ namespace PDForgeAPI.Document.Pages
         
        
 
-        public IPageBuilder AddHeader(Action<ElementContainer> configureHeader)
+        public void AddHeader(Action<ElementContainer> configureHeader)
         {
+            //ElementContainer header = new Header();
             Header header = new Header();
-            //header.AddHeader();
             configureHeader(header);
             containers.Add(header);
-            return this;
+            currentVerticalPosition += header.margin;
+            var PageHeight = document.height;
+            if (currentVerticalPosition < PageHeight)
+            {
+                return this;
+            }
+            else { 
+                throw new ArgumentException("Margin is too big for this page"); 
+            }    
         }
 
         public IPageBuilder AddBody(Action<ElementContainer> configureBody)

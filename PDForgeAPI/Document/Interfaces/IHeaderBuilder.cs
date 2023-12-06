@@ -5,10 +5,9 @@ namespace PDForgeAPI.Document.Interfaces;
 
 public interface IHeaderBuilder
 {
-    IHeaderBuilder AddText(string text, Action<ITextBuilder> action);
 
-    IHeaderBuilder AddImage(SKImage image, Action<IImageBuilder> action);
+    IHeaderBuilder AddHeader(Action<IHeaderBuilder> header);
 
     IHeaderBuilder SetMargins(float margin, Unit unit);
-    
+
 }
