@@ -27,19 +27,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
             DrawColumnBackground(canvas, currentX, startYPosition, width);
 
-            var newYPosition = DrawElements(canvas, currentX, startYPosition, width);
-
-            if (newYPosition == startYPosition)
-            {
-                if (currentY < startYPosition + borderLineWidth + columnPadding * 2)
-                {
-                    currentY = startYPosition + borderLineWidth + columnPadding * 2;
-                }
-
-            } else if (newYPosition > currentY)
-            {
-                currentY = newYPosition;
-            }
+            DrawElements(canvas, currentX, startYPosition, width);
 
             var height = currentY - startYPosition;
 
@@ -52,6 +40,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             foreach (var element in elements)
             {
                 var container = CalculateSKRect(localCurrentY, currentX, width, element);
+                canvas.DrawRect(container, new SKPaint() { Color = SKColors.Red, Style = SKPaintStyle.Stroke });
                 element.Draw(canvas, container);
                 localCurrentY = element.GetLastY() + columnPadding;
             }
@@ -150,7 +139,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
             foreach (var element in elements)
             {
-                calculatedHeigth += element.CalculateHeight(width) + columnPadding*2 + borderLineWidth;
+                calculatedHeigth += element.CalculateHeight(width);
             }
 
             return calculatedHeigth + columnPadding;
