@@ -1,5 +1,6 @@
 using PDForgeAPI.Document.Pages.Elements.Interfaces;
 using SkiaSharp;
+using System.Data.Common;
 
 namespace PDForgeAPI.Document.Pages.Elements.Table
 {
@@ -61,6 +62,25 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
             this.lastYPosition = currentY;
         }
+
+        private float GetLastColumnPadding()
+        {
+            foreach (var row in rows)
+            {
+                if (rows.IndexOf(row) == rows.Count - 1)
+                {
+                    foreach (var column in row.columns)
+                    {
+                        if (row.columns.IndexOf(column) == row.columns.Count - 1)
+                        {
+                            return (int)column.columnPadding;
+                        }
+                    }
+                }
+            }
+            return 5; //default padding
+        }
+
         public void Draw(SKCanvas canvas, SKRect container)
         {
             var currentY = container.Top;
@@ -86,38 +106,9 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             this.lastYPosition = currentY;
         }
 
-        /*
-            public void Draw(SKCanvas canvas, SKRect container)
-        {
-            if (rows.Count == 0)
-            {
-                throw new ArgumentException("Table must have at least one row");
-            }
-
-            var currentY = container.Top;
-
-            foreach (var row in rows)
-            {
-                row.SetBorderLineWidth(borderLineWidth);
-                row.SetTableLineColor(tableLinecolor);
-                row.DrawColumnsInContainer(canvas, container);
-                currentY = row.GetLastY();
-
-                
-                if (currentY > container.Bottom)
-                {
-                    throw new IOException("Table is too big to fit in the given container");
-                }
-                
-            }
-
-            this.lastYPosition = currentY;
-        }
-        */
-
         public float GetLastY()
         {
-            return lastYPosition;
+            return lastYPosition + GetLastColumnPadding() * 2;
         }
 
         public ITableBuilder Row(Action<IRowBuilder> action)

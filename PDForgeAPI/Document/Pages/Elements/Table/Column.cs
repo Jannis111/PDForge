@@ -68,7 +68,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
         internal SKRect calculateTableCell(float currentX, float startYPosition, float width)
         {
-            var fakeCanvas = new SKCanvas(new SKBitmap(10000, 10000));
+            var fakeCanvas = new SKCanvas(new SKBitmap(1000, 1000));
             var localCurrentY = DrawElements(fakeCanvas, currentX, startYPosition, width);
 
             if (localCurrentY == startYPosition)
@@ -146,25 +146,6 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             var height = element.CalculateHeight(width - columnPadding * 2 - borderLineWidth);
 
             return new SKRect(startX + columnPadding + borderLineWidth/2, startY + borderLineWidth/2 + columnPadding, startX + width - columnPadding - borderLineWidth/2, startY + height + borderLineWidth/2);
-        }
-
-        /*
-        internal float CalculateHeight(float width)
-        {
-            if (maxWidth != 0 && width > maxWidth)
-            {
-                width = maxWidth;
-            }
-
-            var calculatedHeigth = 0f;
-
-            foreach (var element in elements)
-            {
-                calculatedHeigth += element.CalculateHeight(width);
-            }
-
-            return calculatedHeigth + columnPadding*2;
-        }
-        */  
+        } 
     }
 }

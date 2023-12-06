@@ -1,6 +1,5 @@
 ﻿using PDForgeAPI.Document.Pages.Elements.Interfaces;
 using SkiaSharp;
-using System.ComponentModel;
 
 namespace PDForgeAPI.Document.Pages.Elements.Table
 {
@@ -45,12 +44,12 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
                 column.DrawColumn(canvas, currentX, currentY, column.maxWidth);
                 currentX += column.maxWidth;
-                
+
                 if (this.currentY < column.GetLastY())
                 {
                     this.currentY = column.GetLastY();
                 }
-                
+
             }
         }
         public void DrawColumnsInContainer(SKCanvas canvas, float xPosition, float yPosition, float width)
@@ -66,24 +65,10 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
                 var height = maxHeight + yPosition;
 
                 column.DrawColumnInContainer(canvas, xPosition, yPosition, height);
-                
+
                 xPosition += column.maxWidth;
 
-                
-                /*
-                column.SetBorderLineWidth(borderLineWidth);
-                column.SetTableLineColor(tableLineColor);
-                column.currentY = maxHeight + this.currentY; //+ yPosition
-
-                column.DrawColumn(canvas, xPosition, yPosition, column.maxWidth);
-                xPosition += column.maxWidth;
-                
-
-                if (this.currentY < column.GetLastY())
-                {
-                    this.currentY = column.GetLastY();
-                }
-                */
+                this.currentY = maxHeight + yPosition;
             }
 
         }
@@ -97,7 +82,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
 
                 if (height == 0)
                 {
-                    height = column.columnPadding*2;
+                    height = column.columnPadding * 2;
                 }
                 if (height > maxHeight)
                 {
@@ -106,43 +91,6 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             }
             return maxHeight;
         }
-
-        /*
-        public void DrawColumnsInContainer(SKCanvas canvas, SKRect container)
-        {
-            var currentX = container.Left;
-            var currentY = container.Top;
-
-            CalculateAllColumnWidths(container.Width);
-
-            var maxHeight = CalculateAllColumnMaxHeight();
-
-            foreach (var column in columns)
-            {
-                column.SetBorderLineWidth(borderLineWidth);
-                column.SetTableLineColor(tableLineColor);
-                column.currentY = maxHeight + currentY;
-
-                var elementsHeight = 0f;
-                foreach (var element in column.elements)
-                {
-                    elementsHeight += element.CalculateHeight(column.maxWidth);
-                }
-                if (elementsHeight + currentY > container.Bottom)
-                {
-                    throw new ArgumentException("Table with given elements is too big to fit in this container");
-                }
-
-                column.DrawColumn(canvas, currentX, currentY, column.maxWidth);
-                currentX += column.maxWidth;
-
-                if (this.currentY < column.GetLastY())
-                {
-                    this.currentY = column.GetLastY();
-                }
-            }
-        }
-        */
 
         internal void CalculateAllColumnWidths(float width)
         {
