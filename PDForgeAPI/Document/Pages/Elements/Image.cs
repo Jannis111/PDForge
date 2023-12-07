@@ -18,55 +18,74 @@ namespace PDForgeAPI.Document.Pages.Elements
         private float originalWidth;
         private float originalHeight;
         private float aspectRatio;
-        public float Quality { get; set; } = 100;
-        public int Dpi { get; set; } = 96;
+        public float quality { get; set; } = 100;
+        public int dpi { get; set; } = 96;
         
         public static float DefaultQuality  = 100;
         public static int DefaultDpi = 96;
-        public static float DefaultWidth = 300;
-   
-
+        internal readonly float defaultWidth = 300;
+        
+        private const int MaxResolution = 5000 * 5000;
+        
         public Image(string filePath)
         {
             skImage = ImageLoader.LoadImageFromFilePath(filePath);
-            StoreOriginalDimensions();
+            CheckResolution();
+            SetInitialDimensions();
         }
 
         public Image(Stream stream)
         {
             skImage = ImageLoader.LoadFromStream(stream);
-            StoreOriginalDimensions();
+            CheckResolution();
+            SetInitialDimensions();
         }
 
         public Image(byte[] byteArray)
         {
             skImage = ImageLoader.LoadFromByteArray(byteArray);
-            StoreOriginalDimensions();
+            CheckResolution();
+            SetInitialDimensions();
         }
 
         public Image(SKImage image)
         {
             skImage = image;
+            CheckResolution();
         }
         
-        public Image()
-        {
-        }
         
-        private void StoreOriginalDimensions()
+        
+        private void SetInitialDimensions()
         {
             if (skImage != null)
             {
                 originalWidth = skImage.Width;
                 originalHeight = skImage.Height;
                 aspectRatio = originalWidth / originalHeight;
-                dimensions = new SKRect(0, 0, originalWidth, originalHeight);
+                
+                float defaultWidth = 300;
+                float defaultHeight = defaultWidth / aspectRatio;
+                
+                dimensions = new SKRect(0, 0, defaultWidth, defaultHeight);            
+            }
+        }
+        
+        private void CheckResolution()
+        {
+            if (skImage != null)
+            {
+                int imageResolution = skImage.Width * skImage.Height;
+                if (imageResolution > MaxResolution)
+                {
+                    throw new Exception($"Image resolution is too high. Maximum allowed resolution is {MaxResolution} pixels.");
+                }
             }
         }
         
         public IImageBuilder SetDimensions(int x1, int y1, int x2)
         {
-            var dpiScale = Dpi / 96f;
+            var dpiScale = 96f / dpi;
             var scaledWidth = (x2 - x1) * dpiScale;
 
             var scaledHeight = scaledWidth / aspectRatio;
@@ -90,9 +109,17 @@ namespace PDForgeAPI.Document.Pages.Elements
                     throw new FileNotFoundException("Image is not loaded.");
                 }
 
-                var dpiScale = Dpi / 96f;
+                var dpiScale = 96f / dpi;
                 var scaledWidth = dimensions.Width * dpiScale;
                 var scaledHeight = dimensions.Height * dpiScale;
+                
+                var canvasWidth = canvas.LocalClipBounds.Width;
+                var canvasHeight = canvas.LocalClipBounds.Height;
+
+                if (scaledWidth > canvasWidth || scaledHeight > canvasHeight)
+                {
+                    throw new ImageExceedsDocumentBoundsException("Width of image: " + scaledWidth + "\n Height of image: " + scaledHeight + "\n Width of document " + canvasWidth + "\n Height of document" + canvasHeight);
+                }
 
                 float xPosition, yPosition;
 
@@ -104,7 +131,6 @@ namespace PDForgeAPI.Document.Pages.Elements
                 else
                 {
                     xPosition = margin;
-                    var canvasWidth = canvas.LocalClipBounds.Width;
 
                     switch (alignment)
                     {
@@ -151,13 +177,13 @@ namespace PDForgeAPI.Document.Pages.Elements
 
         public IImageBuilder SetQuality(float imageQuality)
         {
-            this.Quality = imageQuality;
+            this.quality = imageQuality;
             return this;
         }
 
         public IImageBuilder SetDpi(int dpi)
         {
-            this.Dpi = dpi;
+            this.dpi = dpi;
             return this;
         }
 

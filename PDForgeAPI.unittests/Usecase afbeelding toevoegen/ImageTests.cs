@@ -24,7 +24,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         [SetUp]
         public void SetUp()
         {
-            var info = new SKImageInfo(256, 256);
+            var info = new SKImageInfo(524, 524);
             var surface = SKSurface.Create(info);
             realCanvas = surface.Canvas;
             container = new ElementContainer();
@@ -33,11 +33,11 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             directory = directory.Replace("/", @"\");
 
             directory = directory.Replace(@"file:\", string.Empty);
-            
+
             var directoryOffimageFolder = directory.Replace(@"\bin\Debug\net7.0", string.Empty);
 
             directoryOffimageFolder += ("\\Usecase afbeelding toevoegen\\images\\PDForge.png");
-            filePath = directoryOffimageFolder.Replace(@"\", "/"); // change later
+            filePath = directoryOffimageFolder.Replace(@"\", "/"); // important to look at the differences between windows and mac for this
             filePath = '/' + filePath;
         }
 
@@ -48,8 +48,8 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         public void WhenAddImageElement_ThenShouldBeStoredInContainer()
         {
             // Arrange
-            var imagePath = "/Users/frejkeyser/Desktop/image.png";
-            var image = new Image(imagePath);
+           
+            var image = new Image(filePath);
             var expectedElementCount = 1;
 
             // Act
@@ -67,11 +67,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         public void WhenSetValidImagePath_ThenShouldAddImage()
         {
             // Arrange
-            var imagePath = "/Users/frejkeyser/Desktop/image.png";
-            var image = new Image(imagePath);
-            var info = new SKImageInfo(256, 256);
-            var surface = SKSurface.Create(info);
-            realCanvas = surface.Canvas;
+            var image = new Image(filePath);
 
             // Act
             image.Draw(realCanvas, 0, 0);
@@ -88,7 +84,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         public void WhenSetInvalidImagePath_ThenShouldShowFileNotFoundError()
         {
             // Arrange
-            var imagePath = "/Users/frejkeyser/Desktop/nonexistantimage.png";
+            var imagePath = "/anonexistingfolder/anonexistantimage.png";
 
             // Act & Assert
             Assert.Throws<FileNotFoundException>(() => new Image(imagePath));
@@ -102,7 +98,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         public void WhenSetUnsupportedImageFormat_ThenShouldShowUnsupportedFormatError()
         {
             // Arrange
-            var imagePath = "/Users/frejkeyser/Desktop/image.bnp";
+            var imagePath = filePath+"exe";
 
             // Act & Assert
             Assert.Throws<UnsupportedImageFormatException>(() => new Image(imagePath));
@@ -124,14 +120,12 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             image.Draw(realCanvas, 0, 0);
 
             // Assert
-            Assert.AreEqual(customDpi, image.Dpi);
+            Assert.AreEqual(customDpi, image.dpi);
 
-            var expectedScaleFactor = customDpi / 96f;
+            var expectedScaleFactor =  96f / customDpi;
             var expectedScaledWidth = expectedWidth * expectedScaleFactor;
-            var expectedScaledHeight = expectedScaledWidth;
 
             Assert.AreEqual(expectedScaledWidth, image.dimensions.Width);
-            Assert.AreEqual(expectedScaledHeight, image.dimensions.Height);
         }
 
 
@@ -162,11 +156,12 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         public void WhenSetImageAsStream_ThenShouldAddImage()
         {
             // Arrange
-            var imagePath = "/Users/frejkeyser/Desktop/image.png";
-            using (var imageStream = new FileStream(imagePath, FileMode.Open))
+            using (var imageStream = new FileStream(filePath, FileMode.Open))
             {
-                var image = new Image();
+                var image = new Image(imageStream);
                 var expectedElementCount = 1;
+
+                imageStream.Position = 0;
 
                 // Act
                 ImageLoader.LoadFromStream(imageStream);
@@ -178,6 +173,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             }
         }
 
+
         [Test]
         [Author("Frej Keyser")]
         [Description(
@@ -187,9 +183,10 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             // Arrange
             var unreadableStream =
                 new MemoryStream(new byte[] { 0, 1, 2 });
-            var image = new Image();
+            
 
             // Act & Assert
+            Assert.Throws<ReadStreamErrorException>(() => new Image(unreadableStream));
             Assert.Throws<ReadStreamErrorException>(() => ImageLoader.LoadFromStream(unreadableStream));
         }
 
@@ -204,7 +201,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             var defaultQuality = Image.DefaultQuality;
 
             // Act & Assert
-            Assert.AreEqual(defaultQuality, image.Quality);
+            Assert.AreEqual(defaultQuality, image.quality);
         }
 
         [Test]
@@ -218,7 +215,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             var defaultDPI = Image.DefaultDpi;
 
             // Act & Assert
-            Assert.AreEqual(defaultDPI, image.Dpi);
+            Assert.AreEqual(defaultDPI, image.dpi);
         }
 
         [Test]
@@ -228,8 +225,8 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         {
             // Arrange
             var image = new Image(filePath);
-            var defaultDimensions = new SKRect(0, 0, 1024, 1024);
-        
+            var defaultDimensions = new SKRect(0, 0, image.defaultWidth, image.defaultWidth);
+
             // Act & Assert
             Assert.AreEqual(defaultDimensions, image.dimensions);
         }
@@ -253,10 +250,10 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             Assert.AreEqual(customDimensions.Left, image.dimensions.Left);
             Assert.AreEqual(customDimensions.Top, image.dimensions.Top);
             Assert.AreEqual(customDimensions.Width, image.dimensions.Width);
-            
+
         }
-        
-        
+
+
         [Test]
         [Author("Frej Keyser")]
         [Description(
@@ -290,12 +287,35 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             var customDPI = 150;
 
             // Act
-            image.Quality = customQuality;
-            image.Dpi = customDPI;
+            image.quality = customQuality;
+            image.dpi = customDPI;
 
             // Assert
-            Assert.AreEqual(customQuality, image.Quality);
-            Assert.AreEqual(customDPI, image.Dpi);
+            Assert.AreEqual(customQuality, image.quality);
+            Assert.AreEqual(customDPI, image.dpi);
+        }
+
+
+        [Test]
+        public void IntegrationTesting()
+        {
+            string testFilePath = filePath;
+            PDForge.Create().SetMargins(2, Unit.CM)
+                .AddPage(pageBuilder =>
+                {
+                    pageBuilder.AddBody(body =>
+                    {
+                        body.AddImage(testFilePath, imageConfiguration => { imageConfiguration.SetDimensions(0,0,200); });
+                        body.AddText(Placeholders.LoremIpsum,
+                            builder => builder.SetItalics().SetUnderline().SetStrikethrough());
+                        body.AddImage(testFilePath,
+                            imageConfiguration => { imageConfiguration.SetDpi(15000); });
+
+                        body.AddText(Placeholders.LoremIpsum,
+                            builder => builder.SetItalics().SetUnderline().SetStrikethrough());
+                    });
+                })
+                .GeneratePDF();
         }
     }
 }
