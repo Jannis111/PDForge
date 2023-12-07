@@ -22,7 +22,7 @@ public class ElementContainer
     {
         var newImage = new Image(image);
         imageConfiguration(newImage);
-        Elements.Add(newImage);
+        elements.Add(newImage);
         return this;
     }
 
@@ -30,14 +30,14 @@ public class ElementContainer
     {
         var newImage = new Image(filePath);
         imageConfiguration(newImage);
-        Elements.Add(newImage);
+        elements.Add(newImage);
         return this;
     }
     public ElementContainer AddImage(byte[] image, Action<IImageBuilder> imageConfiguration)
     {
         var newImage = new Image(image);
         imageConfiguration(newImage);
-        Elements.Add(newImage);
+        elements.Add(newImage);
         return this;
     }
 
@@ -45,7 +45,7 @@ public class ElementContainer
     {
         var newImage = new Image(imageStream);
         imageConfiguration(newImage);
-        Elements.Add(newImage);
+        elements.Add(newImage);
         return this;
     }
 

@@ -53,11 +53,11 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             var expectedElementCount = 1;
 
             // Act
-            container.Elements.Add(image);
+            container.elements.Add(image);
 
             // Assert
-            Assert.AreEqual(expectedElementCount, container.Elements.Count);
-            Assert.IsInstanceOf<Image>(container.Elements[0]);
+            Assert.AreEqual(expectedElementCount, container.elements.Count);
+            Assert.IsInstanceOf<Image>(container.elements[0]);
         }
 
         [Test]
@@ -170,11 +170,11 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
 
                 // Act
                 ImageLoader.LoadFromStream(imageStream);
-                container.Elements.Add(image);
+                container.elements.Add(image);
 
                 // Assert
-                Assert.AreEqual(expectedElementCount, container.Elements.Count);
-                Assert.IsInstanceOf<Image>(container.Elements[0]);
+                Assert.AreEqual(expectedElementCount, container.elements.Count);
+                Assert.IsInstanceOf<Image>(container.elements[0]);
             }
         }
 

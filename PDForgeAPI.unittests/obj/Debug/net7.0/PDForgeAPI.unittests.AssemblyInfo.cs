@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("PDForgeAPI.unittests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+de9458ddd3cc442f16361fc62b3465afc65dfcdc")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fa3226c8c9219bee790af90d05ff2ff9bdb362c8")]
 [assembly: System.Reflection.AssemblyProductAttribute("PDForgeAPI.unittests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PDForgeAPI.unittests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

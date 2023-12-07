@@ -81,7 +81,7 @@ namespace PDForgeAPI.Document.Pages.Elements
             return this;
         }
         
-        public override void Draw(SKCanvas canvas, float lastYPosition, float margin)
+        public void Draw(SKCanvas canvas, float lastYPosition, float margin)
         {
             try
             {
@@ -142,11 +142,20 @@ namespace PDForgeAPI.Document.Pages.Elements
             }
         }
 
+        public void Draw(SKCanvas canvas, SKRect container)
+        {
+            throw new NotImplementedException();
+        }
 
 
-        public override float GetLastY()
+        public float GetLastY()
         {
             return lastYPosition;
+        }
+
+        public float CalculateHeight(float width)
+        {
+            throw new NotImplementedException();
         }
 
         public IImageBuilder SetQuality(float imageQuality)
