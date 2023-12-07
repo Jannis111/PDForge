@@ -156,17 +156,17 @@ namespace PDForgeAPI.Document
         {
             Header header = new Header();
             headerAction(header);
-            if ( header.margin > this.height)
+            if (header.margin > this.height)
             {
                 throw new ArgumentException("Margin is too big for this page");
-                
+
             }
             else
             {
                 this.header = headerAction;
                 return this;
             }
-            
+
         }
     }
 }

@@ -19,15 +19,18 @@ public class ElementContainer
     {
         throw new NotImplementedException();
     }
-    public ElementContainer AddImage(byte[] image, Action<IImageBuilder> configureText){
+    public ElementContainer AddImage(byte[] image, Action<IImageBuilder> configureText)
+    {
         throw new NotImplementedException();
     }
-    public ElementContainer AddImage(FileStream image, Action<IImageBuilder> configureText){
+    public ElementContainer AddImage(FileStream image, Action<IImageBuilder> configureText)
+    {
         throw new NotImplementedException();
     }
-    public ElementContainer AddTable(Action<ITableBuilder> tableChain){
+    public ElementContainer AddTable(Action<ITableBuilder> tableChain)
+    {
         throw new NotImplementedException();
     }
-    
+
 }
 

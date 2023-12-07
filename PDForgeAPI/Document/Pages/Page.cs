@@ -1,6 +1,5 @@
 ﻿using PDForgeAPI.Document.Interfaces;
 using PDForgeAPI.Document.Pages.Components;
-using PDForgeAPI.Document.Pages.Elements;
 using SkiaSharp;
 
 namespace PDForgeAPI.Document.Pages
@@ -8,19 +7,13 @@ namespace PDForgeAPI.Document.Pages
 
     public class Page : IPageBuilder
     {
-        
         private SKCanvas canvas;
-        private PDF document;
         internal Action<IHeaderBuilder> defaultHeader;
-
         private Background background = new();
-
         internal float currentVerticalPosition = 72;
         internal float margin;
+        internal List<ElementContainer> containers = new();
 
-
-        public List<ElementContainer> containers = new List<ElementContainer>();
-        
 
         public Page(SKCanvas page, float margin)
         {
@@ -34,7 +27,6 @@ namespace PDForgeAPI.Document.Pages
 
             canvas = page;
         }
-
 
 
         public void Render()
@@ -72,7 +64,8 @@ namespace PDForgeAPI.Document.Pages
                         containerHeader = (Header)container;
                         containers.Remove(container);
                         containers.Insert(0, containerHeader);
-                    } else
+                    }
+                    else
                     {
                         throw new ArgumentException("There can only be one header per page!");
                     }
@@ -84,7 +77,7 @@ namespace PDForgeAPI.Document.Pages
                     {
                         containerFooter = (Footer)container;
                         containers.Remove(container);
-                        containers.Insert(containers.Count-1, containerFooter);
+                        containers.Insert(containers.Count - 1, containerFooter);
                     }
                     else
                     {
@@ -111,7 +104,6 @@ namespace PDForgeAPI.Document.Pages
             headerActions(header);
 
             containers.Add(header);
-            //currentVerticalPosition += header.margin;    
             return this;
         }
 
@@ -130,8 +122,8 @@ namespace PDForgeAPI.Document.Pages
             containers.Add(footer);
             return this;
         }
-   
+
     }
-   
+
 }
 

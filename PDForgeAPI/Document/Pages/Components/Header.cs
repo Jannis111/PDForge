@@ -1,7 +1,4 @@
 using PDForgeAPI.Document.Interfaces;
-using PDForgeAPI.Document.Pages.Elements;
-using SkiaSharp;
-using System.Xml.Linq;
 
 
 namespace PDForgeAPI.Document.Pages.Components
@@ -10,19 +7,10 @@ namespace PDForgeAPI.Document.Pages.Components
     {
         internal float margin = 36f;
 
-        //internal ElementContainer element = new ElementContainer();
-
         public Header()
         {
-          
-        }
 
-        public override IHeaderBuilder AddHeader(Action<IHeaderBuilder> header)
-        {
-            header(this);
-            return this;
         }
-
 
         public override IHeaderBuilder SetMargins(float margin, Unit unit)
         {
@@ -30,42 +18,16 @@ namespace PDForgeAPI.Document.Pages.Components
             switch (unit)
             {
                 case Unit.CM:
-                    this.margin = (float) (margin * 28.3464566929);
+                    this.margin = (float)(margin * 28.3464566929);
                     break;
                 case Unit.INCH:
                     this.margin = margin * 72;
                     break;
-                
+
             };
 
             return this;
         }
-        
-        /*
-
-        public new ITextBuilder AddText(string text, Action<ITextBuilder> action)
-        {
-            base.AddText(text, action);
-            return this;
-        }
-        */
-        
-
-
-
-        private float DrawElements(SKCanvas canvas, float startYPosition, float width)
-        {
-            var localCurrentY = startYPosition;
-            foreach (var element in elements)
-            {
-                //var container = CalculateSKRect(localCurrentY, width, element);
-                //element.Draw(canvas, container);
-                localCurrentY += element.CalculateHeight(width );
-            }
-            return localCurrentY ;
-        }
-
-       
     }
 }
 

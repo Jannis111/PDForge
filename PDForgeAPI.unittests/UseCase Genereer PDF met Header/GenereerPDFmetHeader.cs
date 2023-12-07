@@ -1,14 +1,7 @@
-﻿using FluentAssertions;
-using NUnit.Framework;
-using PDForgeAPI.Document.Interfaces;
+﻿using NUnit.Framework;
 using PDForgeAPI.Document;
-using SkiaSharp;
+using PDForgeAPI.Document.Interfaces;
 using PDForgeAPI.Document.Pages.Components;
-using System.Security.Cryptography;
-using PDForgeAPI.Document.Pages;
-using System.ComponentModel;
-using PDForgeAPI.Document.Pages.Elements;
-using DescriptionAttribute = NUnit.Framework.DescriptionAttribute;
 using PDForgeAPI.Utility;
 
 namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
@@ -56,7 +49,7 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
         [Description("Unittest: 2. De ontwikkelaar geeft de gewenste margins aan.")]
         public void WhenSetHeaderMarginsIsCalled_ThenReturnNewCurrentVerticalPosition()
         {
-            
+
             //Arrange Act
             var CurrentVPos = 4 * 72f;
             var result = (PDF)PDForge.Create()
@@ -65,7 +58,7 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
                             .SetMargins(4, Unit.INCH))
                 .AddPage((page) => { });
 
-            
+
             var testHeader = new Header();
             result.header(testHeader);
 
@@ -80,7 +73,7 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
         [Description("Alternatief scenario: [Geen marges aangegeven]")]
         public void WhenSetHeaderMarginsIsNotCalled_ThenUseDefaultMargins()
         {
-          
+
             //Act
             var margin = 0.5 * 72f;
             var result = (PDF)PDForge.Create()
@@ -132,12 +125,13 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
 
         [Test]
         [Author("Can")]
-        //[Description("Unittest: 4. De ontwikkelaar geeft aan tekst toe te willen voegen aan de header.")]
+        [Description("Unittest: 4. De ontwikkelaar geeft aan tekst toe te willen voegen aan de header.")]
         public void WhenAddTextIsCalled_ThenReturnHeaderWithAddedText()
         {
 
             //Act Assert
-            Assert.DoesNotThrow(() => {
+            Assert.DoesNotThrow(() =>
+            {
                 PDForge.Create()
                 .SetDimensions(500, 100, Unit.CM)
                 .SetMargins(5, Unit.CM)
@@ -169,37 +163,39 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
         {
 
 
-            Assert.DoesNotThrow(() => { 
-            PDForge.Create()
-                .SetDocumentName("header test")
-                .SetDefaultHeader(header =>
-                {
-                    header.SetMargins(0.5f, Unit.INCH)
-                        .AddText("HELLO WORLD!", text =>
-                        {
-                            text.SetTextSize(30)
-                            .SetFont(Fonts.TimesNewRoman)
-                            .SetBold()
-                            .SetTextColor(Colors.Black)
-                            .SetAlignment(Alignment.Center);
-                        });
-                })
-                .AddPage(page => {
-                    page
-                    .AddBody(body =>
+            Assert.DoesNotThrow(() =>
+            {
+                PDForge.Create()
+                    .SetDocumentName("header test")
+                    .SetDefaultHeader(header =>
                     {
-                        body.AddText("BODY TEXT", text =>
+                        header.SetMargins(0.5f, Unit.INCH)
+                            .AddText("HELLO WORLD!", text =>
+                            {
+                                text.SetTextSize(30)
+                                .SetFont(Fonts.TimesNewRoman)
+                                .SetBold()
+                                .SetTextColor(Colors.Black)
+                                .SetAlignment(Alignment.Center);
+                            });
+                    })
+                    .AddPage(page =>
+                    {
+                        page
+                        .AddBody(body =>
                         {
-                            text.SetTextSize(30)
-                            .SetFont(Fonts.TimesNewRoman)
-                            .SetBold()
-                            .SetTextColor(Colors.Black)
-                            .SetAlignment(Alignment.Center);
+                            body.AddText("BODY TEXT", text =>
+                            {
+                                text.SetTextSize(30)
+                                .SetFont(Fonts.TimesNewRoman)
+                                .SetBold()
+                                .SetTextColor(Colors.Red.Medium)
+                                .SetAlignment(Alignment.Center);
+                            });
                         });
-                    });
-                })
-                .GeneratePDF();
-             });
+                    })
+                    .GeneratePDF();
+            });
         }
     }
 }
