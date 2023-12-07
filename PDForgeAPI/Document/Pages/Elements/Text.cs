@@ -16,7 +16,6 @@ namespace PDForgeAPI.Document.Pages.Elements
 
         public Text(string text)
         {
-
             content = text;
             styling = new SKPaint
             {
@@ -96,6 +95,10 @@ namespace PDForgeAPI.Document.Pages.Elements
             isUnderlined = true;
             return this;
         }
+        public override float GetLastY()
+        {
+            return lastYPosition;
+        }
 
         public override void Draw(SKCanvas canvas, float currentYPosition, float margin)
         {
@@ -121,14 +124,11 @@ namespace PDForgeAPI.Document.Pages.Elements
                 }
                 canvas.DrawText(line, position, styling);
 
-                // Draw underline or strikethrough if necessary
                 DrawTextDecorations(canvas, line, position);
 
-                // Move to the next line
                 position.Y += styling.FontSpacing;
             }
 
-            // Update the last Y position to the end of the last line of text
             lastYPosition = position.Y;
         }
 

@@ -46,11 +46,10 @@ namespace PDForgeAPI.Document.Pages
 
             foreach (var container in containers)
             {
-
                 foreach (var element in container.Elements)
                 {
                     element.Draw(canvas, currentVerticalPosition, margin);
-                    currentVerticalPosition = element is Text textElement ? textElement.lastYPosition : currentVerticalPosition;
+                    currentVerticalPosition = element.GetLastY();
                 }
             }
         }

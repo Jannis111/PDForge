@@ -6,6 +6,9 @@ using PDForgeAPI.Document.Pages.Elements;
 using SkiaSharp;
 using System;
 using System.IO;
+using System.Reflection;
+using PDForgeAPI.Document;
+using PDForgeAPI.Utility;
 
 namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
 {
@@ -16,6 +19,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
     {
         private SKCanvas realCanvas;
         private ElementContainer container;
+        private string filePath;
 
         [SetUp]
         public void SetUp()
@@ -24,6 +28,17 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             var surface = SKSurface.Create(info);
             realCanvas = surface.Canvas;
             container = new ElementContainer();
+
+            var directory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().CodeBase);
+            directory = directory.Replace("/", @"\");
+
+            directory = directory.Replace(@"file:\", string.Empty);
+            
+            var directoryOffimageFolder = directory.Replace(@"\bin\Debug\net7.0", string.Empty);
+
+            directoryOffimageFolder += ("\\Usecase afbeelding toevoegen\\images\\PDForge.png");
+            filePath = directoryOffimageFolder.Replace(@"\", "/"); // change later
+            filePath = '/' + filePath;
         }
 
         [Test]
@@ -64,7 +79,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             // Assert
             Assert.DoesNotThrow(() => image.Draw(realCanvas, 0, 0));
         }
-        
+
 
         [Test]
         [Author("Frej Keyser")]
@@ -73,12 +88,12 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         public void WhenSetInvalidImagePath_ThenShouldShowFileNotFoundError()
         {
             // Arrange
-            var imagePath = "/Users/frejkeyser/Desktop/image.png";
-            var image = new Image(imagePath);
+            var imagePath = "/Users/frejkeyser/Desktop/nonexistantimage.png";
 
             // Act & Assert
-            Assert.Throws<FileNotFoundException>(() => image.Draw(realCanvas, 0, 0));
+            Assert.Throws<FileNotFoundException>(() => new Image(imagePath));
         }
+
 
         [Test]
         [Author("Frej Keyser")]
@@ -87,11 +102,10 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         public void WhenSetUnsupportedImageFormat_ThenShouldShowUnsupportedFormatError()
         {
             // Arrange
-            var imagePath = "/Users/frejkeyser/Desktop/image.png";
-            var image = new Image(imagePath);
+            var imagePath = "/Users/frejkeyser/Desktop/image.bnp";
 
             // Act & Assert
-            Assert.Throws<UnsupportedImageFormatException>(() => image.Draw(realCanvas, 0, 0));
+            Assert.Throws<UnsupportedImageFormatException>(() => new Image(imagePath));
         }
 
         [Test]
@@ -100,25 +114,27 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         public void WhenSetCustomDpi_ThenShouldScaleImageAccordingly()
         {
             // Arrange
-            var imagePath = "/Users/frejkeyser/Desktop/image.png";
             var customDpi = 150;
-            var image = new Image(imagePath);
+            var expectedWidth = 60;
+            var image = new Image(filePath);
             image.SetDpi(customDpi);
-            image.SetDimensions(0, 0, 60, 60);
 
             // Act
-            Assert.DoesNotThrow(() => image.Draw(realCanvas, 0, 0));
+            image.SetDimensions(0, 0, expectedWidth);
+            image.Draw(realCanvas, 0, 0);
 
             // Assert
             Assert.AreEqual(customDpi, image.Dpi);
 
             var expectedScaleFactor = customDpi / 96f;
-            var expectedWidth = 60 * expectedScaleFactor;
-            var expectedHeight = 60 * expectedScaleFactor;
-            Assert.AreEqual(expectedWidth, image.dimensions.Width);
-            Assert.AreEqual(expectedHeight, image.dimensions.Height);
+            var expectedScaledWidth = expectedWidth * expectedScaleFactor;
+            var expectedScaledHeight = expectedScaledWidth;
+
+            Assert.AreEqual(expectedScaledWidth, image.dimensions.Width);
+            Assert.AreEqual(expectedScaledHeight, image.dimensions.Height);
         }
-        
+
+
         [Test]
         [Author("Frej Keyser")]
         [Description(
@@ -126,17 +142,17 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         public void WhenSetImageAsBinaryArray_ThenShouldProcessOrError()
         {
             // Arrange
-            byte[] validImageData = File.ReadAllBytes("/Users/frejkeyser/Desktop/image.png");
+            byte[] validImageData = File.ReadAllBytes(filePath);
             byte[] invalidImageData = new byte[] { 1, 2, 3 };
-            var image = new Image();
+            var image = new Image(validImageData);
+
 
             // Act & Assert - Valid Image Data
-            Assert.DoesNotThrow(() => image.LoadFromByteArray(validImageData));
+            Assert.DoesNotThrow(() => ImageLoader.LoadFromByteArray(validImageData));
             image.Draw(realCanvas, 0, 0);
-            realCanvas.Received(1).DrawImage(Arg.Any<SKImage>(), Arg.Any<SKRect>());
 
             // Act & Assert - Invalid Image Data
-            Assert.Throws<InvalidImageDataException>(() => image.LoadFromByteArray(invalidImageData));
+            Assert.Throws<InvalidOperationException>(() => ImageLoader.LoadFromByteArray(invalidImageData));
         }
 
         [Test]
@@ -153,7 +169,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
                 var expectedElementCount = 1;
 
                 // Act
-                image.LoadFromStream(imageStream);
+                ImageLoader.LoadFromStream(imageStream);
                 container.Elements.Add(image);
 
                 // Assert
@@ -170,11 +186,11 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         {
             // Arrange
             var unreadableStream =
-                new MemoryStream(new byte[] { 0, 1, 2 }); // Creating a stream that doesn't represent a valid image
+                new MemoryStream(new byte[] { 0, 1, 2 });
             var image = new Image();
 
             // Act & Assert
-            Assert.Throws<ReadStreamErrorException>(() => image.LoadFromStream(unreadableStream));
+            Assert.Throws<ReadStreamErrorException>(() => ImageLoader.LoadFromStream(unreadableStream));
         }
 
         [Test]
@@ -184,7 +200,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         public void WhenSetNoSpecificQuality_ThenShouldUseDefaultQuality()
         {
             // Arrange
-            var image = new Image("path/to/valid/image.png");
+            var image = new Image("/Users/frejkeyser/Desktop/image.png");
             var defaultQuality = Image.DefaultQuality;
 
             // Act & Assert
@@ -211,31 +227,55 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         public void WhenSetNoDimensions_ThenShouldUseDefaultDimensions()
         {
             // Arrange
-            var image = new Image("/Users/frejkeyser/Desktop/image.png");
-            var defaultDimensions = Image.DefaultDimensions;
-
+            var image = new Image(filePath);
+            var defaultDimensions = new SKRect(0, 0, 1024, 1024);
+        
             // Act & Assert
             Assert.AreEqual(defaultDimensions, image.dimensions);
         }
 
         [Test]
         [Author("Frej Keyser")]
-        [Description("Test het toevoegen van een afbeelding met door de gebruiker gespecificeerde afmetingen om de functionaliteit van aangepaste afmetingen te verifiëren.")]
+        [Description(
+            "Test het toevoegen van een afbeelding met door de gebruiker gespecificeerde afmetingen om de functionaliteit van aangepaste afmetingen te verifiëren.")]
         public void WhenSetCustomImageDimensions_ThenShouldUpdateDimensions()
         {
             // Arrange
             var imagePath = "/Users/frejkeyser/Desktop/image.png";
-            var customDimensions = new SKRect(0, 0, 200, 100);
+            var customDimensions = new SKRect(0, 0, 200, 200);
             var image = new Image(imagePath);
-            image.SetDimensions(0, 0, 200, 100);
+            image.SetDimensions(0, 0, 200);
+
+            // Act
+            Assert.DoesNotThrow(() => image.Draw(realCanvas, 0, 0));
+
+            // Assert
+            Assert.AreEqual(customDimensions.Left, image.dimensions.Left);
+            Assert.AreEqual(customDimensions.Top, image.dimensions.Top);
+            Assert.AreEqual(customDimensions.Width, image.dimensions.Width);
+            
+        }
+        
+        
+        [Test]
+        [Author("Frej Keyser")]
+        [Description(
+            "Test het toevoegen van een afbeelding met door de gebruiker gespecificeerde afmetingen om de functionaliteit van aangepaste afmetingen te verifiëren.")]
+        public void WhenSetCustomAbsoluteImageDimensions_ThenShouldUpdateDimensions()
+        {
+            // Arrange
+            var imagePath = "/Users/frejkeyser/Desktop/image.png";
+            var customDimensions = new SKRect(0, 0, 200, 200);
+            var image = new Image(imagePath);
+            image.SetAbsoluteDimensions(0, 0, 200, 200);
 
             // Act
             Assert.DoesNotThrow(() => image.Draw(realCanvas, 0, 0));
 
             // Assert
             Assert.AreEqual(customDimensions, image.dimensions);
-        }
 
+        }
 
 
         [Test]
@@ -258,5 +298,4 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             Assert.AreEqual(customDPI, image.Dpi);
         }
     }
-
 }
