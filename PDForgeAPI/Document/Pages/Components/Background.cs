@@ -14,8 +14,10 @@ namespace PDForgeAPI.Document.Pages.Components
            
                 string extension = Path.GetExtension(imagePath)?.ToLowerInvariant();
 
-            
-            if (!(extension == ".jpg" || extension == ".png" || extension == ".jpeg"))
+           // if (File.Exists(imagePath)) { 
+             //   throw new ArgumentException("There is no image on the given path.");
+            //}
+                if (!(extension == ".jpg" || extension == ".png" || extension == ".jpeg"))
             {
                 throw new ArgumentException("The image path leads to a file that is not an image.");
             }

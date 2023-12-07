@@ -6,16 +6,26 @@ using PDForgeAPI.Document.Pages;
 using PDForgeAPI.Document.Pages.Components;
 using PDForgeAPI.Utility;
 using SkiaSharp;
+using System.Reflection;
 
 namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
 {
     public class GenereerPDFMetAchtergrond
     {
         PDF document;
+        string filePath;
+        string wrongFileFilePath;
         [SetUp]
         public void setup() {
-            document = new PDF();  
+            document = new PDF();
+
+            var directory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().CodeBase).Replace(@"file:\", string.Empty);
+            var directoryOffimageFolder = directory.Replace(@"\bin\Debug\net7.0", string.Empty);
+            filePath = Path.Combine(directoryOffimageFolder, "Usecase Genereer PDF met Achtergrond\\images\\Bill.jpeg");
+            wrongFileFilePath = Path.Combine(directoryOffimageFolder, "Usecase Genereer PDF met Achtergrond\\images\\test.docx");
+
         }
+
 
         [Test]
         [Author("Jannis")]
@@ -64,7 +74,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
         public void WhenSetBackgroundImageCalled_ThenCreateBackground()
         {
             //Act
-            var result = document.SetBackgroundImage("C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForgeAPI.unittests\\Usecase Genereer PDF met Achtergrond\\images\\Bill.jpeg");
+            var result = document.SetBackgroundImage(filePath);
 
             //Assert
             Assert.IsNotNull(document.backgroundBuilder);
@@ -77,7 +87,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
         public void WhenSetBackgroundImageCalled_ThenChangeVariableImage() {
             // arrange
            
-            document.SetBackgroundImage("C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForgeAPI.unittests\\Usecase Genereer PDF met Achtergrond\\images\\Bill.jpeg");
+            document.SetBackgroundImage(filePath);
 
             //Act
 
@@ -103,11 +113,12 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
         public void WhenSetBackgroundImageWrongFile_ThenThrowException()
         {
             //Assert
-            Assert.Throws<ArgumentException>(() => document.SetBackgroundImage("C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForgeAPI.unittests\\Usecase Genereer PDF met Achtergrond\\images\\test.docx"));
+            Assert.Throws<ArgumentException>(() => document.SetBackgroundImage(wrongFileFilePath));
             //Act
 
 
         }
+        
         [Test]
         public void InterGrationTestBackgroundColor() {
             PDForge.Create()
@@ -125,12 +136,13 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
             .GeneratePDF();
         }
 
+        
         [Test]
         public void InterGrationTestBackgroundColorWrongHexCodeColor()
         {
             PDForge.Create()
-                .SetDocumentName("InterGrationTestBackgroundBackground")
-                .SetBackgroundImage("C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForgeAPI.unittests\\Usecase Genereer PDF met Achtergrond\\images\\kladbord lambda statement.jpg")
+                .SetDocumentName("InterGrationTestBackgroundWrongHexCodeColor")
+                .SetBackgroundColor("wrongHexCode")
                 .AddPage(page =>
                 {
                     page.AddBody(body =>
@@ -142,13 +154,14 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
                 })
             .GeneratePDF();
         }
-
+        
         [Test]
         public void InterGrationTestBackgroundImage()
         {
+
             PDForge.Create()
-                .SetDocumentName("InterGrationTestBackgroundBackground")
-                .SetBackgroundImage("C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForgeAPI.unittests\\Usecase Genereer PDF met Achtergrond\\images\\Bill.jpeg")
+                .SetDocumentName("InterGrationTestBackgroundImage")
+                .SetBackgroundImage(filePath)
                 .AddPage(page =>
                 {
                     page.AddBody(body =>
@@ -160,7 +173,42 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
                 })
             .GeneratePDF();
         }
+        
+        [Test]
+        public void InterGrationTestBackgroundImageWrongPath()
+        {
+            PDForge.Create()
+                .SetDocumentName("InterGrationTestwrongPath")
+                .SetBackgroundImage("wrongPath")
+                .AddPage(page =>
+                {
+                    page.AddBody(body =>
+                    {
+                        body.AddText("test", Text =>
+                        { });
+                    });
 
+                })
+            .GeneratePDF();
+        }
+        
+        [Test]
+        public void InterGrationTestBackgroundImageWrongFile()
+        {
+            PDForge.Create()
+                .SetDocumentName("wrongFileFilePath")
+                .SetBackgroundImage(wrongFileFilePath)
+                .AddPage(page =>
+                {
+                    page.AddBody(body =>
+                    {
+                        body.AddText("test", Text =>
+                        { });
+                    });
+
+                })
+            .GeneratePDF();
+        }
         
 
     }
