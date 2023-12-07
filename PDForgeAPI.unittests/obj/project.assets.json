@@ -1424,6 +1424,8 @@
       "NUnit >= 3.14.0",
       "NUnit3TestAdapter >= 4.5.0",
       "PDForgeAPI >= 1.0.0",
+      "ReportGenerator >= 4.2.5",
+      "altcover >= 4.0.644",
       "coverlet.collector >= 6.0.0"
     ]
   },
@@ -1490,6 +1492,14 @@
             "target": "Package",
             "version": "[4.5.0, )"
           },
+          "ReportGenerator": {
+            "target": "Package",
+            "version": "[4.2.5, )"
+          },
+          "altcover": {
+            "target": "Package",
+            "version": "[4.0.644, )"
+          },
           "coverlet.collector": {
             "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
             "suppressParent": "All",
@@ -1516,5 +1526,31 @@
         "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.403\\RuntimeIdentifierGraph.json"
       }
     }
-  }
+  },
+  "logs": [
+    {
+      "code": "Undefined",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "Problem reading the cache file C:\\Users\\zeyne\\Documents\\GitHub\\covadis---pdforge\\PDForgeAPI.unittests\\obj\\project.nuget.cache : Invalid property identifier character: <. Path 'version', line 3, position 0."
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Unable to find package altcover. No packages exist with this id in source(s): Microsoft Visual Studio Offline Packages, PDForge",
+      "libraryId": "altcover",
+      "targetGraphs": [
+        "net7.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Unable to find package ReportGenerator. No packages exist with this id in source(s): Microsoft Visual Studio Offline Packages, PDForge",
+      "libraryId": "ReportGenerator",
+      "targetGraphs": [
+        "net7.0"
+      ]
+    }
+  ]
 }

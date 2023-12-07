@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "dgSpecHash": "Z9xYPkkTMGQ6JEo1VHMw+SAT/lYXka2/95Jgsa2DCLMZQKjsKizNTQIAYahB8VRSBxXOeEUHMer1B/hNOP2oaQ==",
-  "success": true,
+  "dgSpecHash": "f9sRmx7jOeDck33UFL3fmHQRUvOQ5smyY8enuCxYggnpxpe6+IgFICbPyDqxNYWSH77FWNa6/m6qZn53REeuyA==",
+  "success": false,
   "projectFilePath": "C:\\Users\\zeyne\\Documents\\GitHub\\covadis---pdforge\\PDForgeAPI.unittests\\PDForgeAPI.unittests.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\zeyne\\.nuget\\packages\\castle.core\\5.1.1\\castle.core.5.1.1.nupkg.sha512",
@@ -27,5 +27,30 @@
     "C:\\Users\\zeyne\\.nuget\\packages\\system.security.cryptography.protecteddata\\4.4.0\\system.security.cryptography.protecteddata.4.4.0.nupkg.sha512",
     "C:\\Users\\zeyne\\.nuget\\packages\\pdforgeapi\\1.0.0\\pdforgeapi.1.0.0.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "Undefined",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "Problem reading the cache file C:\\Users\\zeyne\\Documents\\GitHub\\covadis---pdforge\\PDForgeAPI.unittests\\obj\\project.nuget.cache : Invalid property identifier character: <. Path 'version', line 3, position 0."
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Unable to find package altcover. No packages exist with this id in source(s): Microsoft Visual Studio Offline Packages, PDForge",
+      "libraryId": "altcover",
+      "targetGraphs": [
+        "net7.0"
+      ]
+    },
+    {
+      "code": "NU1101",
+      "level": "Error",
+      "message": "Unable to find package ReportGenerator. No packages exist with this id in source(s): Microsoft Visual Studio Offline Packages, PDForge",
+      "libraryId": "ReportGenerator",
+      "targetGraphs": [
+        "net7.0"
+      ]
+    }
+  ]
 }
