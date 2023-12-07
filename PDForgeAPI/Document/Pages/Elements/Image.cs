@@ -13,6 +13,7 @@ namespace PDForgeAPI.Document.Pages.Elements
         private SKImage skImage;
         private Alignment alignment;
         private bool isInline;
+        private bool positionSet = false;
         public float lastYPosition { get; private set; }
         private float originalWidth;
         private float originalHeight;
@@ -63,14 +64,20 @@ namespace PDForgeAPI.Document.Pages.Elements
             }
         }
         
-        public IImageBuilder SetDimensions(int x1, int y1, int x2, int y2)
+        public IImageBuilder SetDimensions(int x1, int y1, int x2)
         {
             var dpiScale = Dpi / 96f;
             var scaledWidth = (x2 - x1) * dpiScale;
 
             var scaledHeight = scaledWidth / aspectRatio;
 
-            dimensions = new SKRect(x1, y1, x1 + scaledWidth, y1 + scaledHeight);
+            dimensions = new SKRect(0, 0, x1 + scaledWidth, y1 + scaledHeight);
+            return this;
+        }
+
+        public IImageBuilder SetAbsoluteDimensions(int x1, int y1, int x2, int y2)
+        {
+            dimensions = new SKRect(0, 0, x2-x1, y2-y1);
             return this;
         }
         
@@ -87,35 +94,47 @@ namespace PDForgeAPI.Document.Pages.Elements
                 var scaledWidth = dimensions.Width * dpiScale;
                 var scaledHeight = dimensions.Height * dpiScale;
 
-                float xPosition = margin;
-                var canvasWidth = canvas.LocalClipBounds.Width;
+                float xPosition, yPosition;
 
-                switch (alignment)
+                if (positionSet)
                 {
-                    case Alignment.Center:
-                        xPosition = (canvasWidth - scaledWidth) / 2;
-                        break;
-                    case Alignment.Right:
-                        xPosition = canvasWidth - scaledWidth - margin;
-                        break;
-                    case Alignment.Left:
-                    default:
-                        xPosition = margin;
-                        break;
+                    xPosition = dimensions.Left;
+                    yPosition = dimensions.Top;
                 }
+                else
+                {
+                    xPosition = margin;
+                    var canvasWidth = canvas.LocalClipBounds.Width;
 
-                xPosition = Math.Max(xPosition, margin);
-                xPosition = Math.Min(xPosition, canvasWidth - scaledWidth - margin);
+                    switch (alignment)
+                    {
+                        case Alignment.Center:
+                            xPosition = (canvasWidth - scaledWidth) / 2;
+                            break;
+                        case Alignment.Right:
+                            xPosition = canvasWidth - scaledWidth - margin;
+                            break;
+                        case Alignment.Left:
+                        default:
+                            xPosition = margin;
+                            break;
+                    }
+
+                    xPosition = Math.Max(xPosition, margin);
+                    xPosition = Math.Min(xPosition, canvasWidth - scaledWidth - margin);
+
+                    yPosition = lastYPosition + margin;
+                }
 
                 var drawRect = new SKRect(
                     xPosition, 
-                    lastYPosition + margin, 
+                    yPosition, 
                     xPosition + scaledWidth, 
-                    lastYPosition + scaledHeight + margin
+                    yPosition + scaledHeight
                 );
                 canvas.DrawImage(skImage, drawRect);
 
-                this.lastYPosition = lastYPosition + scaledHeight + margin;
+                this.lastYPosition = yPosition + scaledHeight;
             }
             catch (Exception ex)
             {
@@ -124,7 +143,8 @@ namespace PDForgeAPI.Document.Pages.Elements
         }
 
 
-        public float GetLastY()
+
+        public override float GetLastY()
         {
             return lastYPosition;
         }
@@ -147,8 +167,10 @@ namespace PDForgeAPI.Document.Pages.Elements
             float height = dimensions.Height;
 
             dimensions = new SKRect(x, y, x + width, y + height);
+            positionSet = true;
             return this;
         }
+
 
         public IImageBuilder SetAlignment(Alignment alignment)
         {
