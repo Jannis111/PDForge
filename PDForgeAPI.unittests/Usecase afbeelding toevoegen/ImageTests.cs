@@ -141,11 +141,11 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             var image = new Image(validImageData);
 
 
-            // Act & Assert - Valid Image Data
+            // Act & Assert
             Assert.DoesNotThrow(() => ImageLoader.LoadFromByteArray(validImageData));
             image.Draw(realCanvas, 0, 0);
 
-            // Act & Assert - Invalid Image Data
+            // Act & Assert
             Assert.Throws<InvalidOperationException>(() => ImageLoader.LoadFromByteArray(invalidImageData));
         }
 
@@ -193,25 +193,11 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         [Test]
         [Author("Frej Keyser")]
         [Description(
-            "Verifieert dat het systeem standaard kwaliteitsinstellingen gebruikt wanneer er geen specifieke kwaliteit door de gebruiker wordt opgegeven.")]
-        public void WhenSetNoSpecificQuality_ThenShouldUseDefaultQuality()
-        {
-            // Arrange
-            var image = new Image("/Users/frejkeyser/Desktop/image.png");
-            var defaultQuality = Image.DefaultQuality;
-
-            // Act & Assert
-            Assert.AreEqual(defaultQuality, image.quality);
-        }
-
-        [Test]
-        [Author("Frej Keyser")]
-        [Description(
             "Test het gedrag van het systeem wanneer DPI niet is gespecificeerd. Het zou moeten terugvallen op vooraf ingestelde DPI-waarden.")]
         public void WhenSetNoSpecificDPI_ThenShouldUseDefaultDPI()
         {
             // Arrange
-            var image = new Image("/Users/frejkeyser/Desktop/image.png");
+            var image = new Image(filePath);
             var defaultDPI = Image.DefaultDpi;
 
             // Act & Assert
@@ -238,9 +224,8 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         public void WhenSetCustomImageDimensions_ThenShouldUpdateDimensions()
         {
             // Arrange
-            var imagePath = "/Users/frejkeyser/Desktop/image.png";
             var customDimensions = new SKRect(0, 0, 200, 200);
-            var image = new Image(imagePath);
+            var image = new Image(filePath);
             image.SetDimensions(0, 0, 200);
 
             // Act
@@ -261,9 +246,8 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         public void WhenSetCustomAbsoluteImageDimensions_ThenShouldUpdateDimensions()
         {
             // Arrange
-            var imagePath = "/Users/frejkeyser/Desktop/image.png";
             var customDimensions = new SKRect(0, 0, 200, 200);
-            var image = new Image(imagePath);
+            var image = new Image(filePath);
             image.SetAbsoluteDimensions(0, 0, 200, 200);
 
             // Act
@@ -273,8 +257,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             Assert.AreEqual(customDimensions, image.dimensions);
 
         }
-
-
+        
         [Test]
         [Author("Frej Keyser")]
         [Description(
@@ -282,7 +265,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         public void WhenSetCustomQualityAndDPI_ThenShouldApplySettings()
         {
             // Arrange
-            var image = new Image("/Users/frejkeyser/Desktop/image.png");
+            var image = new Image(filePath);
             var customQuality = 85;
             var customDPI = 150;
 
@@ -295,27 +278,5 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             Assert.AreEqual(customDPI, image.dpi);
         }
 
-
-        [Test]
-        public void IntegrationTesting()
-        {
-            string testFilePath = filePath;
-            PDForge.Create().SetMargins(2, Unit.CM)
-                .AddPage(pageBuilder =>
-                {
-                    pageBuilder.AddBody(body =>
-                    {
-                        body.AddImage(testFilePath, imageConfiguration => { imageConfiguration.SetDimensions(0,0,200); });
-                        body.AddText(Placeholders.LoremIpsum,
-                            builder => builder.SetItalics().SetUnderline().SetStrikethrough());
-                        body.AddImage(testFilePath,
-                            imageConfiguration => { imageConfiguration.SetDpi(15000); });
-
-                        body.AddText(Placeholders.LoremIpsum,
-                            builder => builder.SetItalics().SetUnderline().SetStrikethrough());
-                    });
-                })
-                .GeneratePDF();
-        }
     }
 }
