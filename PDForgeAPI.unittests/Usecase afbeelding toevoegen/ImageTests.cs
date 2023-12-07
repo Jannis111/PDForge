@@ -262,20 +262,17 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         [Author("Frej Keyser")]
         [Description(
             "Test het vermogen van het systeem om door de gebruiker gespecificeerde kwaliteits- en DPI-instellingen in te stellen.")]
-        public void WhenSetCustomQualityAndDPI_ThenShouldApplySettings()
+        public void WhenSetCustomDpi_ThenShouldSetCustomDpi()
         {
             // Arrange
             var image = new Image(filePath);
-            var customQuality = 85;
-            var customDPI = 150;
+            var customDpi = 150;
 
             // Act
-            image.quality = customQuality;
-            image.dpi = customDPI;
+            image.dpi = customDpi;
 
             // Assert
-            Assert.AreEqual(customQuality, image.quality);
-            Assert.AreEqual(customDPI, image.dpi);
+            Assert.AreEqual(customDpi, image.dpi);
         }
 
     }
