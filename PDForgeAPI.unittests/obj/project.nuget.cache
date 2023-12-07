@@ -1,7 +1,7 @@
 {
   "version": 2,
-  "dgSpecHash": "4tLUnNoxhiYFE5hdmh98RyoKEhfYquLd95Oi97k6sjIOmYX8Y8NJdavh5Xkv9fAQ6+knE8Gc3hNApMx3AkGvYA==",
-  "success": false,
+  "dgSpecHash": "lh2Oj0Z2s8+YMLXuOM5lVOaCTZ08z784ln8xeoG6iboEirFO0Z9IMy1usRLwOYJdM3eDPSL3ZTUrHTkEtDZUUw==",
+  "success": true,
   "projectFilePath": "C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForgeAPI.unittests\\PDForgeAPI.unittests.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\jan22\\.nuget\\packages\\castle.core\\5.1.1\\castle.core.5.1.1.nupkg.sha512",
@@ -26,24 +26,5 @@
     "C:\\Users\\jan22\\.nuget\\packages\\system.reflection.metadata\\1.6.0\\system.reflection.metadata.1.6.0.nupkg.sha512",
     "C:\\Users\\jan22\\.nuget\\packages\\system.security.cryptography.protecteddata\\4.4.0\\system.security.cryptography.protecteddata.4.4.0.nupkg.sha512"
   ],
-  "logs": [
-    {
-      "code": "NU1104",
-      "level": "Error",
-      "message": "Unable to find project 'C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForgeAPI.unittests\\test.docx'. Check that the project reference is valid and that the project file exists.",
-      "libraryId": "C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForgeAPI.unittests\\test.docx",
-      "targetGraphs": [
-        "net7.0"
-      ]
-    },
-    {
-      "code": "NU1104",
-      "level": "Error",
-      "message": "Unable to find project 'C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForgeAPI.unittests\\Bill.jpeg'. Check that the project reference is valid and that the project file exists.",
-      "libraryId": "C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForgeAPI.unittests\\Bill.jpeg",
-      "targetGraphs": [
-        "net7.0"
-      ]
-    }
-  ]
+  "logs": []
 }

@@ -15,6 +15,10 @@ namespace PDForgeAPI.Document.Interfaces
 
         IPDFBuilderBase SetBackgroundImage(string imagePath);
 
+        IPDFBuilderBase SetBackgroundImage(Stream imageStream);
+
+        IPDFBuilderBase SetBackgroundImage(Byte[] imageByteArray);
+
         IPDFBuilderBase SetBackgroundColor(string hexCodeColor);
     }
 }

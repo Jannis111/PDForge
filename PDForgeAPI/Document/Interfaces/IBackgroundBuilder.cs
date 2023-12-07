@@ -1,4 +1,5 @@
 ﻿using PDForgeAPI.Document.Pages.Components;
+using SkiaSharp;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,7 +10,7 @@ namespace PDForgeAPI.Document.Interfaces
 {
     public interface IBackgroundBuilder
     {
-        void SetBackgroundImage(string imagePath);
+        void SetBackgroundImage(SKImage image);
         void SetBackgroundColor(string hexCodeColor);
 
     }

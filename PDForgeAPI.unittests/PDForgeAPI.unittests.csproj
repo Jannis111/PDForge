@@ -21,13 +21,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\PDForgeAPI\PDForgeAPI.csproj" />
-	  <ProjectReference Include="Bill.jpeg">
-		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </ProjectReference>
-	  <ProjectReference Include="..\PDForgeAPI\PDForgeAPI.csproj" />
-	  <ProjectReference Include="test.docx">
-		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-	  </ProjectReference>
   </ItemGroup>
 
 </Project>

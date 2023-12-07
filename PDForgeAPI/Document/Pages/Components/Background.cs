@@ -9,25 +9,9 @@ namespace PDForgeAPI.Document.Pages.Components
 
         public SKImage image { get; set; }
 
-        public void SetBackgroundImage(string imagePath)
+        public void SetBackgroundImage(SKImage image)
         {
-           
-                string extension = Path.GetExtension(imagePath)?.ToLowerInvariant();
-
-           // if (File.Exists(imagePath)) { 
-             //   throw new ArgumentException("There is no image on the given path.");
-            //}
-                if (!(extension == ".jpg" || extension == ".png" || extension == ".jpeg"))
-            {
-                throw new ArgumentException("The image path leads to a file that is not an image.");
-            }
-
-            SKImage temporaryImage = SKImage.FromEncodedData(imagePath);
-                this.image = temporaryImage;
-            
-          
-           
-            
+            this.image = image;  
         }
 
 

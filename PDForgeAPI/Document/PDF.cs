@@ -1,6 +1,7 @@
 using PDForgeAPI.Document.Interfaces;
 using PDForgeAPI.Document.Pages;
 using PDForgeAPI.Document.Pages.Components;
+using PDForgeAPI.Utility;
 using SkiaSharp;
 
 namespace PDForgeAPI.Document
@@ -146,8 +147,24 @@ namespace PDForgeAPI.Document
 
         public IPDFBuilderBase SetBackgroundImage(string imagePath) {
             this.backgroundBuilder = new Background();
-            backgroundBuilder.SetBackgroundImage(imagePath);
+            backgroundBuilder.SetBackgroundImage(ImageLoader.LoadImageFromFilePath(imagePath));
            
+            return this;
+        }
+
+        public IPDFBuilderBase SetBackgroundImage(Stream imageStream)
+        {
+            this.backgroundBuilder = new Background();
+            backgroundBuilder.SetBackgroundImage(ImageLoader.LoadFromStream(imageStream));
+
+            return this;
+        }
+
+        public IPDFBuilderBase SetBackgroundImage(Byte[] imageByteArray)
+        {
+            this.backgroundBuilder = new Background();
+            backgroundBuilder.SetBackgroundImage(ImageLoader.LoadFromByteArray(imageByteArray));
+
             return this;
         }
 
