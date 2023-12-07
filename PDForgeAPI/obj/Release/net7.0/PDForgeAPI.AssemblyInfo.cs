@@ -14,7 +14,9 @@ using System.Reflection;
 [assembly: System.Runtime.CompilerServices.InternalsVisibleTo("PDForgeAPI.unittests")]
 [assembly: System.Reflection.AssemblyCompanyAttribute("PDForgeAPI")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
-[assembly: System.Reflection.AssemblyDescriptionAttribute("API created for Covadis that can be used to generate PDF files.")]
+[assembly: System.Reflection.AssemblyDescriptionAttribute("API created for Covadis that can be used to generate PDF files.\r\n\r\nCreated during" +
+    " the OOSE-project 2023/24 by projectgroup Bennekum.\r\n\r\nAuthors:\r\n- Can Isguzar\r\n" +
+    "- Frej Keyser\r\n- Jannis Geerts\r\n- Koen Frohn\r\n- Pascal Osterop")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
 [assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
 [assembly: System.Reflection.AssemblyProductAttribute("PDForgeAPI")]
