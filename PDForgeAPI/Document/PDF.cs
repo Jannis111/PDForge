@@ -29,7 +29,7 @@ namespace PDForgeAPI.Document
 
         internal Stream? stream;
 
-        internal Background backgroundBuilder;
+        internal Background backgroundBuilder = new();
         public IPDFBuilderBase SetDocumentName(string name)
         {
             name = name.Replace(' ', '_');
@@ -145,10 +145,11 @@ namespace PDForgeAPI.Document
             }
         }
 
-        public IPDFBuilderBase SetBackgroundImage(string imagePath) {
+        public IPDFBuilderBase SetBackgroundImage(string imagePath)
+        {
             this.backgroundBuilder = new Background();
             backgroundBuilder.SetBackgroundImage(ImageLoader.LoadImageFromFilePath(imagePath));
-           
+
             return this;
         }
 
@@ -168,7 +169,8 @@ namespace PDForgeAPI.Document
             return this;
         }
 
-        public IPDFBuilderBase SetBackgroundColor(string hexCodeColor) {
+        public IPDFBuilderBase SetBackgroundColor(string hexCodeColor)
+        {
             this.backgroundBuilder = new Background();
             backgroundBuilder.SetBackgroundColor(hexCodeColor);
             return this;

@@ -189,19 +189,19 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\jan22\\.nuget\\packages\\": {}
+    "C:\\Users\\pasca\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForgeAPI\\PDForgeAPI.csproj",
+      "projectUniqueName": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForgeAPI\\PDForgeAPI.csproj",
       "projectName": "PDForgeAPI",
-      "projectPath": "C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForgeAPI\\PDForgeAPI.csproj",
-      "packagesPath": "C:\\Users\\jan22\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForgeAPI\\obj\\",
+      "projectPath": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForgeAPI\\PDForgeAPI.csproj",
+      "packagesPath": "C:\\Users\\pasca\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForgeAPI\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "C:\\Users\\jan22\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\pasca\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
@@ -209,6 +209,7 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+        "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForgeAPI\\bin\\Debug": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
