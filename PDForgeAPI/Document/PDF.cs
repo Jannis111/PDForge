@@ -68,6 +68,7 @@ namespace PDForgeAPI.Document
             }
             var canvas = document.BeginPage(width, height);
             var pageBuilder = new Page(canvas, margin);
+            pageBuilder.SetBackground(backgroundBuilder);
             action(pageBuilder);
             pageBuilder.Render();
             document.EndPage();
@@ -146,6 +147,7 @@ namespace PDForgeAPI.Document
         public IPDFBuilderBase SetBackgroundImage(string imagePath) {
             this.backgroundBuilder = new Background();
             backgroundBuilder.SetBackgroundImage(imagePath);
+           
             return this;
         }
 

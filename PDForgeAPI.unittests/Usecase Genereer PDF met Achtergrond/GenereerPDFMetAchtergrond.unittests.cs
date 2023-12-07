@@ -28,7 +28,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
 
             //Assert
             Assert.NotNull(document.backgroundBuilder);
-            //document.background.Should().NotBeNull();
+            document.backgroundBuilder.Should().NotBeNull();
            
         }
 
@@ -43,7 +43,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
             //Act
             document.SetBackgroundColor(color);
             //Assert
-            //document.backgroundBuilder.color.Equals(expectedResult);
+            document.backgroundBuilder.color.Equals(expectedResult);
 
         }
 
@@ -108,7 +108,60 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
 
 
         }
+        [Test]
+        public void InterGrationTestBackgroundColor() {
+            PDForge.Create()
+                .SetDocumentName("InterGrationTestBackgroundColor")
+                .SetBackgroundColor(Colors.Red.Medium)
+                .AddPage(page =>
+                {
+                    page.AddBody(body =>
+                    {
+                        body.AddText("test", Text =>
+                            { });
+                    });
+
+                })
+            .GeneratePDF();
+        }
+
+        [Test]
+        public void InterGrationTestBackgroundColorWrongHexCodeColor()
+        {
+            PDForge.Create()
+                .SetDocumentName("InterGrationTestBackgroundBackground")
+                .SetBackgroundImage("C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForgeAPI.unittests\\Usecase Genereer PDF met Achtergrond\\images\\kladbord lambda statement.jpg")
+                .AddPage(page =>
+                {
+                    page.AddBody(body =>
+                    {
+                        body.AddText("test", Text =>
+                        { });
+                    });
+
+                })
+            .GeneratePDF();
+        }
+
+        [Test]
+        public void InterGrationTestBackgroundImage()
+        {
+            PDForge.Create()
+                .SetDocumentName("InterGrationTestBackgroundBackground")
+                .SetBackgroundImage("C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForgeAPI.unittests\\Usecase Genereer PDF met Achtergrond\\images\\Bill.jpeg")
+                .AddPage(page =>
+                {
+                    page.AddBody(body =>
+                    {
+                        body.AddText("test", Text =>
+                        { });
+                    });
+
+                })
+            .GeneratePDF();
+        }
+
         
 
-    } 
+    }
 }

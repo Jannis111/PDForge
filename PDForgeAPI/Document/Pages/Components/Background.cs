@@ -11,17 +11,19 @@ namespace PDForgeAPI.Document.Pages.Components
 
         public void SetBackgroundImage(string imagePath)
         {
-            string extension = Path.GetExtension(imagePath)?.ToLowerInvariant();
+           
+                string extension = Path.GetExtension(imagePath)?.ToLowerInvariant();
 
-            Console.WriteLine(extension);
             
             if (!(extension == ".jpg" || extension == ".png" || extension == ".jpeg"))
             {
-                throw new ArgumentException("De imagepath leidt naar een bestandt dat geen image is.");
+                throw new ArgumentException("The image path leads to a file that is not an image.");
             }
-           
-            SKBitmap bitmap = SKBitmap.Decode(imagePath);
-           this.image = SKImage.FromBitmap(bitmap);
+
+            SKImage temporaryImage = SKImage.FromEncodedData(imagePath);
+                this.image = temporaryImage;
+            
+          
            
             
         }
