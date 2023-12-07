@@ -55,12 +55,13 @@ namespace PDForgeAPI.Document.Pages.Components
             return localCurrentY ;
         }
 
+        /*
         private SKRect CalculateSKRect(float startY, float startX, float width, Element element)
         {
             var height = element.CalculateHeight(width - columnPadding * 2 - borderLineWidth);
 
             return new SKRect(startX + columnPadding + borderLineWidth / 2, startY + borderLineWidth / 2 + columnPadding, startX + width - columnPadding - borderLineWidth / 2, startY + height + borderLineWidth / 2);
-        }
+        }*/
 
        
     }

@@ -15,6 +15,7 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
     public class GenereerPDFmetHeader
     {
 
+        Page page;
 
         [Test]
         [Author("Can")]
@@ -112,24 +113,19 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
         //[Description("Alternatief scenario: [Margin te groot voor de pagina]")]
         public void WhenSetHeaderMarginsIsCalledWithTooLargeMargins_ThenThrowException()
         {
-            //Arrange
-            var margin = 2;
-            //var testHeader = new Header();
-            
-
+          
             //Assert
             Assert.Throws<ArgumentException>(() =>
-                       //Act
-                       PDForge.Create()
-                       .SetMargins(margin, Unit.CM)
-                       .SetDefaultHeader(headerActions =>
+                      //Act
+                      PDForge.Create()
+                        .SetDimensions(500, 100, Unit.CM)
+                        .SetMargins(5, Unit.CM)
+                        .SetDefaultHeader(headerActions =>
                             headerActions
-                            .SetMargins(10000, Unit.INCH))
-                       .AddPage((page) => {
-                           
-                       })
-                       .GeneratePDF()
-                       );
+                            .SetMargins(1000000000000, Unit.INCH))
+                        .AddPage((page) => { })
+                        .GeneratePDF()
+                        );
 
         }
 

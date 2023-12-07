@@ -6,7 +6,7 @@ namespace PDForgeAPI.Document.Pages
     {
 
         //IPageBuilder AddText(string text, Action<ITextBuilder> configureText); verhuist naar ElementContainer
-        IPageBuilder AddHeader(Action<ElementContainer> configureHeader);
+       //IPageBuilder AddHeader(Action<ElementContainer> configureHeader);
 
         IPageBuilder AddBody(Action<ElementContainer> configureBody);
 

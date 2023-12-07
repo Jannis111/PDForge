@@ -58,21 +58,19 @@ namespace PDForgeAPI.Document.Pages
         
        
 
-        public void AddHeader(Action<ElementContainer> configureHeader)
+        public void AddHeader(Action<IHeaderBuilder> headerActions)
         {
-            //ElementContainer header = new Header();
+
             Header header = new Header();
-            configureHeader(header);
+            headerActions(header);
             containers.Add(header);
             currentVerticalPosition += header.margin;
             var PageHeight = document.height;
-            if (currentVerticalPosition < PageHeight)
-            {
-                return this;
-            }
-            else { 
-                throw new ArgumentException("Margin is too big for this page"); 
-            }    
+            
+               // header.AddElements(Action < ElementContainer > configureHeader);
+                //header.Draw(canvas, currentVerticalPosition, margin);
+            
+            
         }
 
         public IPageBuilder AddBody(Action<ElementContainer> configureBody)
@@ -90,8 +88,8 @@ namespace PDForgeAPI.Document.Pages
             containers.Add(footer);
             return this;
         }
+   
     }
    
-
 }
 
