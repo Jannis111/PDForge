@@ -6,25 +6,25 @@ using System.Xml.Linq;
 
 namespace PDForgeAPI.Document.Pages.Components
 {
-    public class Header : ElementContainer, IHeaderBuilder
+    public class Header : IHeaderBuilder
     {
         internal float margin = 144f;
 
-        internal ElementContainer element = new ElementContainer();
+        //internal ElementContainer element = new ElementContainer();
 
         public Header()
         {
           
         }
 
-        public IHeaderBuilder AddHeader(Action<IHeaderBuilder> header)
+        public override IHeaderBuilder AddHeader(Action<IHeaderBuilder> header)
         {
             header(this);
             return this;
         }
 
 
-        public IHeaderBuilder SetMargins(float margin, Unit unit)
+        public override IHeaderBuilder SetMargins(float margin, Unit unit)
         {
 
             switch (unit)
@@ -40,6 +40,16 @@ namespace PDForgeAPI.Document.Pages.Components
 
             return this;
         }
+        
+        /*
+
+        public new ITextBuilder AddText(string text, Action<ITextBuilder> action)
+        {
+            base.AddText(text, action);
+            return this;
+        }
+        */
+        
 
 
 
@@ -48,20 +58,12 @@ namespace PDForgeAPI.Document.Pages.Components
             var localCurrentY = startYPosition;
             foreach (var element in elements)
             {
-                var container = CalculateSKRect(localCurrentY, width, element);
-                element.Draw(canvas, container);
+                //var container = CalculateSKRect(localCurrentY, width, element);
+                //element.Draw(canvas, container);
                 localCurrentY += element.CalculateHeight(width );
             }
             return localCurrentY ;
         }
-
-        /*
-        private SKRect CalculateSKRect(float startY, float startX, float width, Element element)
-        {
-            var height = element.CalculateHeight(width - columnPadding * 2 - borderLineWidth);
-
-            return new SKRect(startX + columnPadding + borderLineWidth / 2, startY + borderLineWidth / 2 + columnPadding, startX + width - columnPadding - borderLineWidth / 2, startY + height + borderLineWidth / 2);
-        }*/
 
        
     }

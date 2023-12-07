@@ -3,11 +3,15 @@ using SkiaSharp;
 
 namespace PDForgeAPI.Document.Interfaces;
 
-public interface IHeaderBuilder
+public abstract class IHeaderBuilder : ElementContainer
 {
 
-    IHeaderBuilder AddHeader(Action<IHeaderBuilder> header);
+    //IHeaderBuilder AddElements(Action<ElementContainer> configureHeader);
 
-    IHeaderBuilder SetMargins(float margin, Unit unit);
+    //ITextBuilder AddText(string text, Action<ITextBuilder> action);
+
+    public abstract IHeaderBuilder AddHeader(Action<IHeaderBuilder> header);
+
+    public abstract IHeaderBuilder SetMargins(float margin, Unit unit);
 
 }

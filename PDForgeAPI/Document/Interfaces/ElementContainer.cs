@@ -1,16 +1,17 @@
 using PDForgeAPI.Document.Pages.Elements;
+using PDForgeAPI.Document.Pages.Elements.Interfaces;
 using SkiaSharp;
 
 namespace PDForgeAPI.Document.Interfaces;
 
 public class ElementContainer
 {
-    public List<Element> Elements = new List<Element>();
+    public List<Element> elements = new List<Element>();
     public ElementContainer AddText(string text, Action<ITextBuilder> action)
     {
         var newText = new Text(text);
         action(newText);
-        Elements.Add(newText);
+        elements.Add(newText);
         return this;
     }
 

@@ -69,9 +69,13 @@ namespace PDForgeAPI.Document
                 this.document = CreateDocument();
             }
             var canvas = document.BeginPage(width, height);
-            var pageBuilder = new Page(canvas, margin, document);
-            //var headerBuilder = new Header(header);
-            
+            var pageBuilder = new Page(canvas, margin);
+
+            if (this.header != null)
+            {
+                pageBuilder.defaultHeader = this.header;
+            }
+
             action(pageBuilder);
             pageBuilder.Render();
             document.EndPage();
@@ -164,7 +168,5 @@ namespace PDForgeAPI.Document
             }
             
         }
-
-       
     }
 }
