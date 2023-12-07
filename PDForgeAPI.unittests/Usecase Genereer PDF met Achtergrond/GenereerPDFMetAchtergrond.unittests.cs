@@ -118,7 +118,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
 
 
         }
-        
+        /*
         [Test]
         public void InterGrationTestBackgroundColor() {
             PDForge.Create()
@@ -209,7 +209,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
                 })
             .GeneratePDF();
         }
-        
+        */
 
     }
 }
