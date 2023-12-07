@@ -16,8 +16,6 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
     public class GenereerPDFmetHeader
     {
 
-        Page page;
-
         [Test]
         [Author("Can")]
         [Description("Unittest: 1. De ontwikkelaar geeft aan een header toe te willen voegen.")]
@@ -43,12 +41,10 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
         [Description("Alternatief scenario: [Geen header aangegeven]")]
         public void WhenSetDefaultHeaderisNotCalled_ThenThrowNoException()
         {
-            //Test eigenlijk niks, maar is wel een alternatief scenario
             Assert.DoesNotThrow(() =>
             //Act
             PDForge
                 .Create()
-                //.SetDefaultHeader(headerActions)
                 .AddPage((page) => { })
                 .GeneratePDF()
             );
@@ -60,11 +56,7 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
         [Description("Unittest: 2. De ontwikkelaar geeft de gewenste margins aan.")]
         public void WhenSetHeaderMarginsIsCalled_ThenReturnNewCurrentVerticalPosition()
         {
-            //Arrange
-            //Action<IHeaderBuilder> headerActions = header => 
-            //header.AddText("Default Header", text => { })
-            //.SetMargins(4, Unit.INCH);
-
+            
             //Arrange Act
             var CurrentVPos = 4 * 72f;
             var result = (PDF)PDForge.Create()
@@ -73,11 +65,11 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
                             .SetMargins(4, Unit.INCH))
                 .AddPage((page) => { });
 
-            //Assert
+            
             var testHeader = new Header();
-
             result.header(testHeader);
 
+            //Assert
             Assert.AreEqual(CurrentVPos, testHeader.margin);
 
         }
@@ -85,14 +77,12 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
 
         [Test]
         [Author("Can")]
-        //[Description("Alternatief scenario: [Geen marges aangegeven]")]
+        [Description("Alternatief scenario: [Geen marges aangegeven]")]
         public void WhenSetHeaderMarginsIsNotCalled_ThenUseDefaultMargins()
         {
-            //Arrange
-            // Action<IHeaderBuilder> headerActions = header => header.AddText("Default Header", text => { });
-
+          
             //Act
-            var margin = 2 * 72f;
+            var margin = 0.5 * 72f;
             var result = (PDF)PDForge.Create()
                 .SetDefaultHeader(headerActions =>
                             headerActions
@@ -109,7 +99,7 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
 
         [Test]
         [Author("Can")]
-        //[Description("Alternatief scenario: [Margin te groot voor de pagina]")]
+        [Description("Alternatief scenario: [Margin te groot voor de pagina]")]
         public void WhenSetHeaderMarginsIsCalledWithTooLargeMargins_ThenThrowException()
         {
 
@@ -171,41 +161,20 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
             });
         }
 
-        /*
+
         [Test]
         [Author("Can")]
-        //[Description("Unittest: 6. Het systeem bouwt de header met de opgeslagen gewenste eisen.")]
+        [Description("Unittest: 6. Het systeem bouwt de header met de opgeslagen gewenste eisen.")]
         public void WhenRenderIsCalled_ThenReturnSKDocumentWithRenderedHeader()
         {
-            // Arrange
-            
 
-            //Act
-            var result = (PDF)PDForge.Create()
-                .SetDefaultHeader(headerActions);
 
-            //Assert
-            Assert.AreEqual(result.header, headerActions);
-            Assert.DoesNotThrow(() =>
-            //Act
-            PDForge
-                .Create()
-                .SetDefaultHeader(headerActions)
-                .AddPage((page) => { })
-                .GeneratePDF()
-            );
-
-        }
-        */
-
-        [Test]
-        public void headerTest()
-        {
+            Assert.DoesNotThrow(() => { 
             PDForge.Create()
                 .SetDocumentName("header test")
                 .SetDefaultHeader(header =>
                 {
-                    header.SetMargins(4, Unit.INCH)
+                    header.SetMargins(0.5f, Unit.INCH)
                         .AddText("HELLO WORLD!", text =>
                         {
                             text.SetTextSize(30)
@@ -216,7 +185,8 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
                         });
                 })
                 .AddPage(page => {
-                    page.AddBody(body =>
+                    page
+                    .AddBody(body =>
                     {
                         body.AddText("BODY TEXT", text =>
                         {
@@ -228,7 +198,8 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
                         });
                     });
                 })
-                .GeneratePDF();                   
+                .GeneratePDF();
+             });
         }
     }
 }

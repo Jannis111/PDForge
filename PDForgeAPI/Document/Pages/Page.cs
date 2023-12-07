@@ -63,7 +63,7 @@ namespace PDForgeAPI.Document.Pages
             Header? containerHeader = null;
             Footer? containerFooter = null;
 
-            foreach (var container in containers)
+            foreach (var container in containers.ToList())
             {
                 if (container.GetType() == typeof(Header))
                 {

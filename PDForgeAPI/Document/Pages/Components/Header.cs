@@ -8,7 +8,7 @@ namespace PDForgeAPI.Document.Pages.Components
 {
     public class Header : IHeaderBuilder
     {
-        internal float margin = 144f;
+        internal float margin = 36f;
 
         //internal ElementContainer element = new ElementContainer();
 
