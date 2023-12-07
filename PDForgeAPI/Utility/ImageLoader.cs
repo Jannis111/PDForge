@@ -5,6 +5,19 @@ namespace PDForgeAPI.Utility;
 
 public class ImageLoader
 {
+    private static readonly HashSet<string> SupportedExtensions = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
+    {
+        ".jpeg", ".png", ".webp", ".jpg"
+    };
+
+    public static void AddSupportedExtension(string extension)
+    {
+        if (!extension.StartsWith("."))
+        {
+            extension = "." + extension;
+        }
+        SupportedExtensions.Add(extension.ToLowerInvariant());
+    }
     public static SKImage LoadImageFromFilePath(string filePath)
     {
         if (!File.Exists(filePath))
@@ -13,13 +26,15 @@ public class ImageLoader
         }
 
         string extension = Path.GetExtension(filePath).ToLowerInvariant();
-        if (extension != ".jpeg" && extension != ".png" && extension != ".webp" && extension != ".jpg")
+        if (!SupportedExtensions.Contains(extension))
         {
-            throw new UnsupportedImageFormatException("Unsupported image format.");
+            throw new UnsupportedImageFormatException($"Unsupported image format: {extension}");
         }
-           
-        var image = SKImage.FromEncodedData(filePath);
-        return image;
+
+        using (var stream = File.OpenRead(filePath))
+        {
+            return SKImage.FromEncodedData(stream);
+        }
     }
     
     public static SKImage LoadFromStream(Stream stream)
