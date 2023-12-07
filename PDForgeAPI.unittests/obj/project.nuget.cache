@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "cwtkYCGy2CYkILSx6mB7SYYmtcaKIhuZeBQi9hsQf6nUsZxt68HGhvUm8oWc4nvEqcpU1+OeOK03VFSaJ3DUqQ==",
+  "dgSpecHash": "5gDcHefEuVMcRuHS3klUhdIkE5yeKg3R3hY0VtFqAsjV2kcPrn+pVaapo6ljGgePsghfFvMqJEPvbaNpbGvuhA==",
   "success": true,
   "projectFilePath": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForgeAPI.unittests\\PDForgeAPI.unittests.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\pasca\\.nuget\\packages\\altcover\\4.0.644\\altcover.4.0.644.nupkg.sha512",
     "C:\\Users\\pasca\\.nuget\\packages\\castle.core\\5.1.1\\castle.core.5.1.1.nupkg.sha512",
     "C:\\Users\\pasca\\.nuget\\packages\\coverlet.collector\\6.0.0\\coverlet.collector.6.0.0.nupkg.sha512",
     "C:\\Users\\pasca\\.nuget\\packages\\fluentassertions\\6.12.0\\fluentassertions.6.12.0.nupkg.sha512",
@@ -18,6 +19,7 @@
     "C:\\Users\\pasca\\.nuget\\packages\\nuget.frameworks\\6.5.0\\nuget.frameworks.6.5.0.nupkg.sha512",
     "C:\\Users\\pasca\\.nuget\\packages\\nunit\\3.14.0\\nunit.3.14.0.nupkg.sha512",
     "C:\\Users\\pasca\\.nuget\\packages\\nunit3testadapter\\4.5.0\\nunit3testadapter.4.5.0.nupkg.sha512",
+    "C:\\Users\\pasca\\.nuget\\packages\\reportgenerator\\4.2.5\\reportgenerator.4.2.5.nupkg.sha512",
     "C:\\Users\\pasca\\.nuget\\packages\\skiasharp\\2.88.6\\skiasharp.2.88.6.nupkg.sha512",
     "C:\\Users\\pasca\\.nuget\\packages\\skiasharp.nativeassets.macos\\2.88.6\\skiasharp.nativeassets.macos.2.88.6.nupkg.sha512",
     "C:\\Users\\pasca\\.nuget\\packages\\skiasharp.nativeassets.win32\\2.88.6\\skiasharp.nativeassets.win32.2.88.6.nupkg.sha512",
