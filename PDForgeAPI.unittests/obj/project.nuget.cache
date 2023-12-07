@@ -1,9 +1,10 @@
 {
   "version": 2,
-  "dgSpecHash": "kCyp0RZaT2IMg1pIw5+bBp6CO8P749n8y/sZyVyyoDuMctFtF/wBTHs4BAput/Gk0W7kSTJy3CG57RsCV2dMsA==",
+  "dgSpecHash": "qj+KUa8jYr3Bovpi2eVZchR9wQTlsz6GBaFu9p0mHzYXrgcy9VBWPEvB65GqXFf2Qpkd2s1DaUW2zS+rbGOvHg==",
   "success": true,
   "projectFilePath": "/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForgeAPI.unittests/PDForgeAPI.unittests.csproj",
   "expectedPackageFiles": [
+    "/Users/frejkeyser/.nuget/packages/altcover/4.0.644/altcover.4.0.644.nupkg.sha512",
     "/Users/frejkeyser/.nuget/packages/castle.core/5.1.1/castle.core.5.1.1.nupkg.sha512",
     "/Users/frejkeyser/.nuget/packages/coverlet.collector/6.0.0/coverlet.collector.6.0.0.nupkg.sha512",
     "/Users/frejkeyser/.nuget/packages/fluentassertions/6.12.0/fluentassertions.6.12.0.nupkg.sha512",
@@ -18,6 +19,7 @@
     "/Users/frejkeyser/.nuget/packages/nuget.frameworks/6.5.0/nuget.frameworks.6.5.0.nupkg.sha512",
     "/Users/frejkeyser/.nuget/packages/nunit/3.14.0/nunit.3.14.0.nupkg.sha512",
     "/Users/frejkeyser/.nuget/packages/nunit3testadapter/4.5.0/nunit3testadapter.4.5.0.nupkg.sha512",
+    "/Users/frejkeyser/.nuget/packages/reportgenerator/4.2.5/reportgenerator.4.2.5.nupkg.sha512",
     "/Users/frejkeyser/.nuget/packages/skiasharp/2.88.6/skiasharp.2.88.6.nupkg.sha512",
     "/Users/frejkeyser/.nuget/packages/skiasharp.nativeassets.macos/2.88.6/skiasharp.nativeassets.macos.2.88.6.nupkg.sha512",
     "/Users/frejkeyser/.nuget/packages/skiasharp.nativeassets.win32/2.88.6/skiasharp.nativeassets.win32.2.88.6.nupkg.sha512",
@@ -26,5 +28,12 @@
     "/Users/frejkeyser/.nuget/packages/system.reflection.metadata/1.6.0/system.reflection.metadata.1.6.0.nupkg.sha512",
     "/Users/frejkeyser/.nuget/packages/system.security.cryptography.protecteddata/4.4.0/system.security.cryptography.protecteddata.4.4.0.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "Undefined",
+      "level": "Warning",
+      "warningLevel": 1,
+      "message": "Problem reading the cache file /Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForgeAPI.unittests/obj/project.nuget.cache : Invalid property identifier character: <. Path 'version', line 3, position 0."
+    }
+  ]
 }

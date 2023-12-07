@@ -60,10 +60,7 @@ namespace PDForgeAPI.Document
 
         public IPDFBuilderBase AddPage(Action<IPageBuilder> action)
         {
-            if (this.document == null)
-            {
-                this.document = CreateDocument();
-            }
+            this.document ??= CreateDocument();
             var canvas = document.BeginPage(width, height);
             var pageBuilder = new Page(canvas, margin);
             action(pageBuilder);

@@ -1,6 +1,6 @@
 ﻿using PDForgeAPI.Utility;
 
-namespace PDForgeAPI.Document.Pages.Elements
+namespace PDForgeAPI.Document.Pages.Elements.Interfaces
 {
     public interface ITextBuilder
     {

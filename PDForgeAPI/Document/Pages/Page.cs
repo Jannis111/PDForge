@@ -1,6 +1,5 @@
 ﻿using PDForgeAPI.Document.Interfaces;
 using PDForgeAPI.Document.Pages.Components;
-using PDForgeAPI.Document.Pages.Elements;
 using SkiaSharp;
 
 namespace PDForgeAPI.Document.Pages
@@ -10,7 +9,7 @@ namespace PDForgeAPI.Document.Pages
     {
 
 
-        private SKCanvas canvas;
+        internal SKCanvas canvas;
 
         private Background background = new();
 
@@ -46,7 +45,8 @@ namespace PDForgeAPI.Document.Pages
 
             foreach (var container in containers)
             {
-                foreach (var element in container.Elements)
+
+                foreach (var element in container.elements)
                 {
                     element.Draw(canvas, currentVerticalPosition, margin);
                     currentVerticalPosition = element.GetLastY();

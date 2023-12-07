@@ -17,7 +17,7 @@ using System.Reflection;
     "he OOSE-project 2023/24 by projectgroup Bennekum.\n\nAuthors:\n- Can Isguzar\n- Frej" +
     " Keyser\n- Jannis Geerts\n- Koen Frohn\n- Pascal Osterop")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d7cf838b6ecf2e89729b42341c7be2114e032b91")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
 [assembly: System.Reflection.AssemblyProductAttribute("PDForgeAPI")]
 [assembly: System.Reflection.AssemblyTitleAttribute("PDForgeAPI")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
