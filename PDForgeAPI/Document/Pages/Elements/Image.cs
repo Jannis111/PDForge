@@ -100,7 +100,7 @@ namespace PDForgeAPI.Document.Pages.Elements
             return this;
         }
         
-        public override void Draw(SKCanvas canvas, float lastYPosition, float margin)
+        public void Draw(SKCanvas canvas, float lastYPosition, float margin)
         {
             try
             {
@@ -168,11 +168,56 @@ namespace PDForgeAPI.Document.Pages.Elements
             }
         }
 
+        public void Draw(SKCanvas canvas, SKRect container)
+        {
+            try
+            {
+                if (skImage == null)
+                {
+                    throw new FileNotFoundException("Image is not loaded.");
+                }
+
+                float containerAspectRatio = container.Width / container.Height;
+                float scaledWidth, scaledHeight;
+
+                if (aspectRatio > containerAspectRatio)
+                {
+                    scaledWidth = container.Width;
+                    scaledHeight = scaledWidth / aspectRatio;
+                }
+                else
+                {
+                    scaledHeight = container.Height;
+                    scaledWidth = scaledHeight * aspectRatio;
+                }
+
+                float xPosition = container.Left + (container.Width - scaledWidth) / 2;
+                float yPosition = container.Top + (container.Height - scaledHeight) / 2;
+
+                var drawRect = new SKRect(
+                    xPosition, 
+                    yPosition, 
+                    xPosition + scaledWidth, 
+                    yPosition + scaledHeight
+                );
+
+                canvas.DrawImage(skImage, drawRect);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("Failed to draw image in the specified container: " + ex.Message, ex);
+            }
+        }
 
 
-        public override float GetLastY()
+        public float GetLastY()
         {
             return lastYPosition;
+        }
+
+        public float CalculateHeight(float width)
+        {
+            return width / aspectRatio;
         }
 
         public IImageBuilder SetQuality(float imageQuality)
