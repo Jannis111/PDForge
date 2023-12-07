@@ -1,6 +1,5 @@
 using PDForgeAPI.Document.Pages.Elements.Interfaces;
 using SkiaSharp;
-using System.Data.Common;
 
 namespace PDForgeAPI.Document.Pages.Elements.Table
 {
@@ -11,7 +10,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
         private float lastYPosition;
         internal string tableLinecolor = "#000000";
 
-        
+
         public float CalculateHeight(float width)
         {
             var tableHeight = 0f;
@@ -36,7 +35,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             }
             return tableHeight;
         }
-        
+
 
         public void Draw(SKCanvas canvas, float lastYPosition, float margin)
         {
@@ -63,6 +62,31 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             this.lastYPosition = currentY;
         }
 
+        public void Draw(SKCanvas canvas, SKRect container)
+        {
+            var currentY = container.Top;
+
+            if (rows.Count == 0)
+            {
+                throw new ArgumentException("Table must have at least one row");
+            }
+            foreach (var row in rows)
+            {
+                row.SetBorderLineWidth(borderLineWidth);
+                row.SetTableLineColor(tableLinecolor);
+                row.DrawColumnsInContainer(canvas, container.Left, currentY, container.Width);
+                currentY = row.GetLastY();
+
+
+                if (currentY > container.Bottom)
+                {
+                    throw new IOException("Table is too big to fit in the given container");
+                }
+
+            }
+            this.lastYPosition = currentY;
+        }
+
         private float GetLastColumnPadding()
         {
             foreach (var row in rows)
@@ -79,31 +103,6 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
                 }
             }
             return 5; //default padding
-        }
-
-        public void Draw(SKCanvas canvas, SKRect container)
-        {
-            var currentY = container.Top;
-
-            if (rows.Count == 0)
-            {
-                throw new ArgumentException("Table must have at least one row");
-            }
-            foreach (var row in rows)
-            {
-                row.SetBorderLineWidth(borderLineWidth);
-                row.SetTableLineColor(tableLinecolor);
-                row.DrawColumnsInContainer(canvas, container.Left, currentY, container.Width);
-                currentY = row.GetLastY();
-
-                
-                if (currentY > container.Bottom)
-                {
-                    throw new IOException("Table is too big to fit in the given container");
-                }
-                
-            }
-            this.lastYPosition = currentY;
         }
 
         public float GetLastY()

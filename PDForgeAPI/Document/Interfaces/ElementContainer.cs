@@ -32,7 +32,7 @@ public class ElementContainer
     public ElementContainer AddTable(Action<ITableBuilder> tableChain)
     {
         var tableBuilder = new Table();
-        tableChain(tableBuilder);
+        tableChain((ITableBuilder)tableBuilder);
         if (tableBuilder.rows.Count == 0)
         {
             throw new ArgumentException("Table must have at least one row");

@@ -7,10 +7,10 @@ namespace PDForgeAPI.Document.Pages
 
     public class Page : IPageBuilder
     {
-        private SKCanvas canvas;
+        internal SKCanvas canvas;
         internal Action<IHeaderBuilder> defaultHeader;
         private Background background = new();
-        internal float currentVerticalPosition = 72;
+        internal float currentVerticalPosition;
         internal float margin;
         internal List<ElementContainer> containers = new();
 
@@ -89,7 +89,7 @@ namespace PDForgeAPI.Document.Pages
 
         private void CheckDefaultHeader()
         {
-            if (!(containers.Any(obj => obj.GetType() == typeof(Header))) && this.defaultHeader != null)
+            if (!(containers.Exists(obj => obj.GetType() == typeof(Header))) && this.defaultHeader != null)
             {
                 var header = new Header();
                 this.defaultHeader(header);
@@ -100,7 +100,7 @@ namespace PDForgeAPI.Document.Pages
         public IPageBuilder AddHeader(Action<IHeaderBuilder> headerActions)
         {
 
-            Header header = new Header();
+            Header header = new();
             headerActions(header);
 
             containers.Add(header);
