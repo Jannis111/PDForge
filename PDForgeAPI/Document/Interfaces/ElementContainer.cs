@@ -1,4 +1,5 @@
 using PDForgeAPI.Document.Pages.Elements;
+using PDForgeAPI.Utility;
 using SkiaSharp;
 
 namespace PDForgeAPI.Document.Interfaces;
@@ -16,7 +17,10 @@ public class ElementContainer
 
     public ElementContainer AddImage(SKImage image, Action<IImageBuilder> imageConfiguration)
     {
-        throw new NotImplementedException();
+        var newImage = new Image(image);
+        imageConfiguration(newImage);
+        Elements.Add(newImage);
+        return this;
     }
 
     public ElementContainer AddImage(string filePath, Action<IImageBuilder> imageConfiguration)
@@ -26,12 +30,22 @@ public class ElementContainer
         Elements.Add(newImage);
         return this;
     }
-    public ElementContainer AddImage(byte[] image, Action<IImageBuilder> imageConfiguration){
-        throw new NotImplementedException();
+    public ElementContainer AddImage(byte[] image, Action<IImageBuilder> imageConfiguration)
+    {
+        var newImage = new Image(image);
+        imageConfiguration(newImage);
+        Elements.Add(newImage);
+        return this;
     }
-    public ElementContainer AddImage(FileStream image, Action<IImageBuilder> imageConfiguration){
-        throw new NotImplementedException();
+
+    public ElementContainer AddImage(FileStream imageStream, Action<IImageBuilder> imageConfiguration)
+    {
+        var newImage = new Image(imageStream);
+        imageConfiguration(newImage);
+        Elements.Add(newImage);
+        return this;
     }
+
     public ElementContainer AddTable(Action<ITableBuilder> tableChain){
         throw new NotImplementedException();
     }
