@@ -1770,33 +1770,35 @@
     ]
   },
   "packageFolders": {
-    "/Users/frejkeyser/.nuget/packages/": {}
+    "C:\\Users\\pasca\\.nuget\\packages\\": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForgeAPI.unittests/PDForgeAPI.unittests.csproj",
+      "projectUniqueName": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForgeAPI.unittests\\PDForgeAPI.unittests.csproj",
       "projectName": "PDForgeAPI.unittests",
-      "projectPath": "/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForgeAPI.unittests/PDForgeAPI.unittests.csproj",
-      "packagesPath": "/Users/frejkeyser/.nuget/packages/",
-      "outputPath": "/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForgeAPI.unittests/obj/",
+      "projectPath": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForgeAPI.unittests\\PDForgeAPI.unittests.csproj",
+      "packagesPath": "C:\\Users\\pasca\\.nuget\\packages\\",
+      "outputPath": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForgeAPI.unittests\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
-        "/Users/frejkeyser/.nuget/NuGet/NuGet.Config"
+        "C:\\Users\\pasca\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
       "originalTargetFrameworks": [
         "net7.0"
       ],
       "sources": {
-        "/usr/local/share/dotnet/library-packs": {},
+        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+        "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForgeAPI\\bin\\Debug": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "net7.0": {
           "targetAlias": "net7.0",
           "projectReferences": {
-            "/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForgeAPI/PDForgeAPI.csproj": {
-              "projectPath": "/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForgeAPI/PDForgeAPI.csproj"
+            "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForgeAPI\\PDForgeAPI.csproj": {
+              "projectPath": "C:\\Users\\pasca\\GithubRepositories\\PDForge\\PDForgeAPI\\PDForgeAPI.csproj"
             }
           }
         }
@@ -1862,16 +1864,8 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "/usr/local/share/dotnet/sdk/8.0.100/RuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\7.0.403\\RuntimeIdentifierGraph.json"
       }
     }
-  },
-  "logs": [
-    {
-      "code": "Undefined",
-      "level": "Warning",
-      "warningLevel": 1,
-      "message": "Problem reading the cache file /Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForgeAPI.unittests/obj/project.nuget.cache : Invalid property identifier character: <. Path 'version', line 3, position 0."
-    }
-  ]
+  }
 }

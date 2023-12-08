@@ -9,7 +9,7 @@ namespace PDForgeAPI.Document.Pages.Elements
     public class Image : Element, IImageBuilder
     {
         public SKRect dimensions;
-        
+
         private SKImage skImage;
         private Alignment alignment;
         private bool isInline;
@@ -20,13 +20,13 @@ namespace PDForgeAPI.Document.Pages.Elements
         private float aspectRatio;
         public float quality { get; set; } = 100;
         public int dpi { get; set; } = 96;
-        
-        public static float DefaultQuality  = 100;
+
+        public static float DefaultQuality = 100;
         public static int DefaultDpi = 96;
         internal readonly float defaultWidth = 300;
-        
+
         private const int MaxResolution = 5000 * 5000;
-        
+
         public Image(string filePath)
         {
             skImage = ImageLoader.LoadImageFromFilePath(filePath);
@@ -53,9 +53,7 @@ namespace PDForgeAPI.Document.Pages.Elements
             skImage = image;
             CheckResolution();
         }
-        
-        
-        
+
         private void SetInitialDimensions()
         {
             if (skImage != null)
@@ -63,14 +61,14 @@ namespace PDForgeAPI.Document.Pages.Elements
                 originalWidth = skImage.Width;
                 originalHeight = skImage.Height;
                 aspectRatio = originalWidth / originalHeight;
-                
+
                 float defaultWidth = 300;
                 float defaultHeight = defaultWidth / aspectRatio;
-                
-                dimensions = new SKRect(0, 0, defaultWidth, defaultHeight);            
+
+                dimensions = new SKRect(0, 0, defaultWidth, defaultHeight);
             }
         }
-        
+
         private void CheckResolution()
         {
             if (skImage != null)
@@ -82,7 +80,7 @@ namespace PDForgeAPI.Document.Pages.Elements
                 }
             }
         }
-        
+
         public IImageBuilder SetDimensions(int x1, int y1, int x2)
         {
             var dpiScale = 96f / dpi;
@@ -96,10 +94,10 @@ namespace PDForgeAPI.Document.Pages.Elements
 
         public IImageBuilder SetAbsoluteDimensions(int x1, int y1, int x2, int y2)
         {
-            dimensions = new SKRect(0, 0, x2-x1, y2-y1);
+            dimensions = new SKRect(0, 0, x2 - x1, y2 - y1);
             return this;
         }
-        
+
         public void Draw(SKCanvas canvas, float lastYPosition, float margin)
         {
             try
@@ -112,7 +110,7 @@ namespace PDForgeAPI.Document.Pages.Elements
                 var dpiScale = 96f / dpi;
                 var scaledWidth = dimensions.Width * dpiScale;
                 var scaledHeight = dimensions.Height * dpiScale;
-                
+
                 var canvasWidth = canvas.LocalClipBounds.Width;
                 var canvasHeight = canvas.LocalClipBounds.Height;
 
@@ -153,9 +151,9 @@ namespace PDForgeAPI.Document.Pages.Elements
                 }
 
                 var drawRect = new SKRect(
-                    xPosition, 
-                    yPosition, 
-                    xPosition + scaledWidth, 
+                    xPosition,
+                    yPosition,
+                    xPosition + scaledWidth,
                     yPosition + scaledHeight
                 );
                 canvas.DrawImage(skImage, drawRect);
@@ -195,9 +193,9 @@ namespace PDForgeAPI.Document.Pages.Elements
                 float yPosition = container.Top + (container.Height - scaledHeight) / 2;
 
                 var drawRect = new SKRect(
-                    xPosition, 
-                    yPosition, 
-                    xPosition + scaledWidth, 
+                    xPosition,
+                    yPosition,
+                    xPosition + scaledWidth,
                     yPosition + scaledHeight
                 );
 

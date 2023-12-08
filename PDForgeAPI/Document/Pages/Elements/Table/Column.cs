@@ -1,7 +1,6 @@
 ﻿using PDForgeAPI.Document.Pages.Elements.Interfaces;
 using PDForgeAPI.Utility;
 using SkiaSharp;
-using System.Data.Common;
 
 namespace PDForgeAPI.Document.Pages.Elements.Table
 {
@@ -36,7 +35,8 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             DrawTableCell(canvas);
         }
 
-        internal void DrawColumnInContainer(SKCanvas canvas, float xPosition, float yPosition, float maxHeight) {
+        internal void DrawColumnInContainer(SKCanvas canvas, float xPosition, float yPosition, float maxHeight)
+        {
 
             this.tableCell = new SKRect(xPosition, yPosition, xPosition + maxWidth, maxHeight);
             DrawColumnBackground(canvas);
@@ -45,7 +45,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
         }
 
         private float DrawElements(SKCanvas canvas, float currentX, float startYPosition, float width)
-            {
+        {
             var localCurrentY = startYPosition;
             foreach (var element in elements)
             {
@@ -145,7 +145,7 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
         {
             var height = element.CalculateHeight(width - columnPadding * 2 - borderLineWidth);
 
-            return new SKRect(startX + columnPadding + borderLineWidth/2, startY + borderLineWidth/2 + columnPadding, startX + width - columnPadding - borderLineWidth/2, startY + height + borderLineWidth/2);
-        } 
+            return new SKRect(startX + columnPadding + borderLineWidth / 2, startY + borderLineWidth / 2 + columnPadding, startX + width - columnPadding - borderLineWidth / 2, startY + height + borderLineWidth / 2);
+        }
     }
 }
