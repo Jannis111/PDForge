@@ -21,6 +21,13 @@ namespace PDForgeAPI.Document.Interfaces
 
         new IPDFBuilderBase SetDefaultHeader(Action<IHeaderBuilder> headerAction);
 
+        new IPDFBuilderBase SetBackgroundImage(string imagePath);
+
+        new IPDFBuilderBase SetBackgroundImage(Stream imageStream);
+
+        new IPDFBuilderBase SetBackgroundImage(Byte[] imageByteArray);
+
+        new IPDFBuilderBase SetBackgroundColor(string hexCodeColor);
     }
 }
 

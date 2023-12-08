@@ -1,0 +1,216 @@
+﻿using FluentAssertions;
+using NUnit.Framework;
+using PDForgeAPI.Document;
+using PDForgeAPI.Document.Exceptions.Image;
+using PDForgeAPI.Document.Interfaces;
+using PDForgeAPI.Document.Pages;
+using PDForgeAPI.Document.Pages.Components;
+using PDForgeAPI.Utility;
+using SkiaSharp;
+using System.Drawing;
+using System.Reflection;
+
+namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
+{
+    public class GenereerPDFMetAchtergrond
+    {
+        PDF document;
+
+        [SetUp]
+        public void setup() {
+            document = new PDF();
+        }
+
+
+        [Test]
+        [Author("Jannis")]
+        [Description("Usecase stap 1: De ontwikkelaar besluit om de achtergrond kleur aan te passen.")]
+        public void WhenSetBackgroundColorCalled_ThenCreateBackground() {
+
+
+            //Act
+            document.SetBackgroundColor(Colors.Blue.Accent1);
+
+            //Assert
+            Assert.NotNull(document.backgroundBuilder);
+            document.backgroundBuilder.Should().NotBeNull();
+           
+        }
+
+        [Test]
+        [Author("Jannis")]
+        [Description("Usecase stap 2: De ontwikkelaar kiest een kleur die geldig is.")]
+        public void WhenSetBackgroundColor_ThenChangeVariableColor()
+        {
+            // arrange
+            string color = Colors.Blue.Accent1;
+            SKColor expectedResult = Colors.ToSKColor(color);
+            //Act
+            document.SetBackgroundColor(color);
+            //Assert
+            document.backgroundBuilder.color.Equals(expectedResult);
+
+        }
+
+        [Test]
+        [Author("Jannis")]
+        [Description("Alternatief scenario usecase stap 3: De ontwikkelaar kiest een ongeldige kleur.")]
+        public void WhenToSKColorCalledWrongHexCodeColor_ThenThrowException()
+        {
+            //Assert
+            Assert.Throws<ArgumentException>(() => document.SetBackgroundColor("test"));
+
+        }
+
+        /*
+        [Test]
+        [Author("Jannis")]
+        [Description("Usecase stap 4: De ontwikkelaar kiest een afbeelding als achtergrond.")]
+        public void WhenSetBackgroundImageCalled_ThenCreateBackground()
+        {
+            //Act
+            var result = document.SetBackgroundImage(imageStream);
+
+            //Assert
+            Assert.IsNotNull(document.backgroundBuilder);
+
+        }
+        
+
+        [Test]
+        [Author("Jannis")]
+        [Description("Usecase stap 5: De ontwikkelaar kiest een afbeelding die geldig is.")]
+        public void WhenSetBackgroundImageCalled_ThenChangeVariableImage() {
+            // arrange
+           
+            document.SetBackgroundImage(imageStream);
+
+            //Act
+
+            //Assert
+            Assert.IsNotNull(document.backgroundBuilder.image);
+          
+
+        }
+
+        [Test]
+        [Author("Jannis")]
+        [Description("Alternatief scenario usecase stap 6: De ontwikkelaar geeft een foute path mee.")]
+        public void WhenSetBackgroundImageWrongPath_ThenThrowException() {
+            //Assert
+            Assert.Throws<ArgumentException>(() => document.SetBackgroundImage("wrongPath"));
+            //Act
+
+
+        }
+        [Test]
+        [Author("Jannis")]
+        [Description("Alternatief scenario unittest 7: De ontwikkelaar verwijst met de path naar een bastand dat geen image is.")]
+        public void WhenSetBackgroundImageWrongFile_ThenThrowException()
+        {
+
+            Stream emptyStream = new MemoryStream();
+            emptyStream.Write(new byte[0]);
+
+            //Assert
+            Assert.Throws<ReadStreamErrorException>(() => document.SetBackgroundImage(emptyStream));
+            //Act
+
+
+        }
+        */
+        /*
+        [Test]
+        public void InterGrationTestBackgroundColor() {
+            PDForge.Create()
+                .SetDocumentName("InterGrationTestBackgroundColor")
+                .SetBackgroundColor(Colors.Red.Medium)
+                .AddPage(page =>
+                {
+                    page.AddBody(body =>
+                    {
+                        body.AddText("test", Text =>
+                            { });
+                    });
+
+                })
+            .GeneratePDF();
+        }
+
+        
+        [Test]
+        public void InterGrationTestBackgroundColorWrongHexCodeColor()
+        {
+            PDForge.Create()
+                .SetDocumentName("InterGrationTestBackgroundWrongHexCodeColor")
+                .SetBackgroundColor("wrongHexCode")
+                .AddPage(page =>
+                {
+                    page.AddBody(body =>
+                    {
+                        body.AddText("test", Text =>
+                        { });
+                    });
+
+                })
+            .GeneratePDF();
+        }
+        
+        [Test]
+        public void InterGrationTestBackgroundImage()
+        {
+
+            PDForge.Create()
+                .SetDocumentName("InterGrationTestBackgroundImage")
+                .SetBackgroundImage(filePath)
+                .AddPage(page =>
+                {
+                    page.AddBody(body =>
+                    {
+                        body.AddText("test", Text =>
+                        { });
+                    });
+
+                })
+            .GeneratePDF();
+        }
+        
+        [Test]
+        public void InterGrationTestBackgroundImageWrongPath()
+        {
+            PDForge.Create()
+                .SetDocumentName("InterGrationTestwrongPath")
+                .SetBackgroundImage("wrongPath")
+                .AddPage(page =>
+                {
+                    page.AddBody(body =>
+                    {
+                        body.AddText("test", Text =>
+                        { });
+                    });
+
+                })
+            .GeneratePDF();
+        }
+        
+        [Test]
+        public void InterGrationTestBackgroundImageWrongFile()
+        {
+            PDForge.Create()
+                .SetDocumentName("wrongFileFilePath")
+                .SetBackgroundImage(wrongFileFilePath)
+                .AddPage(page =>
+                {
+                    page.AddBody(body =>
+                    {
+                        body.AddText("test", Text =>
+                        { });
+                    });
+
+                })
+            .GeneratePDF();
+        }
+        */
+
+    }
+}

@@ -1,4 +1,5 @@
-﻿using PDForgeAPI.Document.Interfaces;
+﻿using Microsoft.VisualBasic;
+using PDForgeAPI.Document.Interfaces;
 using PDForgeAPI.Document.Pages.Components;
 using SkiaSharp;
 
@@ -14,20 +15,25 @@ namespace PDForgeAPI.Document.Pages
         internal float margin;
         internal List<ElementContainer> containers = new();
 
-
         public Page(SKCanvas page, float margin)
         {
             this.margin = margin;
             this.currentVerticalPosition = margin;
-            page.Clear(background.color);
-            if (background.image != null)
-            {
-                page.DrawImage(background.image, new SKRect(0, 0, page.LocalClipBounds.Width, page.LocalClipBounds.Height));
-            }
+            
 
             canvas = page;
         }
 
+        
+        internal void SetBackground(Background background)
+        {
+            canvas.Clear(background.color);
+            if (background.image != null)
+            {
+                canvas.DrawImage(background.image, new SKRect(0, 0, canvas.LocalClipBounds.Width, canvas.LocalClipBounds.Height));
+            }
+
+        }
 
         public void Render()
         {
@@ -122,7 +128,6 @@ namespace PDForgeAPI.Document.Pages
             containers.Add(footer);
             return this;
         }
-
     }
 
 }

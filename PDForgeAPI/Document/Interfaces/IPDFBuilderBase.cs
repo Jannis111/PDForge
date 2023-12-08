@@ -14,5 +14,12 @@ namespace PDForgeAPI.Document.Interfaces
         IPDFBuilderBase SetMargins(float margin, Unit unit);
 
         IPDFBuilderBase SetDefaultHeader(Action<IHeaderBuilder> headerAction);
+        IPDFBuilderBase SetBackgroundImage(string imagePath);
+
+        IPDFBuilderBase SetBackgroundImage(Stream imageStream);
+
+        IPDFBuilderBase SetBackgroundImage(Byte[] imageByteArray);
+
+        IPDFBuilderBase SetBackgroundColor(string hexCodeColor);
     }
 }

@@ -1,6 +1,7 @@
 using PDForgeAPI.Document.Interfaces;
 using PDForgeAPI.Document.Pages;
 using PDForgeAPI.Document.Pages.Components;
+using PDForgeAPI.Utility;
 using SkiaSharp;
 
 namespace PDForgeAPI.Document
@@ -31,6 +32,7 @@ namespace PDForgeAPI.Document
 
         internal Action<IHeaderBuilder> header;
 
+        internal Background backgroundBuilder = new();
         public IPDFBuilderBase SetDocumentName(string name)
         {
             name = name.Replace(' ', '_');
@@ -73,6 +75,7 @@ namespace PDForgeAPI.Document
                 pageBuilder.defaultHeader = this.header;
             }
 
+            pageBuilder.SetBackground(backgroundBuilder);
             action(pageBuilder);
             pageBuilder.Render();
             document.EndPage();
@@ -165,5 +168,36 @@ namespace PDForgeAPI.Document
             }
 
         }
+        public IPDFBuilderBase SetBackgroundImage(string imagePath)
+        {
+            this.backgroundBuilder = new Background();
+            backgroundBuilder.SetBackgroundImage(ImageLoader.LoadImageFromFilePath(imagePath));
+
+            return this;
+        }
+
+        public IPDFBuilderBase SetBackgroundImage(Stream imageStream)
+        {
+            this.backgroundBuilder = new Background();
+            backgroundBuilder.SetBackgroundImage(ImageLoader.LoadFromStream(imageStream));
+
+            return this;
+        }
+
+        public IPDFBuilderBase SetBackgroundImage(Byte[] imageByteArray)
+        {
+            this.backgroundBuilder = new Background();
+            backgroundBuilder.SetBackgroundImage(ImageLoader.LoadFromByteArray(imageByteArray));
+
+            return this;
+        }
+
+        public IPDFBuilderBase SetBackgroundColor(string hexCodeColor)
+        {
+            this.backgroundBuilder = new Background();
+            backgroundBuilder.SetBackgroundColor(hexCodeColor);
+            return this;
+        }
+
     }
 }
