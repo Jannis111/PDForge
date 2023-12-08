@@ -18,6 +18,4 @@ PDForge.sln.DotSettings.user
 # Ignore macOS system files
 **/.DS_Store
 
-# Ignore build output directories
-**/bin/
-**/obj/
+# 

@@ -17,18 +17,37 @@ public class ElementContainer
         return this;
     }
 
-    public ElementContainer AddImage(SKImage image, Action<ITextBuilder> configureText)
+    public ElementContainer AddImage(SKImage image, Action<IImageBuilder> imageConfiguration)
     {
-        throw new NotImplementedException();
+        var newImage = new Image(image);
+        imageConfiguration(newImage);
+        elements.Add(newImage);
+        return this;
     }
-    public ElementContainer AddImage(byte[] image, Action<ITextBuilder> configureText)
+
+    public ElementContainer AddImage(string filePath, Action<IImageBuilder> imageConfiguration)
     {
-        throw new NotImplementedException();
+        var newImage = new Image(filePath);
+        imageConfiguration(newImage);
+        elements.Add(newImage);
+        return this;
     }
-    public ElementContainer AddImage(FileStream image, Action<ITextBuilder> configureText)
+    public ElementContainer AddImage(byte[] image, Action<IImageBuilder> imageConfiguration)
     {
-        throw new NotImplementedException();
+        var newImage = new Image(image);
+        imageConfiguration(newImage);
+        elements.Add(newImage);
+        return this;
     }
+
+    public ElementContainer AddImage(FileStream imageStream, Action<IImageBuilder> imageConfiguration)
+    {
+        var newImage = new Image(imageStream);
+        imageConfiguration(newImage);
+        elements.Add(newImage);
+        return this;
+    }
+
     public ElementContainer AddTable(Action<ITableBuilder> tableChain)
     {
         var tableBuilder = new Table();
@@ -37,6 +56,7 @@ public class ElementContainer
         {
             throw new ArgumentException("Table must have at least one row");
         }
+
         elements.Add(tableBuilder);
         return this;
     }
