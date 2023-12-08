@@ -1,6 +1,7 @@
 namespace PDForgeAPI.Document.Interfaces;
 
-public interface IHeaderBuilder
+public abstract class IHeaderBuilder : ElementContainer
 {
+    public abstract IHeaderBuilder SetMargins(float margin, Unit unit);
 
 }

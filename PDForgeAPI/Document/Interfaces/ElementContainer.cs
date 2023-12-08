@@ -17,7 +17,7 @@ public class ElementContainer
         return this;
     }
 
-    public ElementContainer AddImage(SKImage image, Action<IImageBuilder> imageConfiguration)
+    public ElementContainer AddImage(SKImage image, Action<IImageBuilder> configureText)
     {
         var newImage = new Image(image);
         imageConfiguration(newImage);
@@ -51,7 +51,7 @@ public class ElementContainer
     public ElementContainer AddTable(Action<ITableBuilder> tableChain)
     {
         var tableBuilder = new Table();
-        tableChain(tableBuilder);
+        tableChain((ITableBuilder)tableBuilder);
         if (tableBuilder.rows.Count == 0)
         {
             throw new ArgumentException("Table must have at least one row");
@@ -60,4 +60,6 @@ public class ElementContainer
         elements.Add(tableBuilder);
         return this;
     }
+
 }
+

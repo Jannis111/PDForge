@@ -62,6 +62,31 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
             this.lastYPosition = currentY;
         }
 
+        public void Draw(SKCanvas canvas, SKRect container)
+        {
+            var currentY = container.Top;
+
+            if (rows.Count == 0)
+            {
+                throw new ArgumentException("Table must have at least one row");
+            }
+            foreach (var row in rows)
+            {
+                row.SetBorderLineWidth(borderLineWidth);
+                row.SetTableLineColor(tableLinecolor);
+                row.DrawColumnsInContainer(canvas, container.Left, currentY, container.Width);
+                currentY = row.GetLastY();
+
+
+                if (currentY > container.Bottom)
+                {
+                    throw new IOException("Table is too big to fit in the given container");
+                }
+
+            }
+            this.lastYPosition = currentY;
+        }
+
         private float GetLastColumnPadding()
         {
             foreach (var row in rows)

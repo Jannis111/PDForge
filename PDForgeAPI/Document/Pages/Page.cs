@@ -7,16 +7,12 @@ namespace PDForgeAPI.Document.Pages
 
     public class Page : IPageBuilder
     {
-
-
         internal SKCanvas canvas;
-
+        internal Action<IHeaderBuilder> defaultHeader;
         private Background background = new();
-
-        internal float currentVerticalPosition = 72;
+        internal float currentVerticalPosition;
         internal float margin;
-
-        public List<ElementContainer> containers = new List<ElementContainer>();
+        internal List<ElementContainer> containers = new();
 
 
         public Page(SKCanvas page, float margin)
@@ -33,15 +29,10 @@ namespace PDForgeAPI.Document.Pages
         }
 
 
-
         public void Render()
         {
-            if (!(containers.Any(obj => obj.GetType() == typeof(Header))))
-            {
-                var header = new Header();
-                //headerAction(header);
-                containers.Add(header);
-            }
+            CheckDefaultHeader();
+            ReorganizeContainerOrder();
 
             foreach (var container in containers)
             {
@@ -51,13 +42,67 @@ namespace PDForgeAPI.Document.Pages
                     element.Draw(canvas, currentVerticalPosition, margin);
                     currentVerticalPosition = element.GetLastY();
                 }
+
+                if (container.GetType() == typeof(Header))
+                {
+                    currentVerticalPosition += ((Header)container).margin;
+                }
             }
         }
 
-        public IPageBuilder AddHeader(Action<ElementContainer> configureHeader)
+        private void ReorganizeContainerOrder()
         {
-            ElementContainer header = new Header();
-            configureHeader(header);
+            Header? containerHeader = null;
+            Footer? containerFooter = null;
+
+            foreach (var container in containers.ToList())
+            {
+                if (container.GetType() == typeof(Header))
+                {
+                    if (containerHeader == null)
+                    {
+                        containerHeader = (Header)container;
+                        containers.Remove(container);
+                        containers.Insert(0, containerHeader);
+                    }
+                    else
+                    {
+                        throw new ArgumentException("There can only be one header per page!");
+                    }
+                }
+
+                if (container.GetType() == typeof(Footer))
+                {
+                    if (containerFooter == null)
+                    {
+                        containerFooter = (Footer)container;
+                        containers.Remove(container);
+                        containers.Insert(containers.Count - 1, containerFooter);
+                    }
+                    else
+                    {
+                        throw new ArgumentException("There can only be one footer per page!");
+                    }
+                }
+            }
+        }
+
+        private void CheckDefaultHeader()
+        {
+            if (!(containers.Exists(obj => obj.GetType() == typeof(Header))) && this.defaultHeader != null)
+            {
+                var header = new Header();
+                this.defaultHeader(header);
+                containers.Add(header);
+            }
+        }
+
+        public IPageBuilder AddHeader(Action<IHeaderBuilder> headerActions)
+        {
+
+            Header header = new();
+            headerActions(header);
+
             containers.Add(header);
             return this;
         }
@@ -77,6 +122,8 @@ namespace PDForgeAPI.Document.Pages
             containers.Add(footer);
             return this;
         }
+
     }
+
 }
 

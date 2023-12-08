@@ -1,5 +1,6 @@
 using PDForgeAPI.Document.Interfaces;
 using PDForgeAPI.Document.Pages;
+using PDForgeAPI.Document.Pages.Components;
 using SkiaSharp;
 
 namespace PDForgeAPI.Document
@@ -26,6 +27,9 @@ namespace PDForgeAPI.Document
         internal float margin = 72;
 
         internal Stream? stream;
+        internal object defaultHeaderConfig;
+
+        internal Action<IHeaderBuilder> header;
 
         public IPDFBuilderBase SetDocumentName(string name)
         {
@@ -63,6 +67,12 @@ namespace PDForgeAPI.Document
             this.document ??= CreateDocument();
             var canvas = document.BeginPage(width, height);
             var pageBuilder = new Page(canvas, margin);
+
+            if (this.header != null)
+            {
+                pageBuilder.defaultHeader = this.header;
+            }
+
             action(pageBuilder);
             pageBuilder.Render();
             document.EndPage();
@@ -136,6 +146,24 @@ namespace PDForgeAPI.Document
             {
                 return SKDocument.CreatePdf(Path.Combine(path, this.name + ".pdf"), metadata);
             }
+        }
+
+
+        public IPDFBuilderBase SetDefaultHeader(Action<IHeaderBuilder> headerAction)
+        {
+            Header header = new Header();
+            headerAction(header);
+            if (header.margin > this.height)
+            {
+                throw new ArgumentException("Margin is too big for this page");
+
+            }
+            else
+            {
+                this.header = headerAction;
+                return this;
+            }
+
         }
     }
 }
