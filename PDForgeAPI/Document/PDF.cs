@@ -168,6 +168,7 @@ namespace PDForgeAPI.Document
             }
 
         }
+        
         public IPDFBuilderBase SetBackgroundImage(string imagePath)
         {
             this.backgroundBuilder = new Background();

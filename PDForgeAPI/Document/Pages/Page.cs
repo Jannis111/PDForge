@@ -32,8 +32,18 @@ namespace PDForgeAPI.Document.Pages
             {
                 canvas.DrawImage(background.image, new SKRect(0, 0, canvas.LocalClipBounds.Width, canvas.LocalClipBounds.Height));
             }
+        }
+        
+        internal void SetBackground(Background background)
+        {
+            canvas.Clear(background.color);
+            if (background.image != null)
+            {
+                canvas.DrawImage(background.image, new SKRect(0, 0, canvas.LocalClipBounds.Width, canvas.LocalClipBounds.Height));
+            }
 
         }
+
 
         public void Render()
         {
