@@ -1,6 +1,6 @@
 using PDForgeAPI.Utility;
 
-namespace PDForgeAPI.Document.Interfaces;
+namespace PDForgeAPI.Document.Pages.Elements.Interfaces;
 
 public interface IImageBuilder
 {

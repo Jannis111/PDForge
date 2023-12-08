@@ -1,6 +1,6 @@
 namespace PDForgeAPI.Document.Pages.Components
 {
-    using PDForgeAPI.Document.Interfaces;
+    using PDForgeAPI.Document.Pages.Components.Interfaces;
     using PDForgeAPI.Utility;
     using SkiaSharp;
     public class Background : IBackgroundBuilder
@@ -11,13 +11,14 @@ namespace PDForgeAPI.Document.Pages.Components
 
         public void SetBackgroundImage(SKImage image)
         {
-            this.image = image;  
+            this.image = image;
         }
 
 
-        public void SetBackgroundColor(string hexCodeColor) {
-           this.color = Colors.ToSKColor(hexCodeColor);
-            
+        public void SetBackgroundColor(string hexCodeColor)
+        {
+            this.color = Colors.ToSKColor(hexCodeColor);
+
         }
     }
 }

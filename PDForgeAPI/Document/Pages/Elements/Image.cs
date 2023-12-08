@@ -1,5 +1,5 @@
 using PDForgeAPI.Document.Exceptions.Image;
-using PDForgeAPI.Document.Interfaces;
+using PDForgeAPI.Document.Pages.Elements.Interfaces;
 using PDForgeAPI.Utility;
 using SkiaSharp;
 

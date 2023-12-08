@@ -1,6 +1,7 @@
 using PDForgeAPI.Document.Interfaces;
 using PDForgeAPI.Document.Pages;
 using PDForgeAPI.Document.Pages.Components;
+using PDForgeAPI.Document.Pages.Components.Interfaces;
 using PDForgeAPI.Utility;
 using SkiaSharp;
 
@@ -168,7 +169,7 @@ namespace PDForgeAPI.Document
             }
 
         }
-        
+
         public IPDFBuilderBase SetBackgroundImage(string imagePath)
         {
             this.backgroundBuilder = new Background();

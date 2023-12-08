@@ -1,27 +1,3 @@
-/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForgeAPI/bin/Debug/net7.0/PDForgeAPI.deps.json
-/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForgeAPI/bin/Debug/net7.0/PDForgeAPI.dll
-/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForgeAPI/bin/Debug/net7.0/PDForgeAPI.pdb
-/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForgeAPI/obj/Debug/net7.0/PDForgeAPI.csproj.AssemblyReference.cache
-/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForgeAPI/obj/Debug/net7.0/PDForgeAPI.GeneratedMSBuildEditorConfig.editorconfig
-/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForgeAPI/obj/Debug/net7.0/PDForgeAPI.AssemblyInfoInputs.cache
-/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForgeAPI/obj/Debug/net7.0/PDForgeAPI.AssemblyInfo.cs
-/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForgeAPI/obj/Debug/net7.0/PDForgeAPI.csproj.CoreCompileInputs.cache
-/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForgeAPI/obj/Debug/net7.0/PDForgeAPI.dll
-/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForgeAPI/obj/Debug/net7.0/refint/PDForgeAPI.dll
-/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForgeAPI/obj/Debug/net7.0/PDForgeAPI.pdb
-/Users/frejkeyser/Documents/GitHub/covadis---pdforge/PDForgeAPI/obj/Debug/net7.0/ref/PDForgeAPI.dll
-C:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForgeAPI\obj\Debug\net7.0\PDForgeAPI.csproj.AssemblyReference.cache
-C:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForgeAPI\obj\Debug\net7.0\PDForgeAPI.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForgeAPI\obj\Debug\net7.0\PDForgeAPI.AssemblyInfoInputs.cache
-C:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForgeAPI\obj\Debug\net7.0\PDForgeAPI.AssemblyInfo.cs
-C:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForgeAPI\obj\Debug\net7.0\PDForgeAPI.csproj.CoreCompileInputs.cache
-C:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForgeAPI\obj\Debug\net7.0\PDForgeAPI.dll
-C:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForgeAPI\obj\Debug\net7.0\refint\PDForgeAPI.dll
-C:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForgeAPI\obj\Debug\net7.0\PDForgeAPI.pdb
-C:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForgeAPI\bin\Debug\net7.0\PDForgeAPI.deps.json
-C:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForgeAPI\bin\Debug\net7.0\PDForgeAPI.dll
-C:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForgeAPI\bin\Debug\net7.0\PDForgeAPI.pdb
-C:\Users\zeyne\Documents\GitHub\covadis---pdforge\PDForgeAPI\obj\Debug\net7.0\ref\PDForgeAPI.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForgeAPI\bin\Debug\net7.0\PDForgeAPI.deps.json
 C:\Users\pasca\GithubRepositories\PDForge\PDForgeAPI\bin\Debug\net7.0\PDForgeAPI.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForgeAPI\bin\Debug\net7.0\PDForgeAPI.pdb
@@ -34,15 +10,3 @@ C:\Users\pasca\GithubRepositories\PDForge\PDForgeAPI\obj\Debug\net7.0\PDForgeAPI
 C:\Users\pasca\GithubRepositories\PDForge\PDForgeAPI\obj\Debug\net7.0\refint\PDForgeAPI.dll
 C:\Users\pasca\GithubRepositories\PDForge\PDForgeAPI\obj\Debug\net7.0\PDForgeAPI.pdb
 C:\Users\pasca\GithubRepositories\PDForge\PDForgeAPI\obj\Debug\net7.0\ref\PDForgeAPI.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForgeAPI\bin\Debug\net7.0\PDForgeAPI.deps.json
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForgeAPI\bin\Debug\net7.0\PDForgeAPI.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForgeAPI\bin\Debug\net7.0\PDForgeAPI.pdb
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForgeAPI\obj\Debug\net7.0\PDForgeAPI.csproj.AssemblyReference.cache
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForgeAPI\obj\Debug\net7.0\PDForgeAPI.GeneratedMSBuildEditorConfig.editorconfig
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForgeAPI\obj\Debug\net7.0\PDForgeAPI.AssemblyInfoInputs.cache
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForgeAPI\obj\Debug\net7.0\PDForgeAPI.AssemblyInfo.cs
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForgeAPI\obj\Debug\net7.0\PDForgeAPI.csproj.CoreCompileInputs.cache
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForgeAPI\obj\Debug\net7.0\PDForgeAPI.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForgeAPI\obj\Debug\net7.0\refint\PDForgeAPI.dll
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForgeAPI\obj\Debug\net7.0\PDForgeAPI.pdb
-C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForgeAPI\obj\Debug\net7.0\ref\PDForgeAPI.dll

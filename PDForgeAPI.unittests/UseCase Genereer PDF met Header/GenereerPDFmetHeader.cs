@@ -1,7 +1,7 @@
 ﻿using NUnit.Framework;
 using PDForgeAPI.Document;
-using PDForgeAPI.Document.Interfaces;
 using PDForgeAPI.Document.Pages.Components;
+using PDForgeAPI.Document.Pages.Components.Interfaces;
 using PDForgeAPI.Utility;
 
 namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header

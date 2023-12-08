@@ -1,4 +1,4 @@
-﻿using PDForgeAPI.Document.Interfaces;
+﻿using PDForgeAPI.Document.Pages.Components.Interfaces;
 using SkiaSharp;
 
 namespace PDForgeAPI.Document.Pages.Elements.Interfaces

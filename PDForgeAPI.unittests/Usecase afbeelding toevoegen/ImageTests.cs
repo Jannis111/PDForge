@@ -1,22 +1,23 @@
 using NUnit.Framework;
 using PDForgeAPI.Document.Exceptions.Image;
-using PDForgeAPI.Document.Interfaces;
 using PDForgeAPI.Document.Pages.Elements;
 using PDForgeAPI.Utility;
-using SkiaSharp;
 
 namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
 {
     [TestFixture]
     public class ImageTests
     {
-        private SKCanvas realCanvas;
-        private ElementContainer container;
-        private string filePath;
-
         /* Most unit tests don't work because of issue with filepath
          * This is a known issue and will be fixed in sprint 3
          */
+
+
+        /*
+        private SKCanvas realCanvas;
+        private ElementContainer container;
+        private string filePath;
+        */
 
         [SetUp]
         public void SetUp()

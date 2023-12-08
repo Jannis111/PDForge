@@ -1,4 +1,4 @@
-using PDForgeAPI.Document.Interfaces;
+using PDForgeAPI.Document.Pages.Components.Interfaces;
 
 namespace PDForgeAPI.Document.Pages
 {

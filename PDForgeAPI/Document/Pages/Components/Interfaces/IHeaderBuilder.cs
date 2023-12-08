@@ -1,4 +1,4 @@
-namespace PDForgeAPI.Document.Interfaces;
+namespace PDForgeAPI.Document.Pages.Components.Interfaces;
 
 public abstract class IHeaderBuilder : ElementContainer
 {

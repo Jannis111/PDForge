@@ -1,14 +1,8 @@
 ﻿using FluentAssertions;
 using NUnit.Framework;
 using PDForgeAPI.Document;
-using PDForgeAPI.Document.Exceptions.Image;
-using PDForgeAPI.Document.Interfaces;
-using PDForgeAPI.Document.Pages;
-using PDForgeAPI.Document.Pages.Components;
 using PDForgeAPI.Utility;
 using SkiaSharp;
-using System.Drawing;
-using System.Reflection;
 
 namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
 {
@@ -17,7 +11,8 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
         PDF document;
 
         [SetUp]
-        public void setup() {
+        public void setup()
+        {
             document = new PDF();
         }
 
@@ -25,7 +20,8 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
         [Test]
         [Author("Jannis")]
         [Description("Usecase stap 1: De ontwikkelaar besluit om de achtergrond kleur aan te passen.")]
-        public void WhenSetBackgroundColorCalled_ThenCreateBackground() {
+        public void WhenSetBackgroundColorCalled_ThenCreateBackground()
+        {
 
 
             //Act
@@ -34,7 +30,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
             //Assert
             Assert.NotNull(document.backgroundBuilder);
             document.backgroundBuilder.Should().NotBeNull();
-           
+
         }
 
         [Test]

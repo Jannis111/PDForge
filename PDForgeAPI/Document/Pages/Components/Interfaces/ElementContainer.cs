@@ -3,7 +3,7 @@ using PDForgeAPI.Document.Pages.Elements.Interfaces;
 using PDForgeAPI.Document.Pages.Elements.Table;
 using SkiaSharp;
 
-namespace PDForgeAPI.Document.Interfaces;
+namespace PDForgeAPI.Document.Pages.Components.Interfaces;
 
 public class ElementContainer
 {
@@ -17,7 +17,7 @@ public class ElementContainer
         return this;
     }
 
-    public ElementContainer AddImage(SKImage image, Action<IImageBuilder> configureText)
+    public ElementContainer AddImage(SKImage image, Action<IImageBuilder> imageConfiguration)
     {
         var newImage = new Image(image);
         imageConfiguration(newImage);
@@ -51,7 +51,7 @@ public class ElementContainer
     public ElementContainer AddTable(Action<ITableBuilder> tableChain)
     {
         var tableBuilder = new Table();
-        tableChain((ITableBuilder)tableBuilder);
+        tableChain(tableBuilder);
         if (tableBuilder.rows.Count == 0)
         {
             throw new ArgumentException("Table must have at least one row");
