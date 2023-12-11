@@ -18,12 +18,13 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
         public void setup()
         {
             document = new PDF();
-           /*
+           
             var directory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location).Replace(@"file:/", string.Empty);
             var directoryOffimageFolder = directory.Replace(@"/bin/Debug/net7.0", string.Empty);
             filePath = Path.Combine(directoryOffimageFolder, "Usecase Genereer PDF met Achtergrond/images/Bill.jpeg");
             wrongFileFilePath = Path.Combine(directoryOffimageFolder, "Usecase Genereer PDF met Achtergrond/images/test.docx");
-           */
+           
+           /*
             // Relatief pad vanuit de map waarin de uitvoerbare assembly zich bevindt
             var relativeImagePath = Path.Combine("Usecase Genereer PDF met Achtergrond", "images", "Bill.jpeg");
 
@@ -35,7 +36,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
 
             // Controleer of het absolute pad correct is
             Console.WriteLine($"Absolute Image Path: {filePath}");
-
+           */
         }
         //C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForgeAPI.unittests\Usecase Genereer PDF met Achtergrond\images\Bill.jpeg
 
