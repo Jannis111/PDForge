@@ -36,9 +36,16 @@
   <ItemGroup>
     <None Remove="Usecase afbeelding toevoegen\images\PDForge.pngexe" />
     <Content Include="Usecase afbeelding toevoegen\TestImages\PDForge.pngexe">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <None Remove="Usecase afbeelding toevoegen\images\PDForge.png" />
   </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Usecase afbeelding toevoegen\TestImages\PDForge.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 
 </Project>

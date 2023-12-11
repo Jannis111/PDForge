@@ -23,8 +23,8 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             var surface = SKSurface.Create(info);
             realCanvas = surface.Canvas;
             container = new ElementContainer();
-            string relativePath = @"Usecase afbeelding toevoegen/TestImages/PDForge.png";
-            filePath = Path.Combine(TestContext.CurrentContext.TestDirectory, relativePath);
+            filePath = Path.Combine(TestContext.CurrentContext.TestDirectory, "Usecase afbeelding toevoegen", "TestImages", "PDForge.png");
+
         }
 
         [Test]
