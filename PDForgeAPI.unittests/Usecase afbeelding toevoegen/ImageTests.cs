@@ -1,28 +1,25 @@
+using System.Reflection;
 using NUnit.Framework;
 using PDForgeAPI.Document.Exceptions.Image;
+using PDForgeAPI.Document.Pages.Components.Interfaces;
 using PDForgeAPI.Document.Pages.Elements;
 using PDForgeAPI.Utility;
+using SkiaSharp;
 
 namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
 {
     [TestFixture]
     public class ImageTests
     {
-        /* Most unit tests don't work because of issue with filepath
-         * This is a known issue and will be fixed in sprint 3
-         */
-
-
-        /*
         private SKCanvas realCanvas;
         private ElementContainer container;
         private string filePath;
-        */
+        
 
         [SetUp]
         public void SetUp()
         {
-            /*
+            
             var info = new SKImageInfo(524, 524);
             var surface = SKSurface.Create(info);
             realCanvas = surface.Canvas;
@@ -36,9 +33,9 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             var directoryOffimageFolder = directory.Replace(@"\bin\Debug\net7.0", string.Empty);
 
             directoryOffimageFolder += ("\\Usecase afbeelding toevoegen\\images\\PDForge.png");
-            filePath = directoryOffimageFolder.Replace(@"\", "/"); // important to look at the differences between windows and mac for this
+            filePath = directoryOffimageFolder.Replace(@"\", "/");
             filePath = '/' + filePath;
-            */
+            
         }
 
         [Test]
@@ -70,9 +67,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             Assert.Throws<ReadStreamErrorException>(() => ImageLoader.LoadFromStream(unreadableStream));
         }
 
-        /*
-         * See topcomment for reason why this is commented out
-         * 
+       
 
         [Test]
         [Author("Frej Keyser")]
@@ -276,7 +271,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             // Assert
             Assert.AreEqual(customDpi, image.dpi);
         }
-        */
+       
 
     }
 }

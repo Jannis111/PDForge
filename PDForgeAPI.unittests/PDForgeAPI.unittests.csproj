@@ -33,4 +33,11 @@
     <ProjectReference Include="..\PDForgeAPI\PDForgeAPI.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Remove="Usecase afbeelding toevoegen\images\PDForge.pngexe" />
+    <Content Include="Usecase afbeelding toevoegen\images\PDForge.pngexe">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
 </Project>
