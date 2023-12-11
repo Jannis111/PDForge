@@ -1,19 +1,28 @@
 ﻿using FluentAssertions;
 using NUnit.Framework;
 using PDForgeAPI.Document;
+using PDForgeAPI.Document.Exceptions.Image;
 using PDForgeAPI.Utility;
 using SkiaSharp;
+using System.Reflection;
 
 namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
 {
     public class GenereerPDFMetAchtergrond
     {
         PDF document;
+        string filePath;
+        string wrongFileFilePath;
 
         [SetUp]
         public void setup()
         {
             document = new PDF();
+
+            var directory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().CodeBase).Replace(@"file:\", string.Empty);
+            var directoryOffimageFolder = directory.Replace(@"\bin\Debug\net7.0", string.Empty);
+            filePath = Path.Combine(directoryOffimageFolder, "Usecase Genereer PDF met Achtergrond\\images\\Bill.jpeg");
+            wrongFileFilePath = Path.Combine(directoryOffimageFolder, "Usecase Genereer PDF met Achtergrond\\images\\test.docx");
         }
 
 
@@ -58,43 +67,45 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
 
         }
 
-        /*
+
         [Test]
         [Author("Jannis")]
         [Description("Usecase stap 4: De ontwikkelaar kiest een afbeelding als achtergrond.")]
         public void WhenSetBackgroundImageCalled_ThenCreateBackground()
         {
             //Act
-            var result = document.SetBackgroundImage(imageStream);
+            var result = document.SetBackgroundImage(filePath);
 
             //Assert
             Assert.IsNotNull(document.backgroundBuilder);
 
         }
-        
+
 
         [Test]
         [Author("Jannis")]
         [Description("Usecase stap 5: De ontwikkelaar kiest een afbeelding die geldig is.")]
-        public void WhenSetBackgroundImageCalled_ThenChangeVariableImage() {
+        public void WhenSetBackgroundImageCalled_ThenChangeVariableImage()
+        {
             // arrange
-           
-            document.SetBackgroundImage(imageStream);
+
+            document.SetBackgroundImage(filePath);
 
             //Act
 
             //Assert
             Assert.IsNotNull(document.backgroundBuilder.image);
-          
+
 
         }
 
         [Test]
         [Author("Jannis")]
         [Description("Alternatief scenario usecase stap 6: De ontwikkelaar geeft een foute path mee.")]
-        public void WhenSetBackgroundImageWrongPath_ThenThrowException() {
+        public void WhenSetBackgroundImageWrongPath_ThenThrowException()
+        {
             //Assert
-            Assert.Throws<ArgumentException>(() => document.SetBackgroundImage("wrongPath"));
+            Assert.Throws<FileNotFoundException>(() => document.SetBackgroundImage("wrongPath"));
             //Act
 
 
@@ -114,7 +125,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
 
 
         }
-        */
+
         /*
         [Test]
         public void InterGrationTestBackgroundColor() {
