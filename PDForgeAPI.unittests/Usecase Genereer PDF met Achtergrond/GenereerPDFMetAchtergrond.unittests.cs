@@ -20,10 +20,10 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
             document = new PDF();
             var directory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location).Replace(@"file:/", string.Empty);
             var directoryOffimageFolder = directory.Replace(@"/bin/Debug/net7.0", string.Empty);
-            filePath = Path.Combine(directoryOffimageFolder, "Usecase Genereer PDF met Achtergrond//images//Bill.jpeg");
-            wrongFileFilePath = Path.Combine(directoryOffimageFolder, "Usecase Genereer PDF met Achtergrond//images//test.docx");
+            filePath = Path.Combine(directoryOffimageFolder, "Usecase Genereer PDF met Achtergrond/images/Bill.jpeg");
+            wrongFileFilePath = Path.Combine(directoryOffimageFolder, "Usecase Genereer PDF met Achtergrond/images/test.docx");
         }
-
+        //C:\Users\jan22\OneDrive\Bureaublad\Han\2e jaar\2e periode\OOSE-project\covadis---pdforge\PDForgeAPI.unittests\Usecase Genereer PDF met Achtergrond\images\Bill.jpeg
 
         [Test]
         [Author("Jannis")]
