@@ -5,12 +5,12 @@
     <RestoreTool Condition=" '$(RestoreTool)' == '' ">NuGet</RestoreTool>
     <ProjectAssetsFile Condition=" '$(ProjectAssetsFile)' == '' ">$(MSBuildThisFileDirectory)project.assets.json</ProjectAssetsFile>
     <NuGetPackageRoot Condition=" '$(NuGetPackageRoot)' == '' ">$(UserProfile)\.nuget\packages\</NuGetPackageRoot>
-    <NuGetPackageFolders Condition=" '$(NuGetPackageFolders)' == '' ">C:\Users\jan22\.nuget\packages\</NuGetPackageFolders>
+    <NuGetPackageFolders Condition=" '$(NuGetPackageFolders)' == '' ">C:\Users\zeyne\.nuget\packages\</NuGetPackageFolders>
     <NuGetProjectStyle Condition=" '$(NuGetProjectStyle)' == '' ">PackageReference</NuGetProjectStyle>
-    <NuGetToolVersion Condition=" '$(NuGetToolVersion)' == '' ">6.7.0</NuGetToolVersion>
+    <NuGetToolVersion Condition=" '$(NuGetToolVersion)' == '' ">6.8.0</NuGetToolVersion>
   </PropertyGroup>
   <ItemGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
-    <SourceRoot Include="C:\Users\jan22\.nuget\packages\" />
+    <SourceRoot Include="C:\Users\zeyne\.nuget\packages\" />
   </ItemGroup>
   <ImportGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
     <Import Project="$(NuGetPackageRoot)reportgenerator\4.2.5\build\netstandard2.0\ReportGenerator.props" Condition="Exists('$(NuGetPackageRoot)reportgenerator\4.2.5\build\netstandard2.0\ReportGenerator.props')" />
@@ -22,7 +22,7 @@
     <Import Project="$(NuGetPackageRoot)altcover\4.0.644\build\netstandard2.0\AltCover.props" Condition="Exists('$(NuGetPackageRoot)altcover\4.0.644\build\netstandard2.0\AltCover.props')" />
   </ImportGroup>
   <PropertyGroup Condition=" '$(ExcludeRestorePackageImports)' != 'true' ">
-    <PkgReportGenerator Condition=" '$(PkgReportGenerator)' == '' ">C:\Users\jan22\.nuget\packages\reportgenerator\4.2.5</PkgReportGenerator>
-    <Pkgaltcover Condition=" '$(Pkgaltcover)' == '' ">C:\Users\jan22\.nuget\packages\altcover\4.0.644</Pkgaltcover>
+    <PkgReportGenerator Condition=" '$(PkgReportGenerator)' == '' ">C:\Users\zeyne\.nuget\packages\reportgenerator\4.2.5</PkgReportGenerator>
+    <Pkgaltcover Condition=" '$(Pkgaltcover)' == '' ">C:\Users\zeyne\.nuget\packages\altcover\4.0.644</Pkgaltcover>
   </PropertyGroup>
 </Project>
