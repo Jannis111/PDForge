@@ -19,23 +19,12 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         [SetUp]
         public void SetUp()
         {
-            
             var info = new SKImageInfo(524, 524);
             var surface = SKSurface.Create(info);
             realCanvas = surface.Canvas;
             container = new ElementContainer();
-
-            var directory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().CodeBase);
-            directory = directory.Replace("/", @"\");
-
-            directory = directory.Replace(@"file:\", string.Empty);
-
-            var directoryOffimageFolder = directory.Replace(@"\bin\Debug\net7.0", string.Empty);
-
-            directoryOffimageFolder += ("\\Usecase afbeelding toevoegen\\images\\PDForge.png");
-            filePath = directoryOffimageFolder.Replace(@"\", "/");
-            filePath = '/' + filePath;
-            
+            string relativePath = @"Usecase afbeelding toevoegen/TestImages/PDForge.png";
+            filePath = Path.Combine(TestContext.CurrentContext.TestDirectory, relativePath);
         }
 
         [Test]
@@ -76,7 +65,6 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         public void WhenAddImageElement_ThenShouldBeStoredInContainer()
         {
             // Arrange
-
             var image = new Image(filePath);
             var expectedElementCount = 1;
 
