@@ -29,7 +29,8 @@ namespace PDForgeAPI.Document.Pages.Components
                 // Create a paint object with the desired opacity
                 SKPaint paint = new SKPaint
                 {
-                    Color = new SKColor(255, 255, 255, (byte)(opacity * 255)), // Adjust alpha channel based on given opacity
+                    // The background color is based on the existing background color
+                    Color = new SKColor(this.color.Red, this.color.Blue, this.color.Green, (byte)(opacity * 255)), // Adjust alpha channel based on given opacity
                     FilterQuality = SKFilterQuality.High, // The higher the quality, the slower the rendering
                 };
 
