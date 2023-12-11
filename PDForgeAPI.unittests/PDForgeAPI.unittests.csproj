@@ -16,12 +16,12 @@
   </PropertyGroup>
 
   <ItemGroup>
-	<PackageReference Include="altcover" Version="4.0.644"  />
+	<PackageReference Include="altcover" Version="4.0.644" />
     <PackageReference Include="coverlet.collector" Version="6.0.0">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-	<PackageReference Include="ReportGenerator" Version="4.2.5"  />
+	<PackageReference Include="ReportGenerator" Version="4.2.5" />
     <PackageReference Include="FluentAssertions" Version="6.12.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
     <PackageReference Include="NSubstitute" Version="5.1.0" />
@@ -35,7 +35,23 @@
 
   <ItemGroup>
     <None Remove="Usecase afbeelding toevoegen\images\PDForge.pngexe" />
+    <None Remove="Usecase Genereer PDF met Achtergrond\images\Bill.jpeg" />
+    <None Remove="Usecase Genereer PDF met Achtergrond\images\Geselecteerde foto.jpg" />
+    <None Remove="Usecase Genereer PDF met Achtergrond\images\kladbord lambda statement.jpg" />
+    <None Remove="Usecase Genereer PDF met Achtergrond\images\test.docx" />
     <Content Include="Usecase afbeelding toevoegen\images\PDForge.pngexe">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Usecase Genereer PDF met Achtergrond\images\Bill.jpeg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Usecase Genereer PDF met Achtergrond\images\Geselecteerde foto.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Usecase Genereer PDF met Achtergrond\images\kladbord lambda statement.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Usecase Genereer PDF met Achtergrond\images\test.docx">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
