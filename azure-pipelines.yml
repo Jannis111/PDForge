@@ -6,6 +6,7 @@
 trigger:
 - development
 - master
+- development
 
 pool:
   vmImage: 'windows-latest'
@@ -23,18 +24,23 @@ steps:
     restoreSolution: '$(solution)'
 
 - task: VSBuild@1
+- task: DotNetCoreCLI@2
   inputs:
     solution: '$(solution)'
     platform: '$(buildPlatform)'
     configuration: '$(buildConfiguration)'
+    command: 'build'
+    projects: '**/*.csproj'
 
 - task: DotNetCoreCLI@2
   displayName: 'Unittests'
   inputs:
     command: 'test'
     projects: '**/PDForgeAPI.unittests.csproj'
+    projects: '**/*.unittests.csproj'
     arguments: '--configuration $(BuildConfiguration) --collect "XPlat Code Coverage"'
 
+    
 - task: reportgenerator@5
   displayName: 'Merge code coverage reports'
   inputs:
