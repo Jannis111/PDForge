@@ -9,16 +9,44 @@ namespace PDForgeAPI.Document.Pages.Components
 
         public SKImage? image { get; set; }
 
+        public void SetBackgroundColor(string hexCodeColor)
+        {
+            this.color = Colors.ToSKColor(hexCodeColor);
+
+        }
+
         public void SetBackgroundImage(SKImage image)
         {
             this.image = image;
         }
 
-
-        public void SetBackgroundColor(string hexCodeColor)
+        public void SetBackgroundImage(SKImage image, float opacity)
         {
-            this.color = Colors.ToSKColor(hexCodeColor);
+            // Create an SKBitmap to draw the image with the desired opacity
+            SKBitmap bitmap = new SKBitmap(image.Width, image.Height);
+            using (SKCanvas canvas = new SKCanvas(bitmap))
+            {
+                // Create a paint object with the desired opacity
+                SKPaint paint = new SKPaint
+                {
+                    Color = new SKColor(255, 255, 255, (byte)(opacity * 255)), // Adjust alpha channel based on given opacity
+                    FilterQuality = SKFilterQuality.High, // The higher the quality, the slower the rendering
+                };
 
+                // Draw the given image onto the bitmap with the specified paint
+                canvas.DrawImage(image, new SKRect(0, 0, image.Width, image.Height), paint);
+
+                // Clean up
+                paint.Dispose();
+            }
+
+            // Convert the SKBitmap to SKImage to save it in this class
+            SKImage resultImage = SKImage.FromBitmap(bitmap);
+
+            // Clean up
+            bitmap.Dispose();
+
+            this.image = resultImage;
         }
     }
 }

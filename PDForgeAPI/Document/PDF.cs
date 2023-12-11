@@ -194,12 +194,35 @@ namespace PDForgeAPI.Document
             return this;
         }
 
+        public IPDFBuilderBase SetBackgroundImage(string imagePath, float opacity)
+        {
+            this.backgroundBuilder = new Background();
+            backgroundBuilder.SetBackgroundImage(ImageLoader.LoadImageFromFilePath(imagePath), opacity);
+
+            return this;
+        }
+
+        public IPDFBuilderBase SetBackgroundImage(Stream imageStream, float opacity)
+        {
+            this.backgroundBuilder = new Background();
+            backgroundBuilder.SetBackgroundImage(ImageLoader.LoadFromStream(imageStream), opacity);
+
+            return this;
+        }
+
+        public IPDFBuilderBase SetBackgroundImage(byte[] imageByteArray, float opacity)
+        {
+            this.backgroundBuilder = new Background();
+            backgroundBuilder.SetBackgroundImage(ImageLoader.LoadFromByteArray(imageByteArray), opacity);
+
+            return this;
+        }
+
         public IPDFBuilderBase SetBackgroundColor(string hexCodeColor)
         {
             this.backgroundBuilder = new Background();
             backgroundBuilder.SetBackgroundColor(hexCodeColor);
             return this;
         }
-
     }
 }
