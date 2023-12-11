@@ -38,6 +38,10 @@
     <Content Include="Usecase afbeelding toevoegen\images\PDForge.pngexe">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
+    <None Remove="Usecase afbeelding toevoegen\images\PDForge.png" />
+    <Content Include="Usecase afbeelding toevoegen\images\PDForge.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
 </Project>
