@@ -194,7 +194,7 @@ namespace PDForgeAPI.Document
             return this;
         }
 
-        public IPDFBuilderBase SetBackgroundImage(string imagePath, float opacity)
+        public IPDFBuilderBase SetBackgroundImage(string imagePath, double opacity)
         {
             this.backgroundBuilder = new Background();
             backgroundBuilder.SetBackgroundImage(ImageLoader.LoadImageFromFilePath(imagePath), opacity);
@@ -202,7 +202,7 @@ namespace PDForgeAPI.Document
             return this;
         }
 
-        public IPDFBuilderBase SetBackgroundImage(Stream imageStream, float opacity)
+        public IPDFBuilderBase SetBackgroundImage(Stream imageStream, double opacity)
         {
             this.backgroundBuilder = new Background();
             backgroundBuilder.SetBackgroundImage(ImageLoader.LoadFromStream(imageStream), opacity);
@@ -210,7 +210,7 @@ namespace PDForgeAPI.Document
             return this;
         }
 
-        public IPDFBuilderBase SetBackgroundImage(byte[] imageByteArray, float opacity)
+        public IPDFBuilderBase SetBackgroundImage(byte[] imageByteArray, double opacity)
         {
             this.backgroundBuilder = new Background();
             backgroundBuilder.SetBackgroundImage(ImageLoader.LoadFromByteArray(imageByteArray), opacity);

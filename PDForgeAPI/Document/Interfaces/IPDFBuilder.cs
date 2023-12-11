@@ -28,11 +28,11 @@ namespace PDForgeAPI.Document.Interfaces
 
         new IPDFBuilderBase SetBackgroundImage(Byte[] imageByteArray);
 
-        new IPDFBuilderBase SetBackgroundImage(string imagePath, float opacity);
+        new IPDFBuilderBase SetBackgroundImage(string imagePath, double opacity);
 
-        new IPDFBuilderBase SetBackgroundImage(Stream imageStream, float opacity);
+        new IPDFBuilderBase SetBackgroundImage(Stream imageStream, double opacity);
 
-        new IPDFBuilderBase SetBackgroundImage(Byte[] imageByteArray, float opacity);
+        new IPDFBuilderBase SetBackgroundImage(Byte[] imageByteArray, double opacity);
 
         new IPDFBuilderBase SetBackgroundColor(string hexCodeColor);
     }

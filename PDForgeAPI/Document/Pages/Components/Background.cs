@@ -20,7 +20,7 @@ namespace PDForgeAPI.Document.Pages.Components
             this.image = image;
         }
 
-        public void SetBackgroundImage(SKImage image, float opacity)
+        public void SetBackgroundImage(SKImage image, double opacity)
         {
             // Create an SKBitmap to draw the image with the desired opacity
             SKBitmap bitmap = new SKBitmap(image.Width, image.Height);
