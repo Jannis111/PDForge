@@ -6,7 +6,7 @@ namespace PDForgeAPI.Document.Interfaces
 
     public interface IPDFBuilder : IPDFBuilderBase
     {
-        new IPDFBuilderBase SetDocumentName(string name);
+        IPDFBuilderBase SetDocumentName(string name);
 
         new IPDFBuilderBase AddPage(Action<IPageBuilder> action);
 
