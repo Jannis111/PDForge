@@ -36,7 +36,7 @@ public class ImageLoader
             return SKImage.FromEncodedData(stream);
         }
     }
-    
+
     public static SKImage LoadFromStream(Stream stream)
     {
         if (stream == null)
@@ -65,7 +65,7 @@ public class ImageLoader
             throw new ReadStreamErrorException("An error occurred while reading from the stream.", ex);
         }
     }
-    
+
     public static SKImage LoadFromByteArray(byte[] imageData)
     {
         if (imageData == null || imageData.Length == 0)
@@ -75,19 +75,19 @@ public class ImageLoader
 
         try
         {
-                var image = SKImage.FromEncodedData(imageData);
-                if (image == null)
-                {
-                    throw new InvalidOperationException("Failed to create image from provided data. Data may be in an unsupported format or corrupted.");
-                }
+            var image = SKImage.FromEncodedData(imageData);
+            if (image == null)
+            {
+                throw new InvalidOperationException("Failed to create image from provided data. Data may be in an unsupported format or corrupted.");
+            }
 
-                return image;
-            
+            return image;
+
         }
         catch (Exception ex)
         {
             throw new InvalidOperationException("An error occurred while loading the image.", ex);
         }
-    
+
     }
 }
