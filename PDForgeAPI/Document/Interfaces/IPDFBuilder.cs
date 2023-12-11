@@ -4,19 +4,13 @@ using PDForgeAPI.Document.Pages.Components.Interfaces;
 namespace PDForgeAPI.Document.Interfaces
 {
 
-    public interface IPDFBuilder : IPDFBuilderReduced
+    public interface IPDFBuilder : IPDFBuilderBase
     {
         new IPDFBuilderBase SetDocumentName(string name);
-
-        IPDFBuilderBase SaveToStream(Stream stream);
-
-        IPDFBuilderReduced SaveToFilePath(string path);
 
         new IPDFBuilderBase AddPage(Action<IPageBuilder> action);
 
         new IPDFBuilderBase SetDimensions(float width, float height, Unit unit);
-
-        new void GeneratePDF();
 
         new IPDFBuilderBase SetMargins(float margin, Unit unit);
 
