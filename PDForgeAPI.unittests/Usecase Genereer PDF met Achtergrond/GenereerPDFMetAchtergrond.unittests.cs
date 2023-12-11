@@ -18,7 +18,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
         public void setup()
         {
             document = new PDF();
-            var directory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().CodeBase).Replace(@"file:\", string.Empty);
+            var directory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location).Replace(@"file:/", string.Empty);
             var directoryOffimageFolder = directory.Replace(@"/bin/Debug/net7.0", string.Empty);
             filePath = Path.Combine(directoryOffimageFolder, "Usecase Genereer PDF met Achtergrond//images//Bill.jpeg");
             wrongFileFilePath = Path.Combine(directoryOffimageFolder, "Usecase Genereer PDF met Achtergrond//images//test.docx");
