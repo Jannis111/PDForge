@@ -39,7 +39,7 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
             PDForge
                 .Create()
                 .AddPage((page) => { })
-                .GeneratePDF()
+                .SaveAsStream()
             );
         }
 
@@ -106,7 +106,6 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
                             headerActions
                             .SetMargins(1000000000000, Unit.INCH))
                         .AddPage((page) => { })
-                        .GeneratePDF()
                         );
 
         }
@@ -147,11 +146,7 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
                             })
                             )
 
-                .AddPage((page) =>
-                {
-                })
-                .GeneratePDF();
-
+                .AddPage((page) => { });
             });
         }
 
@@ -193,8 +188,7 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
                                 .SetAlignment(Alignment.Center);
                             });
                         });
-                    })
-                    .GeneratePDF();
+                    });
             });
         }
     }
