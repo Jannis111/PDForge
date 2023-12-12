@@ -260,8 +260,6 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             Assert.AreEqual(customDpi, image.dpi);
         }
         
-        // Unit tests added later for line coverage
-        
         [Test]
         public void Constructor_WithSKImage_ShouldSetSkImageAndCheckResolution()
         {
@@ -295,7 +293,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         }
         
         [Test]
-        public void Constructor_WithHighResolutionImage_ShouldThrowException()
+        public void WhenConstructorCalledWithHighResolutionImage_ShouldThrowException()
         {
             
             // Arrange
@@ -310,7 +308,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         }
         
         [Test]
-        public void GetLastY_ShouldReturnCorrectValue()
+        public void WhenGetLastY_ShouldReturnCorrectValue()
         {
             // Arrange
             var image = new Image(filePath);
@@ -324,7 +322,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         }
 
         [Test]
-        public void CalculateHeight_GivenWidth_ShouldReturnCorrectHeight()
+        public void WhenCalculateHeight_GivenWidth_ShouldReturnCorrectHeight()
         {
             // Arrange
             var image = new Image(filePath); 
@@ -341,8 +339,8 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         [Test]
         [TestCase(Alignment.Center)]
         [TestCase(Alignment.Right)]
-        [TestCase(Alignment.Left)] // Assuming Left is a valid enum value
-        public void Draw_WithAlignment_ShouldPositionImageCorrectly(Alignment alignment)
+        [TestCase(Alignment.Left)]
+        public void WhenSetAlignment_ShouldSetAlignment(Alignment alignment)
         {
             // Arrange
             var image = new Image(filePath);
@@ -353,7 +351,40 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             // Assert
            Assert.AreEqual(alignment, image.alignment);
         }
+        [Test]
 
+        public void WhenNullSkImage_ShouldThrowFileNotFoundException()
+        {
+            // Arrange
+            var image = new Image(filePath);
+            SetSkImageToNull(image);
+           
+
+            // Act & Assert
+            var ex = Assert.Throws<System.Exception>(() => image.Draw(realCanvas, 0, 10));
+            Assert.IsInstanceOf<FileNotFoundException>(ex.InnerException);
+        }
+
+        private void SetSkImageToNull(Image image)
+        {
+            var skImageField = typeof(Image).GetField("skImage", BindingFlags.NonPublic | BindingFlags.Instance);
+            skImageField.SetValue(image, null);
+        }
+        
+        [Test]
+        public void WhenImageExceedsCanvasBounds_ShouldThrowImageExceedsDocumentBoundsException()
+        {
+            // Arrange
+            var largeWidth = 5001;
+            var largeHeight = 5001;
+            var image = new Image(filePath); 
+            image.SetDpi(96); 
+            image.SetAbsoluteDimensions(0, 0, largeWidth, largeHeight);
+
+            // Act & Assert
+            var ex = Assert.Throws<System.Exception>(() => image.Draw(realCanvas, 0, 10));
+            Assert.IsInstanceOf<ImageExceedsDocumentBoundsException>(ex.InnerException);
+        }
 
     }
 }
