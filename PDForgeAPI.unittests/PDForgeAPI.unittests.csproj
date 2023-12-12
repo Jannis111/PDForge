@@ -33,4 +33,19 @@
     <ProjectReference Include="..\PDForgeAPI\PDForgeAPI.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Remove="Usecase afbeelding toevoegen\images\PDForge.pngexe" />
+    <Content Include="Usecase afbeelding toevoegen\images\PDForge.pngexe">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Remove="UseCase Genereer PDF met Header\TestImages\covadis.png" />
+    <Content Include="UseCase Genereer PDF met Header\TestImages\covadis.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="UseCase Genereer PDF met Header\TestImages\" />
+  </ItemGroup>
+
 </Project>

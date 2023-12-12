@@ -114,12 +114,69 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
 
         [Test]
         [Author("Can")]
-        //[Description("Unittest: 3. De ontwikkelaar geeft aan een image toe te willen voegen aan de header.")]
+        [Description("Unittest: 3. De ontwikkelaar geeft aan een image toe te willen voegen aan de header.")]
         public void WhenAddImageIsCalled_ThenReturnHeaderWithImage()
         {
-            /* in afwachting van de implementatie van de image*/
-
-
+            //Arrange
+            String filePath = Path.Combine(TestContext.CurrentContext.TestDirectory, "UseCase Genereer PDF met Header", "TestImages", "covadis.png");
+            
+            //Act Assert
+            Assert.DoesNotThrow(() =>
+              {
+                  PDForge.Create()
+                      .SetDocumentName("Header-test-image")
+ 
+                      //.SetBackgroundImage(@"C:\Users\zeyne\Downloads\pdf.webp")
+                      .SetMargins(1.5f, Unit.CM)
+ 
+                      .AddPage(page =>
+                          {
+                              page.AddHeader(header =>
+                              {
+                                  header
+                                      .SetMargins(0.5f, Unit.CM)
+                                      .AddTable(table =>
+                                      {
+                                          table
+                                              .SetTableLineColor(Colors.Transparent)
+                                              .Row(row =>
+                                              {
+                                                  row.Column(column =>
+                                                      {
+                                                          column.SetMaxWidth(3, Unit.INCH)
+                                                              .SetBackgroundColor(Colors.Grey.Lighten3)
+                                                              .AddText("Header test", text =>
+                                                              {
+                                                                  text.SetFont("Arial")
+                                                                      .SetAlignment(Alignment.Center)
+                                                                      .SetTextSize(10)
+                                                                      .SetBold();
+                                                              })
+                                                              .AddText(
+                                                                  "This is a test for the header of the document.",
+                                                                  text =>
+                                                                  {
+                                                                      text.SetFont("Arial")
+                                                                          .SetAlignment(Alignment.Center)
+                                                                          .SetTextSize(6)
+                                                                          .SetBold();
+                                                                  });
+                                                      })
+                                                      .Column(column =>
+                                                      {
+                                                          column.SetBackgroundColor(Colors.Grey.Lighten1)
+                                                              .AddImage(filePath,
+                                                                  image =>
+                                                                  {
+                                                                  });
+                                                      });
+                                              });
+                                      });
+                              });
+                          })
+                      .GeneratePDF();
+              }
+              );
         }
 
 
