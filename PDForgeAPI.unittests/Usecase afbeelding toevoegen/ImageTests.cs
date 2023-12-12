@@ -279,7 +279,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         [Test]
         [Author("Frej Keyser")]
         [Description("Check of het zetten van de positie van Image daadwerkelijk de positie zet")]
-        public void SetPosition_WhenPositionSet_ShouldUpdatePositions()
+        public void WhenPositionSet_ShouldUpdatePositions()
         {
             // Arrange
             int xPos = 20;
