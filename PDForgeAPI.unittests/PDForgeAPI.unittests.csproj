@@ -34,14 +34,10 @@
   </ItemGroup>
 
   <ItemGroup>
-    <None Remove="Usecase afbeelding toevoegen\images\PDForge.pngexe" />
     <None Remove="Usecase Genereer PDF met Achtergrond\images\Bill.jpeg" />
     <None Remove="Usecase Genereer PDF met Achtergrond\images\Geselecteerde foto.jpg" />
     <None Remove="Usecase Genereer PDF met Achtergrond\images\kladbord lambda statement.jpg" />
     <None Remove="Usecase Genereer PDF met Achtergrond\images\test.docx" />
-    <Content Include="Usecase afbeelding toevoegen\images\PDForge.pngexe">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </Content>
     <Content Include="Usecase Genereer PDF met Achtergrond\images\Bill.jpeg">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
