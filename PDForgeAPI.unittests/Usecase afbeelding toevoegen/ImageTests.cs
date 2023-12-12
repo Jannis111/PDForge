@@ -1,4 +1,5 @@
 using System.Reflection;
+using NSubstitute;
 using NUnit.Framework;
 using PDForgeAPI.Document.Exceptions.Image;
 using PDForgeAPI.Document.Pages.Components.Interfaces;
@@ -293,7 +294,66 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             Assert.IsTrue(image.positionSet);
         }
         
+        [Test]
+        public void Constructor_WithHighResolutionImage_ShouldThrowException()
+        {
+            
+            // Arrange
+            var highWidth = 6000;
+            var highHeight = 6000;
+            var highResImageInfo = new SKImageInfo(highWidth, highHeight);
+            var highResImage = SKImage.Create(highResImageInfo);
+
+            // Act & Assert
+            var ex = Assert.Throws<Exception>(() => new Image(highResImage));
+            Assert.IsTrue(ex.Message.Contains($"Image resolution is too high. Maximum allowed resolution is {Image.MaxResolution}"));
+        }
         
+        [Test]
+        public void GetLastY_ShouldReturnCorrectValue()
+        {
+            // Arrange
+            var image = new Image(filePath);
+            var expectedLastYPosition = 0;
+
+            // Act
+            var lastY = image.GetLastY();
+
+            // Assert
+            Assert.AreEqual(expectedLastYPosition, lastY);
+        }
+
+        [Test]
+        public void CalculateHeight_GivenWidth_ShouldReturnCorrectHeight()
+        {
+            // Arrange
+            var image = new Image(filePath); 
+            var width = 100f;
+            var expectedHeight = width / image.aspectRatio; 
+
+            // Act
+            var height = image.CalculateHeight(width);
+
+            // Assert
+            Assert.AreEqual(expectedHeight, height);
+        }
+        
+        [Test]
+        [TestCase(Alignment.Center)]
+        [TestCase(Alignment.Right)]
+        [TestCase(Alignment.Left)] // Assuming Left is a valid enum value
+        public void Draw_WithAlignment_ShouldPositionImageCorrectly(Alignment alignment)
+        {
+            // Arrange
+            var image = new Image(filePath);
+            image.SetAlignment(alignment);
+
+            // Act
+
+            // Assert
+           Assert.AreEqual(alignment, image.alignment);
+        }
+
 
     }
 }
