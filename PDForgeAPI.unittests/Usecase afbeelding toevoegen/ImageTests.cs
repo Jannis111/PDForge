@@ -261,7 +261,9 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         }
         
         [Test]
-        public void Constructor_WithSKImage_ShouldSetSkImageAndCheckResolution()
+        [Author("Frej Keyser")]
+        [Description("Check of het aanroepen van de constructor van Image met een SKImage als parameter de skImage property in Image zet")]
+        public void WhenConstructor_WithSKImage_ShouldSetSkImage()
         {
             // Arrange
             var skImage = SKImage.FromEncodedData(filePath);
@@ -275,6 +277,8 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         }
         
         [Test]
+        [Author("Frej Keyser")]
+        [Description("Check of het zetten van de positie van Image daadwerkelijk de positie zet")]
         public void SetPosition_WhenPositionSet_ShouldUpdatePositions()
         {
             // Arrange
@@ -293,6 +297,8 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         }
         
         [Test]
+        [Author("Frej Keyser")]
+        [Description("Checkt wanneer een afbeelding een te grote resolutie heeft het zetten van de afbeelding in Image een exception gooit")]
         public void WhenConstructorCalledWithHighResolutionImage_ShouldThrowException()
         {
             
@@ -308,6 +314,8 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         }
         
         [Test]
+        [Author("Frej Keyser")]
+        [Description("Check of de methode de y-waarde daadwerkelijk teruggeeft")]
         public void WhenGetLastY_ShouldReturnCorrectValue()
         {
             // Arrange
@@ -322,6 +330,8 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         }
 
         [Test]
+        [Author("Frej Keyser")]
+        [Description("Check of de CalculateHeight methode de hoogte van de Image correct bepaalt met de aspect ratio")]
         public void WhenCalculateHeight_GivenWidth_ShouldReturnCorrectHeight()
         {
             // Arrange
@@ -337,6 +347,8 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         }
         
         [Test]
+        [Author("Frej Keyser")]
+        [Description("Check of het zetten van de alignment van Image daadwerkelijk de alignment zet")]
         [TestCase(Alignment.Center)]
         [TestCase(Alignment.Right)]
         [TestCase(Alignment.Left)]
@@ -351,10 +363,13 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             // Assert
            Assert.AreEqual(alignment, image.alignment);
         }
+        
         [Test]
-
+        [Author("Frej Keyser")]
+        [Description("Check of het zetten van het tekenen van een lege SKImage en zorgt voor een bepaalde exception")]
         public void WhenNullSkImage_ShouldThrowFileNotFoundException()
         {
+            
             // Arrange
             var image = new Image(filePath);
             SetSkImageToNull(image);
@@ -372,6 +387,8 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
         }
         
         [Test]
+        [Author("Frej Keyser")]
+        [Description("Check dat wanneer een afbeelding te groot is voor het document er een exception wordt gegooid")]
         public void WhenImageExceedsCanvasBounds_ShouldThrowImageExceedsDocumentBoundsException()
         {
             // Arrange
@@ -385,6 +402,22 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             var ex = Assert.Throws<System.Exception>(() => image.Draw(realCanvas, 0, 10));
             Assert.IsInstanceOf<ImageExceedsDocumentBoundsException>(ex.InnerException);
         }
+        
+        [Test]
+        [Author("Frej Keyser")]
+        [Description("Check wanneer een Image wordt getekend met een null SKImage er een exception wordt gegooid")]
+        public void Draw_WithNullSkImage_ShouldThrowFileNotFoundException()
+        {
+            // Arrange
+            var image = new Image(filePath);
+            SetSkImageToNull(image);
+
+            // Act & Assert
+            var ex = Assert.Throws<System.Exception>(() => image.Draw(realCanvas, new SKRect(20, 0, 40, 100)));
+            Assert.IsInstanceOf<FileNotFoundException>(ex.InnerException);
+        }
+
+
 
     }
 }
