@@ -218,7 +218,7 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
         [Description("Unittest: 6. Het systeem bouwt de header met de opgeslagen gewenste eisen.")]
         public void WhenRenderIsCalled_ThenReturnSKDocumentWithRenderedHeader()
         {
-
+            File.Delete(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "header_test.pdf"));
 
             Assert.DoesNotThrow(() =>
             {
