@@ -15,6 +15,7 @@ namespace PDForgeAPI.Document.Pages.Components
         }
 
 
+
         public void SetBackgroundColor(string hexCodeColor)
         {
             this.color = Colors.ToSKColor(hexCodeColor);
