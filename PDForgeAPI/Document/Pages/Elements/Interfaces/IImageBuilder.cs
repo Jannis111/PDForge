@@ -4,7 +4,6 @@ namespace PDForgeAPI.Document.Pages.Elements.Interfaces;
 
 public interface IImageBuilder
 {
-    IImageBuilder SetQuality(float imageQuality);
     IImageBuilder SetDpi(int dpi);
     IImageBuilder SetPosition(float x, float y);
     IImageBuilder SetAlignment(Alignment alignment);
