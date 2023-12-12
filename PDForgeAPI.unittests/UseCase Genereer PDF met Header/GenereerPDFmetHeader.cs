@@ -117,8 +117,11 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
         [Description("Unittest: 3. De ontwikkelaar geeft aan een image toe te willen voegen aan de header.")]
         public void WhenAddImageIsCalled_ThenReturnHeaderWithImage()
         {
+            //Arrange
+            String filePath = Path.Combine(TestContext.CurrentContext.TestDirectory, "UseCase Genereer PDF met Header", "TestImages", "covadis.png");
             
-          Assert.DoesNotThrow(() =>
+            //Act Assert
+            Assert.DoesNotThrow(() =>
               {
                   PDForge.Create()
                       .SetDocumentName("Header-test-image")
@@ -162,7 +165,7 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
                                                       .Column(column =>
                                                       {
                                                           column.SetBackgroundColor(Colors.Grey.Lighten1)
-                                                              .AddImage(@"C:\Users\zeyne\Downloads\covadis.png",
+                                                              .AddImage(filePath,
                                                                   image =>
                                                                   {
                                                                   });
