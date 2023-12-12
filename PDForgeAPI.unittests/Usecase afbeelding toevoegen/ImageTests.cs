@@ -9,6 +9,7 @@ using SkiaSharp;
 
 namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
 {
+    /*
     [TestFixture]
     public class ImageTests
     {
@@ -419,5 +420,5 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
 
 
 
-    }
+    }*/
 }

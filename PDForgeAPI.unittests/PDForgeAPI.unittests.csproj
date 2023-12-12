@@ -39,6 +39,14 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <None Remove="Usecase afbeelding toevoegen\images\PDForge.png" />
+    <None Remove="UseCase Genereer PDF met Header\TestImages\covadis.png" />
+    <Content Include="UseCase Genereer PDF met Header\TestImages\covadis.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="UseCase Genereer PDF met Header\TestImages\" />
   </ItemGroup>
 
   <ItemGroup>
