@@ -22,7 +22,7 @@ namespace PDForgeAPI.Document.Pages.Components
 
         public void SetBackgroundImage(SKImage image, double opacity)
         {
-            // Create an SKBitmap to draw the image with the desired opacity
+            // Create an SKBitmap to draw the image with the desired opacity with the background color as background
             SKBitmap bitmap = new SKBitmap(image.Width, image.Height);
             using (SKCanvas canvas = new SKCanvas(bitmap))
             {
@@ -30,21 +30,17 @@ namespace PDForgeAPI.Document.Pages.Components
                 SKPaint paint = new SKPaint
                 {
                     // The background color is based on the existing background color
-                    Color = new SKColor(this.color.Red, this.color.Blue, this.color.Green, (byte)(opacity * 255)), // Adjust alpha channel based on given opacity
-                    FilterQuality = SKFilterQuality.High, // The higher the quality, the slower the rendering
+                    Color = new SKColor(this.color.Red, this.color.Blue, this.color.Green, (byte)(opacity * 255)),
+                    FilterQuality = SKFilterQuality.High,
                 };
 
-                // Draw the given image onto the bitmap with the specified paint
                 canvas.DrawImage(image, new SKRect(0, 0, image.Width, image.Height), paint);
 
-                // Clean up
                 paint.Dispose();
             }
 
-            // Convert the SKBitmap to SKImage to save it in this class
             SKImage resultImage = SKImage.FromBitmap(bitmap);
 
-            // Clean up
             bitmap.Dispose();
 
             this.image = resultImage;
