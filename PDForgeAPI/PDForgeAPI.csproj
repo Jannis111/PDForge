@@ -34,6 +34,10 @@ Authors:
   </ItemGroup>
 
   <ItemGroup>
+    <None Remove="PDForge logo 1.png" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="SkiaSharp" Version="2.88.6" />
   </ItemGroup>
 
@@ -44,10 +48,7 @@ Authors:
   </ItemGroup>
 
   <ItemGroup>
-    <None Include="..\..\..\Downloads\PDForge logo 1.png">
-      <Pack>True</Pack>
-      <PackagePath>\</PackagePath>
-    </None>
+    <Content Include="PDForge logo 1.png" />
   </ItemGroup>
 	
 </Project>
