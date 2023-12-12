@@ -17,7 +17,7 @@ namespace PDForgeAPI.Document.Pages.Elements
         private float originalWidth;
         private float originalHeight;
         internal float aspectRatio;
-        public int dpi { get; set; } = 96;
+        internal int dpi { get; set; } = 96;
 
         public static int DefaultDpi = 96;
         internal readonly float defaultWidth = 300;
