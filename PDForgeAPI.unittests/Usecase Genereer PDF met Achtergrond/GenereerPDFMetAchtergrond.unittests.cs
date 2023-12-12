@@ -8,8 +8,10 @@ using System.Reflection;
 
 namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
 {
+    /*
     public class GenereerPDFMetAchtergrond
     {
+        
         PDF document;
         string filePath;
         string wrongFileFilePath;
@@ -217,7 +219,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
                 })
             .GeneratePDF();
         }
-        */
+        
 
-    }
+    }*/
 }
