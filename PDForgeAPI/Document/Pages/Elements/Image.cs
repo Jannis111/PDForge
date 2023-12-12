@@ -12,7 +12,6 @@ namespace PDForgeAPI.Document.Pages.Elements
 
         private SKImage skImage;
         private Alignment alignment;
-        private bool isInline;
         private bool positionSet = false;
         public float lastYPosition { get; private set; }
         private float originalWidth;
@@ -244,12 +243,6 @@ namespace PDForgeAPI.Document.Pages.Elements
         public IImageBuilder SetAlignment(Alignment alignment)
         {
             this.alignment = alignment;
-            return this;
-        }
-
-        public IImageBuilder SetInline()
-        {
-            isInline = true;
             return this;
         }
     }
