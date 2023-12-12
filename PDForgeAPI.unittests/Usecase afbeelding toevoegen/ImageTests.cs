@@ -24,7 +24,6 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             realCanvas = surface.Canvas;
             container = new ElementContainer();
             filePath = Path.Combine(TestContext.CurrentContext.TestDirectory, "Usecase afbeelding toevoegen", "TestImages", "PDForge.png");
-
         }
 
         [Test]
@@ -259,7 +258,42 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             // Assert
             Assert.AreEqual(customDpi, image.dpi);
         }
-       
+        
+        // Unit tests added later for line coverage
+        
+        [Test]
+        public void Constructor_WithSKImage_ShouldSetSkImageAndCheckResolution()
+        {
+            // Arrange
+            var skImage = SKImage.FromEncodedData(filePath);
+
+            // Act
+            var image = new Image(skImage);
+
+            // Assert
+            Assert.IsNotNull(image.skImage);
+            
+        }
+        
+        [Test]
+        public void SetPosition_WhenPositionSet_ShouldUpdatePositions()
+        {
+            // Arrange
+            int xPos = 20;
+            int yPos = 20;
+            var image = new Image(filePath);
+            image.SetPosition(xPos, yPos);
+
+            // Act
+            image.Draw(realCanvas, 10,10);
+
+            // Assert
+            Assert.AreEqual(xPos, image.dimensions.Left);
+            Assert.AreEqual(yPos, image.dimensions.Top);
+            Assert.IsTrue(image.positionSet);
+        }
+        
+        
 
     }
 }
