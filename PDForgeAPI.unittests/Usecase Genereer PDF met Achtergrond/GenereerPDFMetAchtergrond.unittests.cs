@@ -42,7 +42,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
 
         [Test]
         [Author("Jannis")]
-        [Description("Usecase stap 1: De ontwikkelaar besluit om de achtergrond kleur aan te passen.")]
+        [Description("Usecase stap 1: De ontwikkelaar geeft aan een background color aan te geven.")]
         public void WhenSetBackgroundColorCalled_ThenCreateBackground()
         {
            
@@ -98,14 +98,13 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
 
         [Test]
         [Author("Jannis")]
-        [Description("Usecase stap 5: De ontwikkelaar kiest een afbeelding die geldig is.")]
+        [Description("Usecase stap 5: De ontwikkelaar geeft een filepath mee die de image variabele verandert.")]
         public void WhenSetBackgroundImageCalled_ThenChangeVariableImage()
         {
             // arrange
 
             document.SetBackgroundImage(filePath);
 
-            //Act
 
             //Assert
             Assert.IsNotNull(document.backgroundBuilder.image);
@@ -124,6 +123,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
 
 
         }
+
         [Test]
         [Author("Jannis")]
         [Description("Alternatief scenario unittest 7: De ontwikkelaar verwijst met de path naar een bastand dat geen image is.")]
@@ -133,9 +133,9 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
             Stream emptyStream = new MemoryStream();
             emptyStream.Write(new byte[0]);
 
-            //Assert
+            //Assert Act
             Assert.Throws<ReadStreamErrorException>(() => document.SetBackgroundImage(emptyStream));
-            //Act
+            
 
 
         }
@@ -145,6 +145,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
         public void InterGrationTestBackgroundColor() {
             PDForge.Create()
                 .SetDocumentName("InterGrationTestBackgroundColor")
+              //.SetBackgroundImage(filePath)        
                 .SetBackgroundColor(Colors.Red.Medium)
                 .AddPage(page =>
                 {
@@ -159,78 +160,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
         }
 
         
-        [Test]
-        public void InterGrationTestBackgroundColorWrongHexCodeColor()
-        {
-            PDForge.Create()
-                .SetDocumentName("InterGrationTestBackgroundWrongHexCodeColor")
-                .SetBackgroundColor("wrongHexCode")
-                .AddPage(page =>
-                {
-                    page.AddBody(body =>
-                    {
-                        body.AddText("test", Text =>
-                        { });
-                    });
-
-                })
-            .GeneratePDF();
-        }
-        
-        [Test]
-        public void InterGrationTestBackgroundImage()
-        {
-
-            PDForge.Create()
-                .SetDocumentName("InterGrationTestBackgroundImage")
-                .SetBackgroundImage(filePath)
-                .AddPage(page =>
-                {
-                    page.AddBody(body =>
-                    {
-                        body.AddText("test", Text =>
-                        { });
-                    });
-
-                })
-            .GeneratePDF();
-        }
-        
-        [Test]
-        public void InterGrationTestBackgroundImageWrongPath()
-        {
-            PDForge.Create()
-                .SetDocumentName("InterGrationTestwrongPath")
-                .SetBackgroundImage("wrongPath")
-                .AddPage(page =>
-                {
-                    page.AddBody(body =>
-                    {
-                        body.AddText("test", Text =>
-                        { });
-                    });
-
-                })
-            .GeneratePDF();
-        }
-        
-        [Test]
-        public void InterGrationTestBackgroundImageWrongFile()
-        {
-            PDForge.Create()
-                .SetDocumentName("wrongFileFilePath")
-                .SetBackgroundImage(wrongFileFilePath)
-                .AddPage(page =>
-                {
-                    page.AddBody(body =>
-                    {
-                        body.AddText("test", Text =>
-                        { });
-                    });
-
-                })
-            .GeneratePDF();
-        }
+ 
         */
     }
 }
