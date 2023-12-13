@@ -118,16 +118,16 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
         {
             //Arrange
             String filePath = Path.Combine(TestContext.CurrentContext.TestDirectory, "UseCase Genereer PDF met Header", "TestImages", "covadis.png");
-            
+
             //Act Assert
             Assert.DoesNotThrow(() =>
               {
                   PDForge.Create()
                       .SetDocumentName("Header-test-image")
- 
+
                       //.SetBackgroundImage(@"C:\Users\zeyne\Downloads\pdf.webp")
                       .SetMargins(1.5f, Unit.CM)
- 
+
                       .AddPage(page =>
                           {
                               page.AddHeader(header =>
@@ -173,7 +173,7 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
                                       });
                               });
                           })
-                      .GeneratePDF();
+                      .SaveAsStream().Close();
               }
               );
         }

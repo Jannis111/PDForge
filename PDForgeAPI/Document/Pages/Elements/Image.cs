@@ -10,14 +10,14 @@ namespace PDForgeAPI.Document.Pages.Elements
     {
         public SKRect dimensions;
 
-        private SKImage skImage;
-        private Alignment alignment;
-        private bool isInline;
-        private bool positionSet = false;
+        internal SKImage skImage;
+        internal Alignment alignment;
+        internal bool isInline;
+        internal bool positionSet = false;
         public float lastYPosition { get; private set; }
-        private float originalWidth;
-        private float originalHeight;
-        private float aspectRatio;
+        internal float originalWidth;
+        internal float originalHeight;
+        internal float aspectRatio;
         public float quality { get; set; } = 100;
         public int dpi { get; set; } = 96;
 
@@ -25,7 +25,7 @@ namespace PDForgeAPI.Document.Pages.Elements
         public static int DefaultDpi = 96;
         internal readonly float defaultWidth = 300;
 
-        private const int MaxResolution = 5000 * 5000;
+        internal const int MaxResolution = 5000 * 5000;
 
         public Image(string filePath)
         {

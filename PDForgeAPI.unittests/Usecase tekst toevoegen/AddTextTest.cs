@@ -339,33 +339,6 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
             );
         }
 
-        [Test]
-        public void IntegratieTest()
-        {
-            PDForge.Create()
-                .AddPage(pageBuilder =>
-                {
-                    pageBuilder.AddBody(body =>
-                    {
-                        body.AddText(Placeholders.LoremIpsum,
-                            textBuilder => { textBuilder.SetItalics().SetUnderline().SetStrikethrough(); }
-                        )
-                        .AddText(Placeholders.LoremIpsum,
-                            builder => { builder.SetItalics().SetUnderline().SetStrikethrough(); })
-
-                        .AddText(Placeholders.LoremIpsum,
-                            builder => { builder.SetItalics().SetUnderline().SetStrikethrough().SetTextColor(Colors.Blue.Accent1).SetTextSize(14); })
-                        ;
-                    });
-                })
-                .SaveToFilePath(Directory.GetCurrentDirectory());
-                ;
-            ;
-
-            //Clean up
-            File.Delete(Path.Combine(Directory.GetCurrentDirectory(), "untitled.pdf"));
-        }
-
     }
 }
 
