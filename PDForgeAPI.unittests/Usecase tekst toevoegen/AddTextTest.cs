@@ -358,10 +358,12 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
                         ;
                     });
                 })
-                .GeneratePDF()
+                .SaveToFilePath(Directory.GetCurrentDirectory());
                 ;
             ;
 
+            //Clean up
+            File.Delete(Path.Combine(Directory.GetCurrentDirectory(), "untitled.pdf"));
         }
 
     }

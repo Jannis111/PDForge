@@ -20,15 +20,14 @@ namespace PDForgeAPI.Document
 
         internal float height = (float)11.7 * inchConvert;
 
-        internal string path = AppDomain.CurrentDomain.BaseDirectory;
-
         internal string name = "untitled";
 
         internal SKDocument document;
 
         internal float margin = 72;
 
-        internal Stream? stream;
+        internal Stream stream;
+
         internal object defaultHeaderConfig;
 
         internal Action<IHeaderBuilder> header;
@@ -38,32 +37,10 @@ namespace PDForgeAPI.Document
         {
             name = name.Replace(' ', '_');
 
-            if (Path.Exists(Path.Combine(path, name + ".pdf")))
-            {
-                throw new IOException($"File already exists for filepath: {Path.Combine(path, name + ".pdf")}");
-            }
-
             this.name = name;
 
             return this;
         }
-
-        public IPDFBuilderReduced SaveToFilePath(string path)
-        {
-            if (!Directory.Exists(path))
-            {
-                throw new DirectoryNotFoundException($"Directory not found:{path}");
-            }
-            this.path = path;
-            return this;
-        }
-
-        public IPDFBuilderBase SaveToStream(Stream stream)
-        {
-            this.stream = stream;
-            return this;
-        }
-
 
         public IPDFBuilderBase AddPage(Action<IPageBuilder> action)
         {
@@ -101,7 +78,7 @@ namespace PDForgeAPI.Document
             return this;
         }
 
-        public void GeneratePDF()
+        internal void CloseDocument()
         {
             if (nPages == 0)
             {
@@ -142,14 +119,9 @@ namespace PDForgeAPI.Document
                 Creation = DateTime.Now
             };
 
-            if (this.stream != null)
-            {
-                return SKDocument.CreatePdf(this.stream, metadata);
-            }
-            else
-            {
-                return SKDocument.CreatePdf(Path.Combine(path, this.name + ".pdf"), metadata);
-            }
+            this.stream = new MemoryStream();
+
+            return SKDocument.CreatePdf(this.stream, metadata);
         }
 
 
@@ -223,6 +195,53 @@ namespace PDForgeAPI.Document
             this.backgroundBuilder = new Background();
             backgroundBuilder.SetBackgroundColor(hexCodeColor);
             return this;
+        }
+
+        public void SaveToFilePath(string filePath)
+        {
+            filePath = Path.Combine(filePath, name + ".pdf");
+
+            if (Path.Exists(filePath))
+            {
+                throw new IOException($"File already exists for filepath: {filePath}");
+            }
+
+            CloseDocument();
+
+            using var fileStream = File.Create(filePath);
+            // Reset the position of the stream to the beginning
+            this.stream.Seek(0, SeekOrigin.Begin);
+
+            // Copy the content of the existing stream to the file stream
+            this.stream.CopyTo(fileStream);
+        }
+
+        public void SaveToStream(Stream destinationStream)
+        {
+            CloseDocument();
+
+            if (destinationStream == null)
+                throw new ArgumentNullException(nameof(destinationStream));
+
+            // Reset the position of the source stream to the beginning
+            stream.Seek(0, SeekOrigin.Begin);
+
+            // Copy the contents of the source stream to the destination stream
+            stream.CopyTo(destinationStream);
+        }
+
+        public Stream SaveAsStream()
+        {
+            CloseDocument();
+
+            return stream;
+        }
+
+        public byte[] SaveAsByteArray()
+        {
+            CloseDocument();
+
+            return ((MemoryStream)stream).ToArray();
         }
     }
 }

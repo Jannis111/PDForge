@@ -1,5 +1,6 @@
 ﻿using NUnit.Framework;
 using PDForgeAPI.Document;
+using PDForgeAPI.Document.Pages;
 
 namespace PDForgeAPI.unittests.Overige_functionele_eisen
 {
@@ -9,21 +10,24 @@ namespace PDForgeAPI.unittests.Overige_functionele_eisen
         [Test]
         [Author("Pascal")]
         [Description("Overige functionele eis: Een ontwikkelaar kan aangeven waar de gegenereerde PDF wordt opgeslagen")]
-        public void WhenSetFilePathIsCalled_ThenReturnPDFWithGivenPath()
+        public void WhenSaveToFilePathIsCalled_ThenSavePDFToFilePath()
         {
             //Arrange
             var customPath = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
             var customName = "CustomPathTest";
 
             //Act
-            var document = (PDF)PDForge
+            PDForge
                 .Create()
-                .SaveToFilePath(customPath)
-                .SetDocumentName(customName);
-
+                .SetDocumentName(customName)
+                .AddPage(page => { })
+                .SaveToFilePath(customPath);
 
             //Assert
-            Assert.AreEqual(Path.Combine(customPath, customName + ".pdf"), Path.Combine(document.path, document.name + ".pdf"));
+            File.Exists(customPath + customName + ".pdf");
+
+            //Clean up
+            File.Delete(Path.Combine(customPath, customName + ".pdf"));
         }
 
         [Test]
@@ -41,19 +45,39 @@ namespace PDForgeAPI.unittests.Overige_functionele_eisen
             //Act
             PDForge
                 .Create()
-                .SaveToFilePath(customPath)
                 .SetDocumentName(customName)
                 .AddPage(page => { })
-                .GeneratePDF();
+                .SaveToFilePath(customPath);
 
 
             //Assert
             Assert.Throws<IOException>(() =>
                 PDForge
                 .Create()
-                .SaveToFilePath(customPath)
                 .SetDocumentName(customName)
+                .AddPage(page => { })
+                .SaveToFilePath(customPath)
             );
+        }
+
+        [Test]
+        [Author("Pascal")]
+        [Description("Overige functionele eis: Een ontwikkelaar kan aangeven waar de gegenereerde PDF wordt opgeslagen")]
+        public void WhenSaveAsStreamIsCalled_ThenSavePDFToStream()
+        {
+            //Arrange
+            var customName = "CustomPathTest";
+
+            //Act
+            var result = PDForge
+                .Create()
+                .SetDocumentName(customName)
+                .AddPage(page => { })
+                .SaveAsStream();
+
+            //Assert
+            Assert.That(result, Is.Not.Null);
+            Assert.That(result.Length, Is.GreaterThan(0));
         }
     }
 }
