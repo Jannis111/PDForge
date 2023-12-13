@@ -227,28 +227,6 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
                     )));
         }
 
-        // [Test]
-        // [Author("Pascal")]
-        // [Description("Verifieert dat tekst onderelkaar wordt geplaatst nadat het twee keer wordt aangeroepen")]
-        // public void WhenAddTextIsCalledTwice_ThenDrawTextUnderEachOther()
-        // {
-        //     //Arrange
-        //     var canvas = new SKCanvas(new SKBitmap(800, 800));
-        //     var page = new Page(canvas, 72);
-        //
-        //     //Act
-        //     page.Header.AddText("hello world", text => { });
-        //     page.Render();
-        //     var result1 = page.currentVerticalPosition;
-        //
-        //     page.Header.AddText("hello world", text => { });
-        //     page.Render();
-        //     var result2 = page.currentVerticalPosition;
-        //
-        //     //Assert
-        //     Assert.Less(result1, result2);
-        // }
-
         [Test]
         [Author("Frej")]
         [Description("Verifies that text is placed under each other when AddText is called twice")]
@@ -275,8 +253,6 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
 
             Assert.Less(result1, result2);
         }
-
-
 
         [Test]
         [Author("Frej Keyser")]
@@ -338,34 +314,6 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
                 Colors.ToSKColor("invalid")
             );
         }
-
-        [Test]
-        public void IntegratieTest()
-        {
-            PDForge.Create()
-                .AddPage(pageBuilder =>
-                {
-                    pageBuilder.AddBody(body =>
-                    {
-                        body.AddText(Placeholders.LoremIpsum,
-                            textBuilder => { textBuilder.SetItalics().SetUnderline().SetStrikethrough(); }
-                        )
-                        .AddText(Placeholders.LoremIpsum,
-                            builder => { builder.SetItalics().SetUnderline().SetStrikethrough(); })
-
-                        .AddText(Placeholders.LoremIpsum,
-                            builder => { builder.SetItalics().SetUnderline().SetStrikethrough().SetTextColor(Colors.Blue.Accent1).SetTextSize(14); })
-                        ;
-                    });
-                })
-                .SaveToFilePath(Directory.GetCurrentDirectory());
-                ;
-            ;
-
-            //Clean up
-            File.Delete(Path.Combine(Directory.GetCurrentDirectory(), "untitled.pdf"));
-        }
-
     }
 }
 
