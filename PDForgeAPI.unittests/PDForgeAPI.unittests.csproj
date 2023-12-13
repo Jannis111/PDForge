@@ -48,8 +48,28 @@
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
     <Content Include="Usecase Genereer PDF met Achtergrond\images\test.docx">
+    <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <None Remove="Usecase afbeelding toevoegen\images\PDForge.pngexe" />
+    <Content Include="Usecase afbeelding toevoegen\TestImages\PDForge.pngexe">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <None Remove="Usecase afbeelding toevoegen\images\PDForge.png" />
+    <None Remove="UseCase Genereer PDF met Header\TestImages\covadis.png" />
+    <Content Include="UseCase Genereer PDF met Header\TestImages\covadis.png">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="UseCase Genereer PDF met Header\TestImages\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Usecase afbeelding toevoegen\TestImages\PDForge.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 
 </Project>
