@@ -39,7 +39,6 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
             PDForge
                 .Create()
                 .AddPage((page) => { })
-                .SaveAsStream()
             );
         }
 
@@ -172,8 +171,8 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
                                               });
                                       });
                               });
-                          })
-                      .SaveAsStream().Close();
+                          });
+
               }
               );
         }

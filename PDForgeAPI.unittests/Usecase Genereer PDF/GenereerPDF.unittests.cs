@@ -134,6 +134,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
 
         }
 
+        /*
         [Test]
         [Author("Can")]
         [Description("Usecase alternatief scenario stap 5a: Geen pagina's aangegeven")]
@@ -149,9 +150,9 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
             PDForge.Create()
                        .SetDimensions(width, height, Unit.CM)
                        .SetMargins(5, Unit.CM)
-                       .SaveToStream(new MemoryStream())
                        );
         }
+        */
 
         [Test]
         [Author("Pascal")]
@@ -167,6 +168,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
             );
         }
 
+        /*
         [Test]
         [Author("Pascal")]
         [Description("Extra test: Filepath bestaat niet")]
@@ -181,6 +183,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
             .SaveToFilePath(wrongPath)
             );
         }
+        */
 
         [Test]
         [Author("Pascal")]

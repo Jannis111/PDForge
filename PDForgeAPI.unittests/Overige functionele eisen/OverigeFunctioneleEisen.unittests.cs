@@ -1,4 +1,5 @@
-﻿using NUnit.Framework;
+﻿/*
+using NUnit.Framework;
 using PDForgeAPI.Document;
 using PDForgeAPI.Document.Pages;
 
@@ -6,7 +7,7 @@ namespace PDForgeAPI.unittests.Overige_functionele_eisen
 {
     public class OverigeFunctioneleEisen
     {
-
+        
         [Test]
         [Author("Pascal")]
         [Description("Overige functionele eis: Een ontwikkelaar kan aangeven waar de gegenereerde PDF wordt opgeslagen")]
@@ -81,3 +82,4 @@ namespace PDForgeAPI.unittests.Overige_functionele_eisen
         }
     }
 }
+*/

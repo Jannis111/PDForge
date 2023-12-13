@@ -119,9 +119,11 @@ namespace PDForgeAPI.Document
                 Creation = DateTime.Now
             };
 
-            this.stream = new MemoryStream();
+            //this.stream = new MemoryStream();
 
-            return SKDocument.CreatePdf(this.stream, metadata);
+            //return SKDocument.CreatePdf(this.stream, metadata);
+
+            return SKDocument.CreatePdf(name + ".pdf", metadata);
         }
 
 
