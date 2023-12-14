@@ -1,8 +1,6 @@
 ﻿using NUnit.Framework;
 using PDForgeAPI.Document;
 using PDForgeAPI.Document.Pages.Components;
-using PDForgeAPI.Document.Pages.Components.Interfaces;
-using PDForgeAPI.Utility;
 
 namespace PDForgeAPI.Usecase_Genereer_PDF_met_Footer;
 
@@ -15,7 +13,7 @@ public class GenereerPDFmetFooter
     {
 
     }
-    
+
     [Test]
     [Author("Can")]
     [Description("Alternatief scenario: [Geen footer aangegeven]:")]
@@ -37,25 +35,78 @@ public class GenereerPDFmetFooter
     {
 
     }
+
     [Test]
     [Author("Pascal")]
     [Description("Alternatief scenario: [Margin te groot voor de pagina]")]
     public void WhenSetMarginsIsCalledWithTooLargeMargins_ThenThrowException()
     {
+        //Arrange
+        var footer = new Footer(1);
 
+        //Assert
+        Assert.Throws<ArgumentException>(() =>
+            //Act
+            footer.SetMargins(1000, Unit.CM)
+            );
     }
+
     [Test]
     [Author("Pascal")]
-    [Description("De ontwikkelaar geeft aan pagina nummerering toe te willen voegen.")]
-    public void WhenAddPageNumberingisCalled_ThenReturnDocumentwithPageNumbers()
+    [Description("De ontwikkelaar geeft aan paginanummering toe te willen voegen.")]
+    public void WhenAddPageNumberingisCalled_ThenReturnFooterWithPageNumbers()
     {
+        //Arrange
+        var pageNr = 10;
+        var footer = new Footer(pageNr);
+        var style = Style.OnlyNumber;
 
+        //Act
+        footer.AddPageNumbering(style, text => { });
+
+        //Assert
+        Assert.IsTrue(footer.elements.Exists(element => element.GetType() == typeof(PageNumber)));
+        Assert.AreEqual(footer.elements.First(element => element.GetType() == typeof(PageNumber)).pageNr, pageNr);
     }
+
+    [Test]
+    [Author("Pascal")]
+    [Description("Alternatief scenario: [De ontwikkelaar geeft aan geen paginanummering toe te willen voegen]")]
+    public void WhenAddPageNumberingisNotCalled_ThenReturnFooterWithoutPageNumbers()
+    {
+        //Arrange 
+        var footer = new Footer(1);
+
+        //Assert
+        Assert.IsFalse(footer.elements.Exists(element => element.GetType() == typeof(PageNumber)));
+    }
+
+    [Test]
+    [Author("Pascal")]
+    [Description("De ontwikkelaar geeft aan de gewenste elementen toe te voegen")]
+    public void WhenAddElementIsCalled_ReturnFooterWithAddedElement()
+    {
+        //Arrange
+        var footer = new Footer(1);
+
+        //Act
+        footer.AddText("test", text => { });
+
+        //Assert
+        Assert.IsTrue(footer.elements.Exists(element => element.GetType() == typeof(Text)));
+    }
+
+
+
     [Test]
     [Author("Pascal")]
     [Description("Alternatief scenario: [Geen elementen] ")]
-    public void WhenAddPageNumberingisNotCalled_ThenThrowException()
+    public void WhenAddElementIsNotCalled_ReturnFooterWithoutAddedElement()
     {
+        //Arrange
+        var footer = new Footer(1);
 
+        //Assert
+        Assert.IsFalse(footer.elements.Exists(element => element.GetType() == typeof(Text)));
     }
 }
