@@ -29,7 +29,10 @@ public class GenereerPDFmetFooter
     [Description("Alternatief scenario: [Geen footer aangegeven]:")]
     public void WhenSetDefaultFooterisNotCalled__ThenThrowNoException()
     {
-
+        //Assert Act
+        Assert.DoesNotThrow(() => PDForge.Create()
+            .AddPage((page) => { })
+            .GeneratePDF());
     }
     [Test]
     [Author("Can")]
