@@ -2,6 +2,7 @@
 using PDForgeAPI.Document;
 using PDForgeAPI.Document.Pages.Components;
 using PDForgeAPI.Document.Pages.Components.Interfaces;
+using PDForgeAPI.unittests.Usecase_tekst_toevoegen;
 using PDForgeAPI.Utility;
 
 namespace PDForgeAPI.Usecase_Genereer_PDF_met_Footer;
@@ -55,7 +56,21 @@ public class GenereerPDFmetFooter
     [Description("Alternatief scenario: [Geen margins aangegeven]")]
     public void WhenSetMarginsisNotCalled_ThenUseDefaultMargins()
     {
-
+        //Arrange
+        var margin = 0.5 * 72f;
+        
+        //Act
+        var result = (PDF)PDForge.Create()
+            .SetDefaultFooter(footer =>
+            {
+                .AddText("Test", text => { });
+            });
+        
+        var testFooter = new Footer();
+        result.footer(testFooter);
+        
+        //Assert
+        Assert.AreEqual(margin, testFooter.margin);
     }
     [Test]
     [Author("Pascal")]
