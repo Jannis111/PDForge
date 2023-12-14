@@ -32,28 +32,28 @@ public class GenereerPDFmetFooter
     }
     [Test]
     [Author("Can")]
-    [Description("Alternatief scenario: [Geen margins aangegeven]: ")]
+    [Description("Alternatief scenario: [Geen margins aangegeven]")]
     public void WhenSetMarginsisNotCalled_ThenUseDefaultMargins()
     {
 
     }
     [Test]
-    [Author("Can")]
-    [Description("Alternatief scenario: [Margin te groot voor de pagina]:")]
+    [Author("Pascal")]
+    [Description("Alternatief scenario: [Margin te groot voor de pagina]")]
     public void WhenSetMarginsIsCalledWithTooLargeMargins_ThenThrowException()
     {
 
     }
     [Test]
-    [Author("Can")]
+    [Author("Pascal")]
     [Description("De ontwikkelaar geeft aan pagina nummerering toe te willen voegen.")]
     public void WhenAddPageNumberingisCalled_ThenReturnDocumentwithPageNumbers()
     {
 
     }
     [Test]
-    [Author("Can")]
-    [Description("Alternatief scenario: [Geen elementen]: ")]
+    [Author("Pascal")]
+    [Description("Alternatief scenario: [Geen elementen] ")]
     public void WhenAddPageNumberingisNotCalled_ThenThrowException()
     {
 
