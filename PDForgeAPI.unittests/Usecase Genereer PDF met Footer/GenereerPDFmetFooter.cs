@@ -13,6 +13,14 @@ public class GenereerPDFmetFooter
     [Description("1. De ontwikkelaar geeft aan een footer toe te willen voegen.")]
     public void WhenSetDefaultFooterisCalled_ThenReturnLambdaContent()
     {
+        //Arrange
+        Action<IFooterBuilder> footer = footer =>
+            footer.SetMargins(1, Unit.INCH);
+        //Act
+        var result = (PDF)PDForge.Create()
+            .SetDefaultFooter(footer);
+        //Assert
+        Assert.AreEqual(footer, result.footer);
 
     }
     
