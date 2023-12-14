@@ -39,7 +39,16 @@ public class GenereerPDFmetFooter
     [Description("De ontwikkelaar geeft de gewenste margins aan.")]
     public void WhenSetMarginsisCalled_ThenReturnNewMargin()
     {
-
+        //Arrange Act
+        var currentMargin = 4 * 72f;
+        var result = (PDF)PDForge.Create()
+            .SetDefaultFooter(footer =>
+                footer.SetMargins(currentMargin, Unit.INCH));
+        var testFooter = new Footer();
+        result.footer(testFooter);
+        
+        //Assert
+        Assert.AreEqual(currentMargin, testFooter.margin);
     }
     [Test]
     [Author("Can")]
