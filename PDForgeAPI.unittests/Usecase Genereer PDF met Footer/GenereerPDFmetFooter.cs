@@ -1,0 +1,61 @@
+﻿using NUnit.Framework;
+using PDForgeAPI.Document;
+using PDForgeAPI.Document.Pages.Components;
+using PDForgeAPI.Document.Pages.Components.Interfaces;
+using PDForgeAPI.Utility;
+
+namespace PDForgeAPI.Usecase_Genereer_PDF_met_Footer;
+
+public class GenereerPDFmetFooter
+{
+    [Test]
+    [Author("Can")]
+    [Description("1. De ontwikkelaar geeft aan een footer toe te willen voegen.")]
+    public void WhenSetDefaultFooterisCalled_ThenReturnLambdaContent()
+    {
+
+    }
+    
+    [Test]
+    [Author("Can")]
+    [Description("Alternatief scenario: [Geen footer aangegeven]:")]
+    public void WhenSetDefaultFooterisNotCalled__ThenThrowNoException()
+    {
+
+    }
+    [Test]
+    [Author("Can")]
+    [Description("De ontwikkelaar geeft de gewenste margins aan.")]
+    public void WhenSetMarginsisCalled_ThenReturnNewMargin()
+    {
+
+    }
+    [Test]
+    [Author("Can")]
+    [Description("Alternatief scenario: [Geen margins aangegeven]: ")]
+    public void WhenSetMarginsisNotCalled_ThenUseDefaultMargins()
+    {
+
+    }
+    [Test]
+    [Author("Can")]
+    [Description("Alternatief scenario: [Margin te groot voor de pagina]:")]
+    public void WhenSetMarginsIsCalledWithTooLargeMargins_ThenThrowException()
+    {
+
+    }
+    [Test]
+    [Author("Can")]
+    [Description("De ontwikkelaar geeft aan pagina nummerering toe te willen voegen.")]
+    public void WhenAddPageNumberingisCalled_ThenReturnDocumentwithPageNumbers()
+    {
+
+    }
+    [Test]
+    [Author("Can")]
+    [Description("Alternatief scenario: [Geen elementen]: ")]
+    public void WhenAddPageNumberingisNotCalled_ThenThrowException()
+    {
+
+    }
+}
