@@ -1,8 +1,4 @@
-﻿using NUnit.Framework;
-using PDForgeAPI.Document;
-using PDForgeAPI.Document.Pages.Components;
-
-namespace PDForgeAPI.Usecase_Genereer_PDF_met_Footer;
+﻿namespace PDForgeAPI.Usecase_Genereer_PDF_met_Footer;
 
 public class GenereerPDFmetFooter
 {
@@ -11,6 +7,14 @@ public class GenereerPDFmetFooter
     [Description("1. De ontwikkelaar geeft aan een footer toe te willen voegen.")]
     public void WhenSetDefaultFooterisCalled_ThenReturnLambdaContent()
     {
+        //Arrange
+        Action<IFooterBuilder> footer = footer =>
+            footer.SetMargins(1, Unit.INCH);
+        //Act
+        var result = (PDF)PDForge.Create()
+            .SetDefaultFooter(footer);
+        //Assert
+        Assert.AreEqual(footer, result.footer);
 
     }
 
@@ -19,21 +23,47 @@ public class GenereerPDFmetFooter
     [Description("Alternatief scenario: [Geen footer aangegeven]:")]
     public void WhenSetDefaultFooterisNotCalled__ThenThrowNoException()
     {
-
+        //Assert Act
+        Assert.DoesNotThrow(() => PDForge.Create()
+            .AddPage((page) => { })
+            .GeneratePDF());
     }
     [Test]
     [Author("Can")]
     [Description("De ontwikkelaar geeft de gewenste margins aan.")]
     public void WhenSetMarginsisCalled_ThenReturnNewMargin()
     {
+        //Arrange Act
+        var currentMargin = 4 * 72f;
+        var result = (PDF)PDForge.Create()
+            .SetDefaultFooter(footer =>
+                footer.SetMargins(currentMargin, Unit.INCH));
+        var testFooter = new Footer();
+        result.footer(testFooter);
 
+        //Assert
+        Assert.AreEqual(currentMargin, testFooter.margin);
     }
     [Test]
     [Author("Can")]
     [Description("Alternatief scenario: [Geen margins aangegeven]")]
     public void WhenSetMarginsisNotCalled_ThenUseDefaultMargins()
     {
+        //Arrange
+        var margin = 0.5 * 72f;
 
+        //Act
+        var result = (PDF)PDForge.Create()
+            .SetDefaultFooter(footer =>
+            {
+                .AddText("Test", text => { });
+            });
+
+        var testFooter = new Footer();
+        result.footer(testFooter);
+
+        //Assert
+        Assert.AreEqual(margin, testFooter.margin);
     }
 
     [Test]
