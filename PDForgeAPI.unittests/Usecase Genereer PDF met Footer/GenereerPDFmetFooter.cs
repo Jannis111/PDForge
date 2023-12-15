@@ -29,26 +29,33 @@ public class GenereerPDFmetFooter
     public void WhenSetDefaultFooterisNotCalled__ThenThrowNoException()
     {
         //Assert Act
-        Assert.DoesNotThrow(() => PDForge.Create()
-            .AddPage((page) => { })
-            .GeneratePDF());
+        Assert.DoesNotThrow(() => 
+            PDForge.Create()
+                    .AddPage((page) => { })
+                    .GeneratePDF());
     }
+    
     [Test]
     [Author("Can")]
     [Description("De ontwikkelaar geeft de gewenste margins aan.")]
     public void WhenSetMarginsisCalled_ThenReturnNewMargin()
     {
-        //Arrange Act
-        var currentMargin = 4 * 72f;
+        //Arrange 
+        var margin = 4;
+        var expectedMargin = 4 * 72f;
+        
+        //Act
         var result = (PDF)PDForge.Create()
-            .SetDefaultFooter(footer =>
-                footer.SetMargins(currentMargin, Unit.INCH));
+                                 .SetDefaultFooter(footer =>
+                                        footer.SetMargins(margin, Unit.INCH));
+        
         var testFooter = new Footer();
         result.footer(testFooter);
 
         //Assert
-        Assert.AreEqual(currentMargin, testFooter.margin);
+        Assert.AreEqual(expectedMargin, testFooter.margin);
     }
+    
     [Test]
     [Author("Can")]
     [Description("Alternatief scenario: [Geen margins aangegeven]")]
