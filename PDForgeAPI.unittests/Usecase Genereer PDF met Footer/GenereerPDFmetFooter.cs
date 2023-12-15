@@ -1,4 +1,5 @@
 ﻿using NUnit.Framework;
+using NUnit.Framework.Internal;
 using PDForgeAPI.Document;
 using PDForgeAPI.Document.Pages.Components;
 using PDForgeAPI.Document.Pages.Elements;
@@ -7,34 +8,43 @@ namespace PDForgeAPI.Usecase_Genereer_PDF_met_Footer;
 
 public class GenereerPDFmetFooter
 {
+    PDF pdfInstance;
+    Action<IFooterBuilder> defaultFooterAction;
+    Footer footerInstance;
+
+    [SetUp]
+    public void SetUp()
+    {
+        pdfInstance = (PDF)PDForge.Create();
+        defaultFooterAction = footer => footer.SetMargins(1, Unit.INCH); testFooter = new Footer();
+        footerInstance = new Footer(1);
+    }
+
     [Test]
     [Author("Can")]
     [Description("1. De ontwikkelaar geeft aan een footer toe te willen voegen.")]
     public void WhenSetDefaultFooterisCalled_ThenReturnLambdaContent()
     {
-        //Arrange
-        Action<IFooterBuilder> footer = footer =>
-            footer.SetMargins(1, Unit.INCH);
-        //Act
-        var result = (PDF)PDForge.Create()
-            .SetDefaultFooter(footer);
+        var result = pdfInstance
+            .SetDefaultFooter(defaultFooterAction);
+
         //Assert
-        Assert.AreEqual(footer, result.footer);
+        Assert.AreEqual(defaultFooterAction, result.footer);
 
     }
 
     [Test]
     [Author("Can")]
     [Description("Alternatief scenario: [Geen footer aangegeven]:")]
-    public void WhenSetDefaultFooterisNotCalled__ThenThrowNoException()
+    public void WhenSetDefaultFooterisNotCalled_ThenThrowNoException()
     {
         //Assert Act
-        Assert.DoesNotThrow(() => 
-            PDForge.Create()
+        Assert.DoesNotThrow(() =>
+            pdfInstance
                     .AddPage((page) => { })
                     .GeneratePDF());
     }
-    
+
     [Test]
     [Author("Can")]
     [Description("De ontwikkelaar geeft de gewenste margins aan.")]
@@ -43,19 +53,17 @@ public class GenereerPDFmetFooter
         //Arrange 
         var margin = 4;
         var expectedMargin = 4 * 72f;
-        
+
         //Act
-        var result = (PDF)PDForge.Create()
-                                 .SetDefaultFooter(footer =>
-                                        footer.SetMargins(margin, Unit.INCH));
-        
-        var testFooter = new Footer();
-        result.footer(testFooter);
+        var result = pdfInstance
+              .SetDefaultFooter(defaultFooterAction);
+
+        result.footer(footerInstance);
 
         //Assert
-        Assert.AreEqual(expectedMargin, testFooter.margin);
+        Assert.AreEqual(expectedMargin, footerInstance.margin);
     }
-    
+
     [Test]
     [Author("Can")]
     [Description("Alternatief scenario: [Geen margins aangegeven]")]
@@ -65,17 +73,16 @@ public class GenereerPDFmetFooter
         var margin = 0.5 * 72f;
 
         //Act
-        var result = (PDF)PDForge.Create()
+        var result = pdfInstance
             .SetDefaultFooter(footer =>
             {
                 .AddText("Test", text => { });
             });
 
-        var testFooter = new Footer();
-        result.footer(testFooter);
+        result.footer(footerInstance);
 
         //Assert
-        Assert.AreEqual(margin, testFooter.margin);
+        Assert.AreEqual(margin, footerInstance.margin);
     }
 
     [Test]
@@ -89,7 +96,7 @@ public class GenereerPDFmetFooter
         //Assert
         Assert.Throws<ArgumentException>(() =>
                   //Act
-                  PDForge.Create()
+                  pdfInstance
                     .SetDimensions(20, 10, Unit.CM)
                     .SetMargins(2, Unit.CM)
                     .SetDefaultHeader(headerActions =>
@@ -107,15 +114,15 @@ public class GenereerPDFmetFooter
     {
         //Arrange
         var pageNr = 10;
-        var footer = new Footer(pageNr);
+        var testFooter = new Footer(pageNr);
         var style = Style.OnlyNumber;
 
         //Act
-        footer.AddPageNumbering(style, text => { });
+        testFooter.AddPageNumbering(style, text => { });
 
         //Assert
-        Assert.IsTrue(footer.elements.Exists(element => element.GetType() == typeof(PageNumber)));
-        Assert.AreEqual(footer.elements.First(element => element.GetType() == typeof(PageNumber)).pageNr, pageNr);
+        Assert.IsTrue(testFooter.elements.Exists(element => element.GetType() == typeof(PageNumber)));
+        Assert.AreEqual(testFooter.elements.First(element => element.GetType() == typeof(PageNumber)).pageNr, pageNr);
     }
 
     [Test]
@@ -123,11 +130,8 @@ public class GenereerPDFmetFooter
     [Description("Alternatief scenario: [De ontwikkelaar geeft aan geen paginanummering toe te willen voegen]")]
     public void WhenAddPageNumberingisNotCalled_ThenReturnFooterWithoutPageNumbers()
     {
-        //Arrange 
-        var footer = new Footer(1);
-
         //Assert
-        Assert.IsFalse(footer.elements.Exists(element => element.GetType() == typeof(PageNumber)));
+        Assert.IsFalse(footerInstance.elements.Exists(element => element.GetType() == typeof(PageNumber)));
     }
 
     [Test]
@@ -137,15 +141,14 @@ public class GenereerPDFmetFooter
     {
         //Arrange
         var text = "test";
-        var footer = new Footer(1);
 
         //Act
-        footer.AddText(text, text => { });
+        footerInstance.AddText(text, text => { });
 
         //Assert
-        Assert.IsTrue(footer.elements.Exists(element => element.GetType() == typeof(Text)));
-        
-        var footerText = (Text)footer.elements.First(element => element.GetType() == typeof(Text));
+        Assert.IsTrue(footerInstance.elements.Exists(element => element.GetType() == typeof(Text)));
+
+        var footerText = (Text)footerInstance.elements.First(element => element.GetType() == typeof(Text));
         Assert.AreEqual(footerText.content, text);
     }
 
@@ -156,10 +159,7 @@ public class GenereerPDFmetFooter
     [Description("Alternatief scenario: [Geen elementen] ")]
     public void WhenAddElementIsNotCalled_ReturnFooterWithoutAddedElement()
     {
-        //Arrange
-        var footer = new Footer(1);
-
         //Assert
-        Assert.IsFalse(footer.elements.Exists(element => element.GetType() == typeof(Text)));
+        Assert.IsFalse(footerInstance.elements.Exists(element => element.GetType() == typeof(Text)));
     }
 }
