@@ -4,9 +4,9 @@ namespace PDForgeAPI.Document.Pages.Elements.Interfaces
 {
     public interface ITextBuilder
     {
-        ITextBuilder SetFont(string font); // verandert naar string
+        ITextBuilder SetFont(string font);
         ITextBuilder SetTextSize(int size);
-        ITextBuilder SetTextColor(string color); // verandert naar string
+        ITextBuilder SetTextColor(string color);
         ITextBuilder SetBold();
         ITextBuilder SetUnderline();
         ITextBuilder SetStrikethrough();
