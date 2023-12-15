@@ -14,7 +14,14 @@ public class PageNumber : IPageNumberBuilder
     
    public IPageNumberBuilder AddPageNumberText(string text, Action <ITextBuilder> textConfiguration)
    {
+       pageNumberText = new Text(textConfiguration);
+       pageNumberText.SetAlignment(Alignment.Center);
        return this;
+   }
+
+   public void textConfiguration(PageNumberText)
+   {
+       
    }
    
 }

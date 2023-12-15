@@ -6,7 +6,7 @@ namespace PDForgeAPI.Document.Pages.Components
     public class Footer : IFooterBuilder
     {
         internal int pageNumber;
-
+        internal double margin;
         public Footer()
         {
 
@@ -15,12 +15,29 @@ namespace PDForgeAPI.Document.Pages.Components
 
         public IFooterBuilder SetMargins(double margin, Unit unit)
         {
-            throw new NotImplementedException();
+            CalculateMarginPoints(margin, unit);
+            return this;
         }
 
         public IFooterBuilder AddPageNumbering(style PageNumberStyle, string text)
         {
-            throw new NotImplementedException();
+            return this;
+        }
+        
+        public void CalculateMarginPoints(double margin, Unit unit)
+        {
+            switch (unit)
+            {
+                case Unit.CM:
+                    this.margin = margin * 28.3464566929;
+                    break;
+                case Unit.INCH:
+                    this.margin = margin * 72;
+                    break;
+                default:
+                    break;
+            }
+            
         }
     }
 }

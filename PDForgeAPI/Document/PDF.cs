@@ -169,6 +169,22 @@ namespace PDForgeAPI.Document
             }
 
         }
+        
+        public IPDFBuilderBase SetDefaultFooter(Action<IFooterBuilder> footerAction)
+        {
+            Footer footer = new Footer();
+            footerAction(footer);
+            if (footer.margin > this.height)
+            {
+                throw new ArgumentException("Margin is too big for this page");
+
+            }
+            else
+            {
+                this.footer = footerAction;
+                return this;
+            }
+        }
 
         public IPDFBuilderBase SetBackgroundImage(string imagePath)
         {
