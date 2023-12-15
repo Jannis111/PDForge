@@ -1,9 +1,3 @@
-using PDForgeAPI.Document.Exceptions.Image;
-using PDForgeAPI.Document.Pages.Elements.Interfaces;
-using PDForgeAPI.Utility;
-using SkiaSharp;
-
-
 namespace PDForgeAPI.Document.Pages.Elements
 {
     public class Image : Element, IImageBuilder
@@ -12,16 +6,13 @@ namespace PDForgeAPI.Document.Pages.Elements
 
         internal SKImage skImage;
         internal Alignment alignment;
-        internal bool isInline;
         internal bool positionSet = false;
         public float lastYPosition { get; private set; }
-        internal float originalWidth;
-        internal float originalHeight;
+        private float originalWidth;
+        private float originalHeight;
         internal float aspectRatio;
-        public float quality { get; set; } = 100;
-        public int dpi { get; set; } = 96;
+        internal int dpi { get; set; } = 96;
 
-        public static float DefaultQuality = 100;
         public static int DefaultDpi = 96;
         internal readonly float defaultWidth = 300;
 
@@ -218,12 +209,6 @@ namespace PDForgeAPI.Document.Pages.Elements
             return width / aspectRatio;
         }
 
-        public IImageBuilder SetQuality(float imageQuality)
-        {
-            this.quality = imageQuality;
-            return this;
-        }
-
         public IImageBuilder SetDpi(int dpi)
         {
             this.dpi = dpi;
@@ -244,12 +229,6 @@ namespace PDForgeAPI.Document.Pages.Elements
         public IImageBuilder SetAlignment(Alignment alignment)
         {
             this.alignment = alignment;
-            return this;
-        }
-
-        public IImageBuilder SetInline()
-        {
-            isInline = true;
             return this;
         }
     }

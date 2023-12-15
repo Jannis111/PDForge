@@ -1,14 +1,4 @@
-﻿using FluentAssertions;
-using NSubstitute;
-using NUnit.Framework;
-using PDForgeAPI.Document;
-using PDForgeAPI.Document.Exceptions.Image;
-using PDForgeAPI.Document.Interfaces;
-using PDForgeAPI.Utility;
-using SkiaSharp;
-using System.Reflection;
-
-namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
+﻿namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
 {
 
     public class GenereerPDFMetAchtergrond

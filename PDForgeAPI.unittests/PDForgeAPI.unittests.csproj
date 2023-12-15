@@ -65,6 +65,12 @@
     <Folder Include="UseCase Genereer PDF met Header\TestImages\" />
   </ItemGroup>
 
+  <ItemGroup>
+    <None Update="Usecase afbeelding toevoegen\TestImages\PDForge.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
 	<ItemGroup>
 		<None Update="Usecase afbeelding toevoegen\TestImages\PDForge.png">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>

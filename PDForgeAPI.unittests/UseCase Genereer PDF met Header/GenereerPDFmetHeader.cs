@@ -1,13 +1,4 @@
-﻿using NSubstitute;
-using NUnit.Framework;
-using PDForgeAPI.Document;
-using PDForgeAPI.Document.Interfaces;
-using PDForgeAPI.Document.Pages.Components;
-using PDForgeAPI.Document.Pages.Components.Interfaces;
-using PDForgeAPI.Utility;
-using SkiaSharp;
-
-namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
+﻿namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
 {
     public class GenereerPDFmetHeader
     {
@@ -140,6 +131,9 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
         [Description("Unittest: 3. De ontwikkelaar geeft aan een image toe te willen voegen aan de header.")]
         public void WhenAddImageIsCalled_ThenReturnHeaderWithImage()
         {
+            //Clean up
+            File.Delete(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Header-test-image.pdf"));
+
             //Arrange
             String filePath = Path.Combine(TestContext.CurrentContext.TestDirectory, "UseCase Genereer PDF met Header", "TestImages", "covadis.png");
 
