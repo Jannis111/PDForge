@@ -1,4 +1,9 @@
-﻿namespace PDForgeAPI.Usecase_Genereer_PDF_met_Footer;
+﻿using NUnit.Framework;
+using PDForgeAPI.Document;
+using PDForgeAPI.Document.Pages.Components;
+using PDForgeAPI.Document.Pages.Elements;
+
+namespace PDForgeAPI.Usecase_Genereer_PDF_met_Footer;
 
 public class GenereerPDFmetFooter
 {
@@ -72,13 +77,20 @@ public class GenereerPDFmetFooter
     public void WhenSetMarginsIsCalledWithTooLargeMargins_ThenThrowException()
     {
         //Arrange
-        var footer = new Footer(1);
+        var tooLargeMargin = 1000000;
 
         //Assert
         Assert.Throws<ArgumentException>(() =>
-            //Act
-            footer.SetMargins(1000, Unit.CM)
-            );
+                  //Act
+                  PDForge.Create()
+                    .SetDimensions(20, 10, Unit.CM)
+                    .SetMargins(2, Unit.CM)
+                    .SetDefaultHeader(headerActions =>
+                        headerActions
+                        .SetMargins(tooLargeMargin, Unit.INCH))
+                    .AddPage((page) => { })
+                    .GeneratePDF()
+                    );
     }
 
     [Test]
@@ -117,13 +129,17 @@ public class GenereerPDFmetFooter
     public void WhenAddElementIsCalled_ReturnFooterWithAddedElement()
     {
         //Arrange
+        var text = "test";
         var footer = new Footer(1);
 
         //Act
-        footer.AddText("test", text => { });
+        footer.AddText(text, text => { });
 
         //Assert
         Assert.IsTrue(footer.elements.Exists(element => element.GetType() == typeof(Text)));
+        
+        var footerText = (Text)footer.elements.First(element => element.GetType() == typeof(Text));
+        Assert.AreEqual(footerText.content, text);
     }
 
 
