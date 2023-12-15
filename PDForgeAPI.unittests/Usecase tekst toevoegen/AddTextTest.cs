@@ -10,14 +10,10 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
     [TestFixture]
     public class AddTextTest
     {
-
-#pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
-        //value is changed in SetUp method of testclass so it will never be null
         private Text text;
 
-
         [SetUp]
-        public void SetUp()
+        public void Setup()
         {
             text = new Text("hello wlrd");
         }
@@ -38,6 +34,7 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
 
             //assert
             Assert.AreEqual(text.Styling.TextAlign, expectedResult.TextAlign);
+            expectedResult.Dispose();
         }
 
         [Test]
@@ -54,6 +51,7 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
 
             // Assert
             Assert.AreEqual(result, font);
+            font.Dispose();
         }
 
 
@@ -73,6 +71,7 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
 
             // Assert
             Assert.AreEqual(text.Styling.TextSize, expectedResult.TextSize);
+            expectedResult.Dispose();
         }
 
 
@@ -170,6 +169,7 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
 
             //Assert
             Assert.AreEqual(text.Styling.TextAlign, expectedResult.TextAlign);
+            expectedResult.Dispose();
         }
 
         [Test]
@@ -188,6 +188,7 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
 
             //Assert
             Assert.AreEqual(text.Styling.TextAlign, expectedResult.TextAlign);
+            expectedResult.Dispose();
         }
 
         [Test]
@@ -225,29 +226,9 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
                             });
                         }
                     )));
+            canvas.Discard();
+            canvas.Dispose();
         }
-
-        // [Test]
-        // [Author("Pascal")]
-        // [Description("Verifieert dat tekst onderelkaar wordt geplaatst nadat het twee keer wordt aangeroepen")]
-        // public void WhenAddTextIsCalledTwice_ThenDrawTextUnderEachOther()
-        // {
-        //     //Arrange
-        //     var canvas = new SKCanvas(new SKBitmap(800, 800));
-        //     var page = new Page(canvas, 72);
-        //
-        //     //Act
-        //     page.Header.AddText("hello world", text => { });
-        //     page.Render();
-        //     var result1 = page.currentVerticalPosition;
-        //
-        //     page.Header.AddText("hello world", text => { });
-        //     page.Render();
-        //     var result2 = page.currentVerticalPosition;
-        //
-        //     //Assert
-        //     Assert.Less(result1, result2);
-        // }
 
         [Test]
         [Author("Frej")]
@@ -274,9 +255,10 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
             var result2 = page.currentVerticalPosition;
 
             Assert.Less(result1, result2);
+
+            canvas.Discard();
+            canvas.Dispose();
         }
-
-
 
         [Test]
         [Author("Frej Keyser")]
@@ -294,6 +276,9 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
 
             // Act & Assert
             Assert.Throws<ArgumentException>(() => page.Render());
+
+            canvas.Discard();
+            canvas.Dispose();
         }
 
 
@@ -312,6 +297,9 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
 
             //Assert
             Assert.NotZero(page.currentVerticalPosition);
+
+            canvas.Discard();
+            canvas.Dispose();
         }
 
 
@@ -337,31 +325,6 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
                 //Act
                 Colors.ToSKColor("invalid")
             );
-        }
-
-        [Test]
-        public void IntegratieTest()
-        {
-            PDForge.Create()
-                .AddPage(pageBuilder =>
-                {
-                    pageBuilder.AddBody(body =>
-                    {
-                        body.AddText(Placeholders.LoremIpsum,
-                            textBuilder => { textBuilder.SetItalics().SetUnderline().SetStrikethrough(); }
-                        )
-                        .AddText(Placeholders.LoremIpsum,
-                            builder => { builder.SetItalics().SetUnderline().SetStrikethrough(); })
-
-                        .AddText(Placeholders.LoremIpsum,
-                            builder => { builder.SetItalics().SetUnderline().SetStrikethrough().SetTextColor(Colors.Blue.Accent1).SetTextSize(14); })
-                        ;
-                    });
-                })
-                .GeneratePDF()
-                ;
-            ;
-
         }
 
     }
