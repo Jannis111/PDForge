@@ -1,6 +1,6 @@
 ﻿using SkiaSharp;
 
-namespace PDForgeAPI.Document.Interfaces
+namespace PDForgeAPI.Document.Document.Interfaces
 {
     public interface IDocumentCreator
     {

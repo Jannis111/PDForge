@@ -1,4 +1,4 @@
-using PDForgeAPI.Document.Interfaces;
+using PDForgeAPI.Document.Document.Interfaces;
 using PDForgeAPI.Document.Pages;
 using PDForgeAPI.Document.Pages.Components;
 using PDForgeAPI.Document.Pages.Components.Interfaces;

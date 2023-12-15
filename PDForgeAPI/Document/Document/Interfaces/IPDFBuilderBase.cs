@@ -1,7 +1,8 @@
 ﻿using PDForgeAPI.Document.Pages;
 using PDForgeAPI.Document.Pages.Components.Interfaces;
+using PDForgeAPI.Utility;
 
-namespace PDForgeAPI.Document.Interfaces
+namespace PDForgeAPI.Document.Document.Interfaces
 {
     public interface IPDFBuilderBase
     {
@@ -17,13 +18,13 @@ namespace PDForgeAPI.Document.Interfaces
 
         IPDFBuilderBase SetBackgroundImage(Stream imageStream);
 
-        IPDFBuilderBase SetBackgroundImage(Byte[] imageByteArray);
+        IPDFBuilderBase SetBackgroundImage(byte[] imageByteArray);
 
         IPDFBuilderBase SetBackgroundImage(string imagePath, double opacity);
 
         IPDFBuilderBase SetBackgroundImage(Stream imageStream, double opacity);
 
-        IPDFBuilderBase SetBackgroundImage(Byte[] imageByteArray, double opacity);
+        IPDFBuilderBase SetBackgroundImage(byte[] imageByteArray, double opacity);
 
         IPDFBuilderBase SetBackgroundColor(string hexCodeColor);
 
@@ -33,6 +34,6 @@ namespace PDForgeAPI.Document.Interfaces
 
         Stream SaveAsStream();
 
-        Byte[] SaveAsByteArray();
+        byte[] SaveAsByteArray();
     }
 }
