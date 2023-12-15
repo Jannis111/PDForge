@@ -84,5 +84,38 @@ namespace PDForgeAPI.unittests.Overige_functionele_eisen
             File.Delete(Path.Combine(customPath, customName + ".pdf"));
             document.Dispose();
         }
+
+        [Test]
+        [Author("Pascal")]
+        [Description("Overige functionele eis: Een ontwikkelaar kan aangeven waar de gegenereerde PDF wordt opgeslagen")]
+        public void WhenSaveAsByteArrayIsCalled_ReturnArrayWithPDF()
+        {
+            //Arrange
+            var creator = Substitute.For<IDocumentCreator>();
+            var closer = Substitute.For<IDocumentCloser>();
+            var stream = new MemoryStream();
+
+            document = SKDocument.CreatePdf(stream); //Set the stream for the mock to test this later
+            creator.CreateDocument(Arg.Any<Stream>(), Arg.Any<SKDocumentPdfMetadata>()).Returns(document);
+
+            pdf = new PDF();
+            pdf.documentCreator = creator;
+            pdf.documentCloser = closer;
+            pdf.stream = stream;
+
+            //Act
+            var result = pdf
+                .SetDocumentName("StreamTest")
+                .AddPage(page => { })
+                .SaveAsByteArray();
+
+            //Assert
+            Assert.NotNull(result);
+            Assert.That(result.GetType(), Is.EqualTo(typeof(byte[])));
+
+            //Clean up
+            document.Dispose();
+        }
+
     }
 }
