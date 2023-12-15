@@ -4,7 +4,6 @@ using NUnit.Framework;
 using PDForgeAPI.Document;
 using PDForgeAPI.Document.Document.Interfaces;
 using PDForgeAPI.Document.Exceptions.Image;
-using PDForgeAPI.Document.Interfaces;
 using PDForgeAPI.Utility;
 using SkiaSharp;
 using System.Reflection;
@@ -142,6 +141,21 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
 
         }
 
+        [Test]
+        [Author("Pascal")]
+        [Description("Extra functie: De ontwikkelaar geeft een afbeelding en een opacity mee.")]
+        public void WhenSetBackgroundImageAndOpacityCalled_ThenChangeVariableImageWithGivenOpacity()
+        {
+            // arrange
+            var opacity = 0.5;
 
+            //Act
+            pdf.SetBackgroundImage(filePath, opacity);
+
+            //Assert
+            Assert.IsNotNull(pdf.backgroundBuilder.image);
+            Assert.True(pdf.backgroundBuilder.image.GetType() == typeof(SKImage));
+
+        }
     }
 }
