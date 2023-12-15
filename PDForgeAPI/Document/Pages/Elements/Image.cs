@@ -1,3 +1,8 @@
+using PDForgeAPI.Document.Exceptions.Image;
+using PDForgeAPI.Document.Pages.Elements.Interfaces;
+using PDForgeAPI.Utility;
+using SkiaSharp;
+
 namespace PDForgeAPI.Document.Pages.Elements
 {
     public class Image : Element, IImageBuilder

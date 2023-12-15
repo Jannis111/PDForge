@@ -1,10 +1,19 @@
-﻿namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
+﻿using FluentAssertions;
+using NSubstitute;
+using NUnit.Framework;
+using PDForgeAPI.Document;
+using PDForgeAPI.Document.Exceptions.Image;
+using PDForgeAPI.Document.Interfaces;
+using PDForgeAPI.Utility;
+using SkiaSharp;
+using System.Reflection;
+
+namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
 {
 
     public class GenereerPDFMetAchtergrond
     {
         string filePath;
-        string wrongFileFilePath;
         PDF pdf;
         SKDocument document;
 
@@ -21,7 +30,6 @@
             var directory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location).Replace(@"file:/", string.Empty);
             var directoryOffimageFolder = directory.Replace(@"/bin/Debug/net7.0", string.Empty);
             filePath = Path.Combine(directoryOffimageFolder, "Usecase Genereer PDF met Achtergrond/images/Bill.jpeg");
-            wrongFileFilePath = Path.Combine(directoryOffimageFolder, "Usecase Genereer PDF met Achtergrond/images/test.docx");
         }
 
         [TearDown]
