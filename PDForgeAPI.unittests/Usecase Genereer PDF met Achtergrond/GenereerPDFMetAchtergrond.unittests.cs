@@ -2,6 +2,7 @@
 using NSubstitute;
 using NUnit.Framework;
 using PDForgeAPI.Document;
+using PDForgeAPI.Document.Document.Interfaces;
 using PDForgeAPI.Document.Exceptions.Image;
 using PDForgeAPI.Document.Interfaces;
 using PDForgeAPI.Utility;
