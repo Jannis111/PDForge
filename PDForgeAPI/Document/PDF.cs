@@ -30,6 +30,8 @@ namespace PDForgeAPI.Document
 
         internal IDocumentCreator documentCreator = new DocumentCreator();
 
+        internal IDocumentCloser documentCloser = new DocumentCloser();
+
         internal object defaultHeaderConfig;
 
         internal Action<IHeaderBuilder> header;
@@ -86,8 +88,8 @@ namespace PDForgeAPI.Document
             {
                 throw new InvalidOperationException("No pages added to document");
             }
-            document.Close();
-            document.Dispose();
+
+            documentCloser.CloseDocument(this.document);
         }
 
         public IPDFBuilderBase SetMargins(float margin, Unit unit)

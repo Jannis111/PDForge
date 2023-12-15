@@ -62,7 +62,6 @@
 	</ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Overige functionele eisen\" />
     <Folder Include="UseCase Genereer PDF met Header\TestImages\" />
   </ItemGroup>
 
