@@ -27,15 +27,12 @@ namespace PDForgeAPI.Document.Interfaces
 
         IPDFBuilderBase SetBackgroundColor(string hexCodeColor);
 
-        /*
         void SaveToFilePath(string filePath);
 
-        
         void SaveToStream(Stream destinationStream);
 
         Stream SaveAsStream();
 
         Byte[] SaveAsByteArray();
-        */
     }
 }

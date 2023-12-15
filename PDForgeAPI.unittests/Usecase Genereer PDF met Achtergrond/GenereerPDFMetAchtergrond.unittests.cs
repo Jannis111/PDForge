@@ -1,7 +1,9 @@
 ﻿using FluentAssertions;
+using NSubstitute;
 using NUnit.Framework;
 using PDForgeAPI.Document;
 using PDForgeAPI.Document.Exceptions.Image;
+using PDForgeAPI.Document.Interfaces;
 using PDForgeAPI.Utility;
 using SkiaSharp;
 using System.Reflection;
@@ -11,22 +13,34 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
 
     public class GenereerPDFMetAchtergrond
     {
-
-        PDF document;
         string filePath;
         string wrongFileFilePath;
+        PDF pdf;
+        SKDocument document;
 
         [SetUp]
-        public void setup()
+        public void Setup()
         {
-            document = new PDF();
+            var creator = Substitute.For<IDocumentCreator>();
+            document = SKDocument.CreatePdf("tempTestFile.pdf");
+            creator.CreateDocument(Arg.Any<Stream>(), Arg.Any<SKDocumentPdfMetadata>()).Returns(document);
+
+            pdf = new PDF();
+            pdf.documentCreator = creator;
 
             var directory = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location).Replace(@"file:/", string.Empty);
             var directoryOffimageFolder = directory.Replace(@"/bin/Debug/net7.0", string.Empty);
             filePath = Path.Combine(directoryOffimageFolder, "Usecase Genereer PDF met Achtergrond/images/Bill.jpeg");
             wrongFileFilePath = Path.Combine(directoryOffimageFolder, "Usecase Genereer PDF met Achtergrond/images/test.docx");
+        }
 
+        [TearDown]
+        public void TearDown()
+        {
+            document.Dispose();
 
+            pdf = null;
+            File.Delete("tempTestFile.pdf");
         }
 
         [Test]
@@ -37,11 +51,11 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
 
 
             //Act
-            document.SetBackgroundColor(Colors.Blue.Accent1);
+            pdf.SetBackgroundColor(Colors.Blue.Accent1);
 
             //Assert
-            Assert.NotNull(document.backgroundBuilder);
-            document.backgroundBuilder.Should().NotBeNull();
+            Assert.NotNull(pdf.backgroundBuilder);
+            pdf.backgroundBuilder.Should().NotBeNull();
 
         }
 
@@ -54,9 +68,9 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
             string color = Colors.Blue.Accent1;
             SKColor expectedResult = Colors.ToSKColor(color);
             //Act
-            document.SetBackgroundColor(color);
+            pdf.SetBackgroundColor(color);
             //Assert
-            document.backgroundBuilder.color.Equals(expectedResult);
+            pdf.backgroundBuilder.color.Equals(expectedResult);
 
         }
 
@@ -66,7 +80,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
         public void WhenToSKColorCalledWrongHexCodeColor_ThenThrowException()
         {
             //Assert
-            Assert.Throws<ArgumentException>(() => document.SetBackgroundColor("test"));
+            Assert.Throws<ArgumentException>(() => pdf.SetBackgroundColor("test"));
 
         }
 
@@ -77,10 +91,10 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
         public void WhenSetBackgroundImageCalled_ThenCreateBackground()
         {
             //Act
-            var result = document.SetBackgroundImage(filePath);
+            var result = pdf.SetBackgroundImage(filePath);
 
             //Assert
-            Assert.IsNotNull(document.backgroundBuilder);
+            Assert.IsNotNull(pdf.backgroundBuilder);
 
         }
 
@@ -92,11 +106,11 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
         {
             // arrange
 
-            document.SetBackgroundImage(filePath);
+            pdf.SetBackgroundImage(filePath);
 
 
             //Assert
-            Assert.IsNotNull(document.backgroundBuilder.image);
+            Assert.IsNotNull(pdf.backgroundBuilder.image);
 
 
         }
@@ -107,7 +121,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
         public void WhenSetBackgroundImageWrongPath_ThenThrowException()
         {
             //Assert
-            Assert.Throws<FileNotFoundException>(() => document.SetBackgroundImage("wrongPath"));
+            Assert.Throws<FileNotFoundException>(() => pdf.SetBackgroundImage("wrongPath"));
             //Act
 
 
@@ -123,7 +137,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_met_Achtergrond
             emptyStream.Write(new byte[0]);
 
             //Assert Act
-            Assert.Throws<ReadStreamErrorException>(() => document.SetBackgroundImage(emptyStream));
+            Assert.Throws<ReadStreamErrorException>(() => pdf.SetBackgroundImage(emptyStream));
 
 
 

@@ -1,5 +1,7 @@
-﻿using NUnit.Framework;
+﻿using NSubstitute;
+using NUnit.Framework;
 using PDForgeAPI.Document;
+using PDForgeAPI.Document.Interfaces;
 using PDForgeAPI.Document.Pages;
 using PDForgeAPI.Document.Pages.Elements.Table;
 using PDForgeAPI.Utility;
@@ -9,14 +11,34 @@ namespace PDForgeAPI.Usecase_tabel_toevoegen
 {
     public class GenereerTabel
     {
+        PDF pdf;
         Page page;
-
+        SKDocument document;
 
         [SetUp]
         public void Setup()
         {
+            var creator = Substitute.For<IDocumentCreator>();
+            document = SKDocument.CreatePdf("tempTestFile.pdf");
+            creator.CreateDocument(Arg.Any<Stream>(), Arg.Any<SKDocumentPdfMetadata>()).Returns(document);
+
+            pdf = new PDF();
+            pdf.documentCreator = creator;
+
             var canvas = new SKCanvas(new SKBitmap(800, 800));
             page = new Page(canvas, 72);
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            document.Dispose();
+
+            page.canvas.Discard();
+            page.canvas.Dispose();
+
+            pdf = null;
+            File.Delete("tempTestFile.pdf");
         }
 
         [Test]

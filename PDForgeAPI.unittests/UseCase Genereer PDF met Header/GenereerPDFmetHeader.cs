@@ -1,13 +1,39 @@
-﻿using NUnit.Framework;
+﻿using NSubstitute;
+using NUnit.Framework;
 using PDForgeAPI.Document;
+using PDForgeAPI.Document.Interfaces;
 using PDForgeAPI.Document.Pages.Components;
 using PDForgeAPI.Document.Pages.Components.Interfaces;
 using PDForgeAPI.Utility;
+using SkiaSharp;
 
 namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
 {
     public class GenereerPDFmetHeader
     {
+        PDF pdf;
+        SKDocument document;
+
+        [SetUp]
+        public void Setup()
+        {
+            var creator = Substitute.For<IDocumentCreator>();
+            document = SKDocument.CreatePdf("tempTestFile.pdf");
+            creator.CreateDocument(Arg.Any<Stream>(), Arg.Any<SKDocumentPdfMetadata>()).Returns(document);
+
+            pdf = new PDF();
+            pdf.documentCreator = creator;
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            document.Close();
+            document.Dispose();
+
+            pdf = null;
+            File.Delete("tempTestFile.pdf");
+        }
 
         [Test]
         [Author("Can")]
@@ -20,7 +46,7 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
 
 
             //Act
-            var result = (PDF)PDForge.Create()
+            var result = (PDF)pdf
                 .SetDefaultHeader(headerActions);
 
 
@@ -36,8 +62,7 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
         {
             Assert.DoesNotThrow(() =>
             //Act
-            PDForge
-                .Create()
+            pdf
                 .AddPage((page) => { })
             );
         }
@@ -51,7 +76,7 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
 
             //Arrange Act
             var CurrentVPos = 4 * 72f;
-            var result = (PDF)PDForge.Create()
+            var result = (PDF)pdf
                 .SetDefaultHeader(headerActions =>
                             headerActions
                             .SetMargins(4, Unit.INCH))
@@ -75,7 +100,7 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
 
             //Act
             var margin = 0.5 * 72f;
-            var result = (PDF)PDForge.Create()
+            var result = (PDF)pdf
                 .SetDefaultHeader(headerActions =>
                             headerActions
                             .AddText("Default Header", text => { })
@@ -98,12 +123,12 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
             //Assert
             Assert.Throws<ArgumentException>(() =>
                       //Act
-                      PDForge.Create()
+                      pdf
                         .SetDimensions(500, 100, Unit.CM)
                         .SetMargins(5, Unit.CM)
                         .SetDefaultHeader(headerActions =>
                             headerActions
-                            .SetMargins(1000000000000, Unit.INCH))
+                            .SetMargins(100000, Unit.INCH))
                         .AddPage((page) => { })
                         );
 
@@ -121,7 +146,7 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
             //Act Assert
             Assert.DoesNotThrow(() =>
               {
-                  PDForge.Create()
+                  pdf
                       .SetDocumentName("Header-test-image")
 
                       //.SetBackgroundImage(@"C:\Users\zeyne\Downloads\pdf.webp")
@@ -187,7 +212,7 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
             //Act Assert
             Assert.DoesNotThrow(() =>
             {
-                PDForge.Create()
+                pdf
                 .SetDimensions(500, 100, Unit.CM)
                 .SetMargins(5, Unit.CM)
                 .SetDefaultHeader(headerActions =>
@@ -216,7 +241,7 @@ namespace PDForgeAPI.UseCase_Genereer_PDF_met_Header
 
             Assert.DoesNotThrow(() =>
             {
-                PDForge.Create()
+                pdf
                     .SetDocumentName("header test")
                     .SetDefaultHeader(header =>
                     {

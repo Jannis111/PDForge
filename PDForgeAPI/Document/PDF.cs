@@ -10,7 +10,7 @@ namespace PDForgeAPI.Document
     public class PDF : IPDFBuilder
     {
 
-        private int nPages = 0;
+        internal int nPages = 0;
 
         private const float cmConvert = 28.3464566929f;
 
@@ -27,6 +27,8 @@ namespace PDForgeAPI.Document
         internal float margin = 72;
 
         internal Stream stream;
+
+        internal IDocumentCreator documentCreator = new DocumentCreator();
 
         internal object defaultHeaderConfig;
 
@@ -85,6 +87,7 @@ namespace PDForgeAPI.Document
                 throw new InvalidOperationException("No pages added to document");
             }
             document.Close();
+            document.Dispose();
         }
 
         public IPDFBuilderBase SetMargins(float margin, Unit unit)
@@ -119,11 +122,9 @@ namespace PDForgeAPI.Document
                 Creation = DateTime.Now
             };
 
-            //this.stream = new MemoryStream();
+            this.stream = new MemoryStream();
 
-            //return SKDocument.CreatePdf(this.stream, metadata);
-
-            return SKDocument.CreatePdf(name + ".pdf", metadata);
+            return documentCreator.CreateDocument(stream, metadata);
         }
 
 
@@ -216,6 +217,9 @@ namespace PDForgeAPI.Document
 
             // Copy the content of the existing stream to the file stream
             this.stream.CopyTo(fileStream);
+
+            stream.Close();
+            stream.Dispose();
         }
 
         public void SaveToStream(Stream destinationStream)
@@ -230,6 +234,9 @@ namespace PDForgeAPI.Document
 
             // Copy the contents of the source stream to the destination stream
             stream.CopyTo(destinationStream);
+
+            stream.Close();
+            stream.Dispose();
         }
 
         public Stream SaveAsStream()
@@ -243,7 +250,12 @@ namespace PDForgeAPI.Document
         {
             CloseDocument();
 
-            return ((MemoryStream)stream).ToArray();
+            var byteArray = ((MemoryStream)stream).ToArray();
+
+            stream.Close();
+            stream.Dispose();
+
+            return byteArray;
         }
     }
 }

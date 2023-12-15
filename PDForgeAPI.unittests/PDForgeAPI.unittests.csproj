@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net7.0</TargetFramework>
+	<TargetFramework>net7.0</TargetFramework>
 	<RootNamespace>PDForgeAPI</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
@@ -62,6 +62,7 @@
 	</ItemGroup>
 
   <ItemGroup>
+    <Folder Include="Overige functionele eisen\" />
     <Folder Include="UseCase Genereer PDF met Header\TestImages\" />
   </ItemGroup>
 
