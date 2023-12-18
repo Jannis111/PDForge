@@ -1,17 +1,21 @@
-﻿using NUnit.Framework;
+﻿using NSubstitute;
+using NUnit.Framework;
 using NUnit.Framework.Internal;
 using PDForgeAPI.Document;
+using PDForgeAPI.Document.Document.Interfaces;
 using PDForgeAPI.Document.Pages.Components;
 using PDForgeAPI.Document.Pages.Components.Interfaces;
 using PDForgeAPI.Document.Pages.Elements;
 using PDForgeAPI.Document.Pages.Elements.PageNumber;
 using PDForgeAPI.Utility;
+using SkiaSharp;
 
 namespace PDForgeAPI.Usecase_Genereer_PDF_met_Footer;
 
 public class GenereerPDFmetFooter
 {
     PDF pdfInstance;
+    SKDocument document;
     Action<IFooterBuilder> defaultFooterAction;
     Footer footerInstance;
 
@@ -19,9 +23,25 @@ public class GenereerPDFmetFooter
     [SetUp]
     public void SetUp()
     {
-        pdfInstance = (PDF)PDForge.Create();
+        var creator = Substitute.For<IDocumentCreator>();
+        document = SKDocument.CreatePdf("tempTestFile.pdf");
+        creator.CreateDocument(Arg.Any<Stream>(), Arg.Any<SKDocumentPdfMetadata>()).Returns(document);
+
+        pdfInstance = new PDF();
+        pdfInstance.documentCreator = creator;
+
         defaultFooterAction = footer => footer.SetMargins(1, Unit.INCH);
         footerInstance = new Footer(1);
+    }
+
+    [TearDown]
+    public void TearDown()
+    {
+        document.Close();
+        document.Dispose();
+
+        pdfInstance = null;
+        File.Delete("tempTestFile.pdf");
     }
 
     [Test]
