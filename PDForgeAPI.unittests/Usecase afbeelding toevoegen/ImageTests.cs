@@ -34,22 +34,6 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             container = null;
         }
 
-        // Method providing the test cases
-        private static IEnumerable<Object> testImages()
-        {
-            //filepath
-            yield return Path.Combine(TestContext.CurrentContext.TestDirectory, "Usecase afbeelding toevoegen", "TestImages", "PDForge.png");
-
-            //stream
-            yield return new MemoryStream(File.ReadAllBytes(Path.Combine(TestContext.CurrentContext.TestDirectory, "Usecase afbeelding toevoegen", "TestImages", "PDForge.png")));
-
-            //byte array
-            yield return File.ReadAllBytes(Path.Combine(TestContext.CurrentContext.TestDirectory, "Usecase afbeelding toevoegen", "TestImages", "PDForge.png"));
-
-            //SKImage
-            yield return SKImage.FromEncodedData(Path.Combine(TestContext.CurrentContext.TestDirectory, "Usecase afbeelding toevoegen", "TestImages", "PDForge.png"));
-        }
-
         [Test]
         [Author("Frej Keyser")]
         [Description(
