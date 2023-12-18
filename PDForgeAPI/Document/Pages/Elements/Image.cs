@@ -214,6 +214,12 @@ namespace PDForgeAPI.Document.Pages.Elements
             return width / aspectRatio;
         }
 
+        public float Render(SKCanvas canvas, float currentVerticalPosition, float margin)
+        {
+            Draw(canvas, currentVerticalPosition, margin);
+            return GetLastY();
+        }
+
         public IImageBuilder SetDpi(int dpi)
         {
             this.dpi = dpi;

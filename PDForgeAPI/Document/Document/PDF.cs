@@ -38,6 +38,8 @@ namespace PDForgeAPI.Document
         internal Action<IHeaderBuilder> header;
 
         internal Background backgroundBuilder = new();
+        internal Action<IFooterBuilder> footer;
+
         public IPDFBuilderBase SetDocumentName(string name)
         {
             name = name.Replace(' ', '_');
@@ -49,20 +51,26 @@ namespace PDForgeAPI.Document
 
         public IPDFBuilderBase AddPage(Action<IPageBuilder> action)
         {
+            nPages++;
             this.document ??= CreateDocument();
             var canvas = document.BeginPage(width, height);
             var pageBuilder = new Page(canvas, margin);
+            pageBuilder.pageNumber = nPages;
 
             if (this.header != null)
             {
                 pageBuilder.defaultHeader = this.header;
+            }
+            if (this.footer != null)
+            {
+                pageBuilder.defaultFooter = this.footer;
             }
 
             pageBuilder.SetBackground(backgroundBuilder);
             action(pageBuilder);
             pageBuilder.Render();
             document.EndPage();
-            nPages++;
+            
             return this;
         }
 
@@ -137,15 +145,24 @@ namespace PDForgeAPI.Document
             headerAction(header);
             if (header.margin > this.height)
             {
+                throw new ArgumentException("Footeer margin is too big for this page");
+
+            }
+                this.header = headerAction;
+                return this;
+        }
+        
+        public IPDFBuilderBase SetDefaultFooter(Action<IFooterBuilder> footerAction)
+        {
+            Footer footer = new Footer(1);
+            footerAction(footer);
+            if (footer.upperMargin > this.height)
+            {
                 throw new ArgumentException("Margin is too big for this page");
 
             }
-            else
-            {
-                this.header = headerAction;
+                this.footer = footerAction;
                 return this;
-            }
-
         }
 
         public IPDFBuilderBase SetBackgroundImage(string imagePath)

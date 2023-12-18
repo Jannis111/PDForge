@@ -8,7 +8,7 @@ namespace PDForgeAPI.Document.Pages.Elements
     public class Text : Element, ITextBuilder
     {
         private SKPaint styling;
-        private string content;
+        internal string content;
         internal bool isUnderlined = false;
         internal bool isStrikethrough = false;
         internal Alignment alignment = Alignment.Left;
@@ -272,6 +272,12 @@ namespace PDForgeAPI.Document.Pages.Elements
             }
 
             return calculatedHeight + styling.FontSpacing;
+        }
+
+        public float Render(SKCanvas canvas, float currentVerticalPosition, float margin)
+        {
+            Draw(canvas, currentVerticalPosition, margin);
+            return GetLastY();
         }
     }
 }

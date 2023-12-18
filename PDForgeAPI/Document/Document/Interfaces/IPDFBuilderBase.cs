@@ -1,7 +1,4 @@
-﻿using PDForgeAPI.Document.Pages;
-using PDForgeAPI.Document.Pages.Components.Interfaces;
-
-namespace PDForgeAPI.Document.Document.Interfaces
+﻿namespace PDForgeAPI.Document.Document.Interfaces
 {
     public interface IPDFBuilderBase
     {
@@ -34,5 +31,7 @@ namespace PDForgeAPI.Document.Document.Interfaces
         Stream SaveAsStream();
 
         byte[] SaveAsByteArray();
+
+        IPDFBuilderBase SetDefaultFooter(Action<IFooterBuilder> footerAction);
     }
 }

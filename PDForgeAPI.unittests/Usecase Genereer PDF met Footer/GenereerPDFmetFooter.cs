@@ -1,0 +1,257 @@
+﻿using NUnit.Framework;
+using NUnit.Framework.Internal;
+using PDForgeAPI.Document;
+using PDForgeAPI.Document.Pages.Components;
+using PDForgeAPI.Document.Pages.Components.Interfaces;
+using PDForgeAPI.Document.Pages.Elements;
+using PDForgeAPI.Document.Pages.Elements.PageNumber;
+using PDForgeAPI.Utility;
+
+namespace PDForgeAPI.Usecase_Genereer_PDF_met_Footer;
+
+public class GenereerPDFmetFooter
+{
+    PDF pdfInstance;
+    Action<IFooterBuilder> defaultFooterAction;
+    Footer footerInstance;
+  
+
+    [SetUp]
+    public void SetUp()
+    {
+        pdfInstance = (PDF)PDForge.Create();
+        defaultFooterAction = footer => footer.SetMargins(1, Unit.INCH); 
+        footerInstance = new Footer(1);
+    }
+
+    [Test]
+    [Author("Can")]
+    [Description("1. De ontwikkelaar geeft aan een footer toe te willen voegen.")]
+    public void WhenSetDefaultFooterisCalled_ThenReturnLambdaContent()
+    {
+        var result = (PDF)pdfInstance
+            .SetDefaultFooter(defaultFooterAction);
+
+        //Assert
+        Assert.AreEqual(defaultFooterAction, result.footer);
+
+    }
+
+    [Test]
+    [Author("Can")]
+    [Description("Alternatief scenario: [Geen footer aangegeven]:")]
+    public void WhenSetDefaultFooterisNotCalled_ThenThrowNoException()
+    {
+        //Assert Act
+        Assert.DoesNotThrow(() =>
+            pdfInstance
+                    .AddPage((page) => { })
+                    .GeneratePDF());
+    }
+
+    [Test]
+    [Author("Can")]
+    [Description("De ontwikkelaar geeft de gewenste margins aan.")]
+    public void WhenSetMarginsisCalled_ThenReturnNewMargin()
+    {
+        //Arrange 
+        var margin = 4; //INCH
+        var expectedMargin = 4 * 72d;
+
+        //Act
+        var result = (PDF) pdfInstance
+              .SetDefaultFooter(footer =>
+              {
+                  footer.SetMargins(margin, Unit.INCH);
+              });
+
+        result.footer(footerInstance);
+
+        //Assert
+        var resultMargin = footerInstance.upperMargin;
+        Assert.AreEqual(expectedMargin, resultMargin);
+    }
+
+    [Test]
+    [Author("Can")]
+    [Description("Alternatief scenario: [Geen margins aangegeven]")]
+    public void WhenSetMarginsisNotCalled_ThenUseDefaultMargins()
+    {
+        //Arrange
+        var margin = 0.5 * 72d;
+
+        //Act
+        var result = (PDF) pdfInstance
+            .SetDefaultFooter(footer =>
+            {
+                footer.AddText("Test", text => { });
+            });
+
+        result.footer(footerInstance);
+
+        //Assert
+        Assert.AreEqual(margin, footerInstance.upperMargin);
+    }
+
+    [Test]
+    [Author("Pascal")]
+    [Description("Alternatief scenario: [Margin te groot voor de pagina]")]
+    public void WhenSetMarginsIsCalledWithTooLargeMargins_ThenThrowException()
+    {
+        //Arrange
+        var tooLargeMargin = 1000000;
+
+        //Assert
+        Assert.Throws<ArgumentException>(() =>
+                  //Act
+                  pdfInstance
+                    .SetDimensions(20, 10, Unit.CM)
+                    .SetMargins(2, Unit.CM)
+                    .SetDefaultHeader(headerActions =>
+                        headerActions
+                        .SetMargins(tooLargeMargin, Unit.INCH))
+                    .AddPage((page) => { })
+                    .GeneratePDF()
+                    );
+    }
+
+    [Test]
+    [Author("Pascal")]
+    [Description("De ontwikkelaar geeft aan paginanummering toe te willen voegen.")]
+    public void WhenAddPageNumberingisCalled_ThenReturnFooterWithPageNumbers()
+    {
+        //Arrange
+        var pageNr = 10;
+        var testFooter = new Footer(pageNr);
+        var style = Style.OnlyNumber;
+
+        //Act
+        testFooter.AddPageNumbering(style, text => { });
+
+        //Assert
+        Assert.IsTrue(testFooter.elements.Exists(element => element.GetType() == typeof(PageNumber)));
+        PageNumber pageNumber = (PageNumber)testFooter.elements.First(element => element.GetType() == typeof(PageNumber));
+        Assert.AreEqual(pageNumber.pageNr, pageNr);
+    }
+
+    [Test]
+    [Author("Pascal")]
+    [Description("Alternatief scenario: [De ontwikkelaar geeft aan geen paginanummering toe te willen voegen]")]
+    public void WhenAddPageNumberingisNotCalled_ThenReturnFooterWithoutPageNumbers()
+    {
+        //Assert
+        Assert.IsFalse(footerInstance.elements.Exists(element => element.GetType() == typeof(PageNumber)));
+    }
+
+    [Test]
+    [Author("Pascal")]
+    [Description("De ontwikkelaar geeft aan de gewenste elementen toe te voegen")]
+    public void WhenAddElementIsCalled_ReturnFooterWithAddedElement()
+    {
+        //Arrange
+        var text = "test";
+
+        //Act
+        footerInstance.AddText(text, text => { });
+
+        //Assert
+        Assert.IsTrue(footerInstance.elements.Exists(element => element.GetType() == typeof(Text)));
+
+        var footerText = (Text)footerInstance.elements.First(element => element.GetType() == typeof(Text));
+        Assert.AreEqual(footerText.content, text);
+    }
+
+
+
+    [Test]
+    [Author("Pascal")]
+    [Description("Alternatief scenario: [Geen elementen] ")]
+    public void WhenAddElementIsNotCalled_ReturnFooterWithoutAddedElement()
+    {
+        //Assert
+        Assert.IsFalse(footerInstance.elements.Exists(element => element.GetType() == typeof(Text)));
+    }
+    
+    [Test]
+    [Author("Can")]
+    [Description("Footer Integrataion test")]
+    public void WhenRenderIsCalled_ThenReturnSKDocumentWithRenderedHeader()
+    {
+        
+        File.Delete(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "footer_test.pdf"));
+        
+            PDForge.Create()
+                .SetDocumentName("footer_test")
+                .SetDefaultHeader(header =>
+                {
+                    header.SetMargins(0.5f, Unit.INCH)
+                        .AddText("HELLO WORLD!", text =>
+                        {
+                            text.SetTextSize(30)
+                                .SetFont(Fonts.TimesNewRoman)
+                                .SetBold()
+                                .SetTextColor(Colors.Black)
+                                .SetAlignment(Alignment.Center);
+                        });
+                })
+                .SetDefaultFooter(footer =>
+                {
+                    footer.SetMargins(1f, Unit.INCH)
+                        .AddPageNumbering(Style.RomanNumber, text =>
+                        {
+                            text.SetTextSize(10)
+                                .SetFont(Fonts.TimesNewRoman)
+                                .SetBold()
+                                .SetTextColor(Colors.Black)
+                                .SetAlignment(Alignment.Center);
+                        });
+                })
+                .AddPage(page =>
+                {
+                    page
+                        .AddBody(body =>
+                        {
+                            body.AddText(Placeholders.LoremIpsum, text =>
+                            {
+                                text.SetTextSize(30)
+                                    .SetFont(Fonts.TimesNewRoman)
+                                    .SetBold()
+                                    .SetTextColor(Colors.Red.Medium)
+                                    .SetAlignment(Alignment.Center);
+                            });
+                        });
+                })
+                .AddPage(page =>
+                {
+                    page
+                        .AddBody(body =>
+                        {
+                            body.AddText("BODY TEXT", text =>
+                            {
+                                text.SetTextSize(30)
+                                    .SetFont(Fonts.TimesNewRoman)
+                                    .SetBold()
+                                    .SetTextColor(Colors.Red.Medium)
+                                    .SetAlignment(Alignment.Center);
+                            });
+                        });
+                })
+                .AddPage(page =>
+                {
+                    page
+                        .AddBody(body =>
+                        {
+                            body.AddText("BODY TEXT", text =>
+                            {
+                                text.SetTextSize(30)
+                                    .SetFont(Fonts.TimesNewRoman)
+                                    .SetBold()
+                                    .SetTextColor(Colors.Red.Medium)
+                                    .SetAlignment(Alignment.Center);
+                            });
+                        });
+                })
+                .GeneratePDF();
+        
+    }
+}
