@@ -28,5 +28,7 @@ namespace PDForgeAPI.Document.Interfaces
         IPDFBuilderBase SetBackgroundImage(Byte[] imageByteArray, double opacity);
 
         IPDFBuilderBase SetBackgroundColor(string hexCodeColor);
+        
+        IPDFBuilderBase SetDefaultFooter(Action<IFooterBuilder> footerAction);
     }
 }

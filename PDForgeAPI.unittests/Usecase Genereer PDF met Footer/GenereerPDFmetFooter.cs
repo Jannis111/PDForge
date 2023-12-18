@@ -5,6 +5,7 @@ using PDForgeAPI.Document.Pages.Components;
 using PDForgeAPI.Document.Pages.Components.Interfaces;
 using PDForgeAPI.Document.Pages.Elements;
 using PDForgeAPI.Document.Pages.Elements.PageNumber;
+using PDForgeAPI.Utility;
 
 namespace PDForgeAPI.Usecase_Genereer_PDF_met_Footer;
 
@@ -169,5 +170,88 @@ public class GenereerPDFmetFooter
     {
         //Assert
         Assert.IsFalse(footerInstance.elements.Exists(element => element.GetType() == typeof(Text)));
+    }
+    
+    [Test]
+    [Author("Can")]
+    [Description("Footer Integrataion test")]
+    public void WhenRenderIsCalled_ThenReturnSKDocumentWithRenderedHeader()
+    {
+        
+        File.Delete(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "footer_test.pdf"));
+        
+            PDForge.Create()
+                .SetDocumentName("footer_test")
+                .SetDefaultHeader(header =>
+                {
+                    header.SetMargins(0.5f, Unit.INCH)
+                        .AddText("HELLO WORLD!", text =>
+                        {
+                            text.SetTextSize(30)
+                                .SetFont(Fonts.TimesNewRoman)
+                                .SetBold()
+                                .SetTextColor(Colors.Black)
+                                .SetAlignment(Alignment.Center);
+                        });
+                })
+                .SetDefaultFooter(footer =>
+                {
+                    footer.SetMargins(0.5f, Unit.INCH)
+                        .AddPageNumbering(Style.RomanNumber, text =>
+                        {
+                            text.SetTextSize(10)
+                                .SetFont(Fonts.TimesNewRoman)
+                                .SetBold()
+                                .SetTextColor(Colors.Black)
+                                .SetAlignment(Alignment.Center);
+                        });
+                })
+                .AddPage(page =>
+                {
+                    page
+                        .AddBody(body =>
+                        {
+                            body.AddText("BODY TEXT", text =>
+                            {
+                                text.SetTextSize(30)
+                                    .SetFont(Fonts.TimesNewRoman)
+                                    .SetBold()
+                                    .SetTextColor(Colors.Red.Medium)
+                                    .SetAlignment(Alignment.Center);
+                            });
+                        });
+                })
+                .AddPage(page =>
+                {
+                    page
+                        .AddBody(body =>
+                        {
+                            body.AddText("BODY TEXT", text =>
+                            {
+                                text.SetTextSize(30)
+                                    .SetFont(Fonts.TimesNewRoman)
+                                    .SetBold()
+                                    .SetTextColor(Colors.Red.Medium)
+                                    .SetAlignment(Alignment.Center);
+                            });
+                        });
+                })
+                .AddPage(page =>
+                {
+                    page
+                        .AddBody(body =>
+                        {
+                            body.AddText("BODY TEXT", text =>
+                            {
+                                text.SetTextSize(30)
+                                    .SetFont(Fonts.TimesNewRoman)
+                                    .SetBold()
+                                    .SetTextColor(Colors.Red.Medium)
+                                    .SetAlignment(Alignment.Center);
+                            });
+                        });
+                })
+                .GeneratePDF();
+        
     }
 }

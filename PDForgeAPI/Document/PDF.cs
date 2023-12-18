@@ -79,6 +79,10 @@ namespace PDForgeAPI.Document
             {
                 pageBuilder.defaultHeader = this.header;
             }
+            if (this.footer != null)
+            {
+                pageBuilder.defaultFooter = this.footer;
+            }
 
             pageBuilder.SetBackground(backgroundBuilder);
             action(pageBuilder);

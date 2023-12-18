@@ -39,6 +39,7 @@ namespace PDForgeAPI.Document.Pages
         public void Render()
         {
             CheckDefaultHeader();
+            CheckDefaultFooter();
             ReorganizeContainerOrder();
 
             foreach (var container in containers)
@@ -98,7 +99,7 @@ namespace PDForgeAPI.Document.Pages
         {
             if (!(containers.Exists(obj => obj.GetType() == typeof(Footer))) && this.defaultFooter != null)
             {
-                var footer = new Footer(1);
+                var footer = new Footer(pageNumber);
                 this.defaultFooter(footer);
                 containers.Add(footer);
             }
