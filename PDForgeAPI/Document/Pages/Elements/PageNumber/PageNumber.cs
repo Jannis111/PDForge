@@ -7,7 +7,7 @@ namespace PDForgeAPI.Document.Pages.Elements.PageNumber;
 public class PageNumber : IPageNumberBuilder, Element
 {
     internal int pageNr;
-    internal String pageNumberText;
+    internal Text pageNumberText;
     
     public PageNumber(int pageNr)
     {
@@ -19,27 +19,29 @@ public class PageNumber : IPageNumberBuilder, Element
        var pageNumberText = new Text(text);
        pageNumberText.SetAlignment(Alignment.Center);
        textConfiguration(pageNumberText);
+       this.pageNumberText = pageNumberText;
        return this;
    }
 
    public void Draw(SKCanvas canvas, float lastYPosition, float margin)
    {
-       throw new NotImplementedException();
+       pageNumberText.Draw(canvas, lastYPosition, margin);
+       
    }
 
    public void Draw(SKCanvas canvas, SKRect container)
    {
-       throw new NotImplementedException();
+       pageNumberText.Draw(canvas, container);
    }
 
    public float GetLastY()
    {
-       throw new NotImplementedException();
+         return pageNumberText.GetLastY();
    }
 
    public float CalculateHeight(float width)
    {
-       throw new NotImplementedException();
+       return pageNumberText.CalculateHeight(width);
    }
 
    public float Render(SKCanvas canvas, float currentVerticalPosition, float margin)
