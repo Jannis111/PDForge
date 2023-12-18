@@ -44,6 +44,15 @@ public class GenereerPDFmetFooter
         File.Delete("tempTestFile.pdf");
     }
 
+    // Method providing the test cases
+    private static IEnumerable<PageNumberStyle> testStyles()
+    {
+        yield return Style.OnlyNumber;
+        yield return Style.RomanNumber;
+        yield return Style.NumberWrittenOut;
+        yield return Style.OnlyNumberInBrackets;
+    }
+
     [Test]
     [Author("Can")]
     [Description("1. De ontwikkelaar geeft aan een footer toe te willen voegen.")]
@@ -135,14 +144,14 @@ public class GenereerPDFmetFooter
     }
 
     [Test]
+    [TestCaseSource(nameof(testStyles))]
     [Author("Pascal")]
     [Description("De ontwikkelaar geeft aan paginanummering toe te willen voegen.")]
-    public void WhenAddPageNumberingisCalled_ThenReturnFooterWithPageNumbers()
+    public void WhenAddPageNumberingisCalled_ThenReturnFooterWithPageNumbers(PageNumberStyle style)
     {
         //Arrange
         var pageNr = 10;
         var testFooter = new Footer(pageNr);
-        var style = Style.OnlyNumber;
 
         //Act
         testFooter.AddPageNumbering(style, text => { });
