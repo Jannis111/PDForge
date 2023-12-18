@@ -2,18 +2,11 @@
 
 namespace PDForgeAPI.Document.Pages.Elements.PageNumber;
 
-public interface IPageNumberStyle
+public interface PageNumberStyle
 {
-    internal String text;
-    
-    
-    public IPageNumberStyle CreatePageNumberObject(int pageNr, Action<ITextBuilder> textConfiguration)
-    {
-        return this;
-    }
-    
-    public IPageNumberStyle CreatePageNumberString(int pagenr)
-    {
-        return this;
-    }
+
+    public IPageNumberStyle CreatePageNumberObject(int pageNr, Action<ITextBuilder> textConfiguration);
+
+
+    public IPageNumberStyle CreatePageNumberString(int pagenr);
 }

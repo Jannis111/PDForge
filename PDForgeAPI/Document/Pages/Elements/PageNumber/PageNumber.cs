@@ -4,7 +4,7 @@ namespace PDForgeAPI.Document.Pages.Elements.PageNumber;
 
 public class PageNumber : IPageNumberBuilder
 {
-    private int pageNr;
+    internal int pageNr;
     internal String pageNumberText;
     
     public PageNumber(int pageNr)
@@ -16,12 +16,10 @@ public class PageNumber : IPageNumberBuilder
    {
        pageNumberText = new Text(textConfiguration);
        pageNumberText.SetAlignment(Alignment.Center);
-       return this;
-   }
-
-   public void textConfiguration(PageNumberText)
-   {
        
+       textConfiguration(pageNumberText);
+       
+       return this;
    }
    
 }
