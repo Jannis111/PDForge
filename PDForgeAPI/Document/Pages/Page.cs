@@ -100,6 +100,16 @@ namespace PDForgeAPI.Document.Pages
                 containers.Add(header);
             }
         }
+        
+        private void CheckDefaultFooter()
+        {
+            if (!(containers.Exists(obj => obj.GetType() == typeof(Footer))) && this.defaultFooter != null)
+            {
+                var footer = new Footer();
+                this.defaultFooter(footer);
+                containers.Add(footer);
+            }
+        }
 
         public IPageBuilder AddHeader(Action<IHeaderBuilder> headerActions)
         {
@@ -119,10 +129,10 @@ namespace PDForgeAPI.Document.Pages
             return this;
         }
 
-        public IPageBuilder AddFooter(Action<ElementContainer> configureFooter)
+        public IPageBuilder AddFooter(Action<IFooterBuilder> footerActions)
         {
-            ElementContainer footer = new Footer();
-            configureFooter(footer);
+            Footer footer = new ();
+            footerActions(footer);
             containers.Add(footer);
             return this;
         }
