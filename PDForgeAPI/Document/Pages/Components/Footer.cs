@@ -38,10 +38,8 @@ namespace PDForgeAPI.Document.Pages.Components
             {
                 case Unit.CM:
                     return margin * 28.3464566929;
-                    break;
                 case Unit.INCH:
                     return margin * 72;
-                    break;
                 default:
                     break;
             }
