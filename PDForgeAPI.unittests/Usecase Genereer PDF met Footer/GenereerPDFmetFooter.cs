@@ -196,7 +196,7 @@ public class GenereerPDFmetFooter
                 })
                 .SetDefaultFooter(footer =>
                 {
-                    footer.SetMargins(0.5f, Unit.INCH)
+                    footer.SetMargins(1f, Unit.INCH)
                         .AddPageNumbering(Style.RomanNumber, text =>
                         {
                             text.SetTextSize(10)
@@ -211,7 +211,7 @@ public class GenereerPDFmetFooter
                     page
                         .AddBody(body =>
                         {
-                            body.AddText("BODY TEXT", text =>
+                            body.AddText(Placeholders.LoremIpsum, text =>
                             {
                                 text.SetTextSize(30)
                                     .SetFont(Fonts.TimesNewRoman)

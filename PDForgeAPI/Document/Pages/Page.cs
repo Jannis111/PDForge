@@ -75,7 +75,7 @@ namespace PDForgeAPI.Document.Pages
                     {
                         containerFooter = (Footer)container;
                         containers.Remove(container);
-                        containers.Insert(containers.Count - 1, containerFooter);
+                        containers.Insert(containers.Count, containerFooter);
                     }
                     else
                     {
