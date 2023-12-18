@@ -2,6 +2,7 @@ using PDForgeAPI.Document.Pages.Components.Interfaces;
 using PDForgeAPI.Document.Pages.Elements;
 using PDForgeAPI.Document.Pages.Elements.Interfaces;
 using PDForgeAPI.Document.Pages.Elements.PageNumber;
+using SkiaSharp;
 
 namespace PDForgeAPI.Document.Pages.Components
 {
@@ -47,6 +48,13 @@ namespace PDForgeAPI.Document.Pages.Components
             }
 
             return margin;
+        }
+        
+        public override float Render(SKCanvas canvas, float currentVerticalPosition, float margin)
+        {
+            currentVerticalPosition += (float)this.upperMargin;
+            currentVerticalPosition = base.Render(canvas, currentVerticalPosition, margin);
+            return currentVerticalPosition += (float )this.upperMargin;
         }
     }
 }

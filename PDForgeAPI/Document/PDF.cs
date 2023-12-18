@@ -69,9 +69,11 @@ namespace PDForgeAPI.Document
 
         public IPDFBuilderBase AddPage(Action<IPageBuilder> action)
         {
+            nPages++;
             this.document ??= CreateDocument();
             var canvas = document.BeginPage(width, height);
             var pageBuilder = new Page(canvas, margin);
+            pageBuilder.pageNumber = nPages;
 
             if (this.header != null)
             {
@@ -82,7 +84,7 @@ namespace PDForgeAPI.Document
             action(pageBuilder);
             pageBuilder.Render();
             document.EndPage();
-            nPages++;
+            
             return this;
         }
 

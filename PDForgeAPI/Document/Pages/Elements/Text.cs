@@ -273,6 +273,12 @@ namespace PDForgeAPI.Document.Pages.Elements
 
             return calculatedHeight + styling.FontSpacing;
         }
+
+        public float Render(SKCanvas canvas, float currentVerticalPosition, float margin)
+        {
+            Draw(canvas, currentVerticalPosition, margin);
+            return GetLastY();
+        }
     }
 }
 

@@ -9,10 +9,13 @@ namespace PDForgeAPI.Document.Pages
     {
         internal SKCanvas canvas;
         internal Action<IHeaderBuilder> defaultHeader;
+        internal Action<IFooterBuilder> defaultFooter;
         private Background background = new();
         internal float currentVerticalPosition;
         internal float margin;
         internal List<ElementContainer> containers = new();
+        
+        internal int pageNumber;
 
         public Page(SKCanvas page, float margin)
         {
@@ -40,17 +43,7 @@ namespace PDForgeAPI.Document.Pages
 
             foreach (var container in containers)
             {
-
-                foreach (var element in container.elements)
-                {
-                    element.Draw(canvas, currentVerticalPosition, margin);
-                    currentVerticalPosition = element.GetLastY();
-                }
-
-                if (container.GetType() == typeof(Header))
-                {
-                    currentVerticalPosition += ((Header)container).margin;
-                }
+                currentVerticalPosition = container.Render(canvas, currentVerticalPosition, margin);
             }
         }
 
@@ -105,12 +98,12 @@ namespace PDForgeAPI.Document.Pages
         {
             if (!(containers.Exists(obj => obj.GetType() == typeof(Footer))) && this.defaultFooter != null)
             {
-                var footer = new Footer();
+                var footer = new Footer(1);
                 this.defaultFooter(footer);
                 containers.Add(footer);
             }
         }
-
+        
         public IPageBuilder AddHeader(Action<IHeaderBuilder> headerActions)
         {
 
@@ -131,7 +124,7 @@ namespace PDForgeAPI.Document.Pages
 
         public IPageBuilder AddFooter(Action<IFooterBuilder> footerActions)
         {
-            Footer footer = new ();
+            Footer footer = new Footer(pageNumber);
             footerActions(footer);
             containers.Add(footer);
             return this;

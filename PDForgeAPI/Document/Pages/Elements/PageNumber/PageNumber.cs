@@ -41,4 +41,11 @@ public class PageNumber : IPageNumberBuilder, Element
    {
        throw new NotImplementedException();
    }
+
+   public float Render(SKCanvas canvas, float currentVerticalPosition, float margin)
+   {
+       var tempPosition = canvas.LocalClipBounds.Height - margin - CalculateHeight(canvas.LocalClipBounds.Width);
+       Draw(canvas, tempPosition, margin);
+       return currentVerticalPosition;
+   }
 }
