@@ -16,6 +16,8 @@ namespace PDForgeAPI.Document.Document.Interfaces
 
         new IPDFBuilderBase SetDefaultHeader(Action<IHeaderBuilder> headerAction);
 
+        new IPDFBuilderBase SetDefaultFooter(Action<IFooterBuilder> footerAction);
+
         new IPDFBuilderBase SetBackgroundImage(string imagePath);
 
         new IPDFBuilderBase SetBackgroundImage(Stream imageStream);

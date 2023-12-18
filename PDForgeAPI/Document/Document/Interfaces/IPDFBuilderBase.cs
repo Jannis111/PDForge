@@ -1,4 +1,7 @@
-﻿namespace PDForgeAPI.Document.Document.Interfaces
+﻿using PDForgeAPI.Document.Pages;
+using PDForgeAPI.Document.Pages.Components.Interfaces;
+
+namespace PDForgeAPI.Document.Document.Interfaces
 {
     public interface IPDFBuilderBase
     {
@@ -9,6 +12,8 @@
         IPDFBuilderBase SetMargins(float margin, Unit unit);
 
         IPDFBuilderBase SetDefaultHeader(Action<IHeaderBuilder> headerAction);
+
+        IPDFBuilderBase SetDefaultFooter(Action<IFooterBuilder> footerAction);
 
         IPDFBuilderBase SetBackgroundImage(string imagePath);
 
@@ -31,7 +36,5 @@
         Stream SaveAsStream();
 
         byte[] SaveAsByteArray();
-
-        IPDFBuilderBase SetDefaultFooter(Action<IFooterBuilder> footerAction);
     }
 }
