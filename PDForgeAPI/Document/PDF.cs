@@ -34,6 +34,8 @@ namespace PDForgeAPI.Document
         internal Action<IHeaderBuilder> header;
 
         internal Background backgroundBuilder = new();
+        internal Action<IFooterBuilder> footer;
+
         public IPDFBuilderBase SetDocumentName(string name)
         {
             name = name.Replace(' ', '_');
@@ -159,31 +161,24 @@ namespace PDForgeAPI.Document
             headerAction(header);
             if (header.margin > this.height)
             {
-                throw new ArgumentException("Margin is too big for this page");
+                throw new ArgumentException("Footeer margin is too big for this page");
 
             }
-            else
-            {
                 this.header = headerAction;
                 return this;
-            }
-
         }
         
         public IPDFBuilderBase SetDefaultFooter(Action<IFooterBuilder> footerAction)
         {
-            Footer footer = new Footer();
+            Footer footer = new Footer(1);
             footerAction(footer);
-            if (footer.margin > this.height)
+            if (footer.upperMargin > this.height)
             {
                 throw new ArgumentException("Margin is too big for this page");
 
             }
-            else
-            {
                 this.footer = footerAction;
                 return this;
-            }
         }
 
         public IPDFBuilderBase SetBackgroundImage(string imagePath)

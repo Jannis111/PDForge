@@ -2,7 +2,9 @@
 using NUnit.Framework.Internal;
 using PDForgeAPI.Document;
 using PDForgeAPI.Document.Pages.Components;
+using PDForgeAPI.Document.Pages.Components.Interfaces;
 using PDForgeAPI.Document.Pages.Elements;
+using PDForgeAPI.Document.Pages.Elements.PageNumber;
 
 namespace PDForgeAPI.Usecase_Genereer_PDF_met_Footer;
 
@@ -11,12 +13,13 @@ public class GenereerPDFmetFooter
     PDF pdfInstance;
     Action<IFooterBuilder> defaultFooterAction;
     Footer footerInstance;
+  
 
     [SetUp]
     public void SetUp()
     {
         pdfInstance = (PDF)PDForge.Create();
-        defaultFooterAction = footer => footer.SetMargins(1, Unit.INCH); testFooter = new Footer();
+        defaultFooterAction = footer => footer.SetMargins(1, Unit.INCH); 
         footerInstance = new Footer(1);
     }
 
@@ -25,7 +28,7 @@ public class GenereerPDFmetFooter
     [Description("1. De ontwikkelaar geeft aan een footer toe te willen voegen.")]
     public void WhenSetDefaultFooterisCalled_ThenReturnLambdaContent()
     {
-        var result = pdfInstance
+        var result = (PDF)pdfInstance
             .SetDefaultFooter(defaultFooterAction);
 
         //Assert
@@ -55,13 +58,13 @@ public class GenereerPDFmetFooter
         var expectedMargin = 4 * 72f;
 
         //Act
-        var result = pdfInstance
+        var result = (PDF) pdfInstance
               .SetDefaultFooter(defaultFooterAction);
 
         result.footer(footerInstance);
 
         //Assert
-        Assert.AreEqual(expectedMargin, footerInstance.margin);
+        Assert.AreEqual(expectedMargin, footerInstance.upperMargin);
     }
 
     [Test]
@@ -73,16 +76,16 @@ public class GenereerPDFmetFooter
         var margin = 0.5 * 72f;
 
         //Act
-        var result = pdfInstance
+        var result = (PDF) pdfInstance
             .SetDefaultFooter(footer =>
             {
-                .AddText("Test", text => { });
+                footer.AddText("Test", text => { });
             });
 
         result.footer(footerInstance);
 
         //Assert
-        Assert.AreEqual(margin, footerInstance.margin);
+        Assert.AreEqual(margin, footerInstance.upperMargin);
     }
 
     [Test]

@@ -11,6 +11,8 @@ namespace PDForgeAPI.Document.Pages
 
         IPageBuilder AddHeader(Action<IHeaderBuilder> headerActions);
 
+        IPageBuilder AddFooter(Action<IFooterBuilder> footerActions);
+
     }
 }
 
