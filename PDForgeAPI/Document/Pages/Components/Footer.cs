@@ -9,7 +9,7 @@ namespace PDForgeAPI.Document.Pages.Components
     public class Footer : IFooterBuilder
     {
         internal int pageNr;
-        internal double upperMargin;
+        internal double upperMargin = 0.5 * 72d;
 
 
         public Footer(int pageNumber)
@@ -20,8 +20,7 @@ namespace PDForgeAPI.Document.Pages.Components
 
         public override IFooterBuilder SetMargins(double margin, Unit unit)
         {
-            CalculateMarginPoints(margin, unit);
-            this.upperMargin = margin;
+            this.upperMargin = CalculateMarginPoints(margin, unit);
             return this;
         }
 

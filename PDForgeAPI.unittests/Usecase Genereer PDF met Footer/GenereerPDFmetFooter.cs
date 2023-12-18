@@ -54,17 +54,21 @@ public class GenereerPDFmetFooter
     public void WhenSetMarginsisCalled_ThenReturnNewMargin()
     {
         //Arrange 
-        var margin = 4;
-        var expectedMargin = 4 * 72f;
+        var margin = 4; //INCH
+        var expectedMargin = 4 * 72d;
 
         //Act
         var result = (PDF) pdfInstance
-              .SetDefaultFooter(defaultFooterAction);
+              .SetDefaultFooter(footer =>
+              {
+                  footer.SetMargins(margin, Unit.INCH);
+              });
 
         result.footer(footerInstance);
 
         //Assert
-        Assert.AreEqual(expectedMargin, footerInstance.upperMargin);
+        var resultMargin = footerInstance.upperMargin;
+        Assert.AreEqual(expectedMargin, resultMargin);
     }
 
     [Test]
@@ -73,7 +77,7 @@ public class GenereerPDFmetFooter
     public void WhenSetMarginsisNotCalled_ThenUseDefaultMargins()
     {
         //Arrange
-        var margin = 0.5 * 72f;
+        var margin = 0.5 * 72d;
 
         //Act
         var result = (PDF) pdfInstance
@@ -125,7 +129,8 @@ public class GenereerPDFmetFooter
 
         //Assert
         Assert.IsTrue(testFooter.elements.Exists(element => element.GetType() == typeof(PageNumber)));
-        Assert.AreEqual(testFooter.elements.First(element => element.GetType() == typeof(PageNumber)).pageNr, pageNr);
+        PageNumber pageNumber = (PageNumber)testFooter.elements.First(element => element.GetType() == typeof(PageNumber));
+        Assert.AreEqual(pageNumber.pageNr, pageNr);
     }
 
     [Test]
