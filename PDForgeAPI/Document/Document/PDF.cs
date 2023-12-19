@@ -140,26 +140,36 @@ namespace PDForgeAPI.Document.Document
 
         public IPDFBuilderBase SetDefaultHeader(Action<IHeaderBuilder> headerAction)
         {
-            Header header = new Header();
-            headerAction(header);
-            if (header.margin > height)
+            //Create temporary header object to check wich margin was submitted by user trough the lambda action
+            Header tempHeader = new Header();
+            headerAction(tempHeader);
+
+            //Check the margin of the header to make sure it fits on the page
+            if (tempHeader.margin > height)
             {
                 throw new ArgumentException("Footeer margin is too big for this page");
 
             }
+
+            //Save lambda for reuse when adding pages
             this.header = headerAction;
             return this;
         }
 
         public IPDFBuilderBase SetDefaultFooter(Action<IFooterBuilder> footerAction)
         {
-            Footer footer = new Footer(1);
-            footerAction(footer);
-            if (footer.upperMargin > height)
+            //Create temporary footer object to check wich margin was submitted by user trough the lambda action
+            Footer tempFooter = new Footer(1);
+            footerAction(tempFooter);
+
+            //Check the margin of the footer to make sure it fits on the page
+            if (tempFooter.upperMargin > height)
             {
                 throw new ArgumentException("Margin is too big for this page");
 
             }
+
+            //Save lambda for reuse when adding pages
             this.footer = footerAction;
             return this;
         }
