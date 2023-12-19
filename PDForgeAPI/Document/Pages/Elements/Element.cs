@@ -8,5 +8,7 @@ namespace PDForgeAPI.Document.Pages.Elements
         public void Draw(SKCanvas canvas, SKRect container);
         public float GetLastY();
         public float CalculateHeight(float width);
+
+        public float Render(SKCanvas canvas, float currentVerticalPosition, float margin);
     }
 }

@@ -26,13 +26,7 @@ namespace PDForgeAPI.Document.Interfaces
         IPDFBuilderBase SetBackgroundImage(Byte[] imageByteArray, double opacity);
 
         IPDFBuilderBase SetBackgroundColor(string hexCodeColor);
-
-        void SaveToFilePath(string filePath);
-
-        void SaveToStream(Stream destinationStream);
-
-        Stream SaveAsStream();
-
-        Byte[] SaveAsByteArray();
+        
+        IPDFBuilderBase SetDefaultFooter(Action<IFooterBuilder> footerAction);
     }
 }
