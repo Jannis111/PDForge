@@ -34,5 +34,7 @@ namespace PDForgeAPI.Document.Document.Interfaces
         Stream SaveAsStream();
 
         byte[] SaveAsByteArray();
+
+        void Preview();
     }
 }

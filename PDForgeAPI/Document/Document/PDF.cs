@@ -262,7 +262,7 @@ namespace PDForgeAPI.Document
             return byteArray;
         }
         
-        public void ShowInPreviewer()
+        public void Preview()
         {
             //document.Flush();
             
