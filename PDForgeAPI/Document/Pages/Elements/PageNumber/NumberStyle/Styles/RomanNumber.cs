@@ -1,6 +1,6 @@
 ﻿using PDForgeAPI.Document.Pages.Elements.Interfaces;
 
-namespace PDForgeAPI.Document.Pages.Elements.PageNumber.Styles;
+namespace PDForgeAPI.Document.Pages.Elements.PageNumber.NumberStyle.Styles;
 
 public class RomanNumber : PageNumberStyle
 {
@@ -8,9 +8,9 @@ public class RomanNumber : PageNumberStyle
     {
         var text = CreatePageNumberString(pageNr);
         PageNumber pageNumber = new PageNumber(pageNr);
-            
+
         pageNumber.AddPageNumberText(text, textConfiguration);
-            
+
         return pageNumber;
     }
 
@@ -18,7 +18,7 @@ public class RomanNumber : PageNumberStyle
     {
         return ConvertToRoman(pagenr);
     }
-        
+
     private string ConvertToRoman(int number)
     {
         if (number < 1 || number > 3999)

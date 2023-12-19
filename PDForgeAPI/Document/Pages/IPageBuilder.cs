@@ -6,7 +6,7 @@ namespace PDForgeAPI.Document.Pages
     {
 
         IPageBuilder AddBody(Action<ElementContainer> configureBody);
-        
+
 
         IPageBuilder AddHeader(Action<IHeaderBuilder> headerActions);
 

@@ -1,12 +1,11 @@
 using PDForgeAPI.Document.Document.Interfaces;
-using PDForgeAPI.Document.Interfaces;
 using PDForgeAPI.Document.Pages;
 using PDForgeAPI.Document.Pages.Components;
 using PDForgeAPI.Document.Pages.Components.Interfaces;
 using PDForgeAPI.Utility;
 using SkiaSharp;
 
-namespace PDForgeAPI.Document
+namespace PDForgeAPI.Document.Document
 {
     public class PDF : IPDFBuilder
     {
@@ -52,25 +51,25 @@ namespace PDForgeAPI.Document
         public IPDFBuilderBase AddPage(Action<IPageBuilder> action)
         {
             nPages++;
-            this.document ??= CreateDocument();
+            document ??= CreateDocument();
             var canvas = document.BeginPage(width, height);
             var pageBuilder = new Page(canvas, margin);
             pageBuilder.pageNumber = nPages;
 
-            if (this.header != null)
+            if (header != null)
             {
-                pageBuilder.defaultHeader = this.header;
+                pageBuilder.defaultHeader = header;
             }
-            if (this.footer != null)
+            if (footer != null)
             {
-                pageBuilder.defaultFooter = this.footer;
+                pageBuilder.defaultFooter = footer;
             }
 
             pageBuilder.SetBackground(backgroundBuilder);
             action(pageBuilder);
             pageBuilder.Render();
             document.EndPage();
-            
+
             return this;
         }
 
@@ -98,7 +97,7 @@ namespace PDForgeAPI.Document
                 throw new InvalidOperationException("No pages added to document");
             }
 
-            documentCloser.CloseDocument(this.document);
+            documentCloser.CloseDocument(document);
         }
 
         public IPDFBuilderBase SetMargins(float margin, Unit unit)
@@ -133,7 +132,7 @@ namespace PDForgeAPI.Document
                 Creation = DateTime.Now
             };
 
-            this.stream = new MemoryStream();
+            stream = new MemoryStream();
 
             return documentCreator.CreateDocument(stream, metadata);
         }
@@ -143,31 +142,31 @@ namespace PDForgeAPI.Document
         {
             Header header = new Header();
             headerAction(header);
-            if (header.margin > this.height)
+            if (header.margin > height)
             {
                 throw new ArgumentException("Footeer margin is too big for this page");
 
             }
-                this.header = headerAction;
-                return this;
+            this.header = headerAction;
+            return this;
         }
-        
+
         public IPDFBuilderBase SetDefaultFooter(Action<IFooterBuilder> footerAction)
         {
             Footer footer = new Footer(1);
             footerAction(footer);
-            if (footer.upperMargin > this.height)
+            if (footer.upperMargin > height)
             {
                 throw new ArgumentException("Margin is too big for this page");
 
             }
-                this.footer = footerAction;
-                return this;
+            this.footer = footerAction;
+            return this;
         }
 
         public IPDFBuilderBase SetBackgroundImage(string imagePath)
         {
-            this.backgroundBuilder = new Background();
+            backgroundBuilder = new Background();
             backgroundBuilder.SetBackgroundImage(ImageLoader.LoadImageFromFilePath(imagePath));
 
             return this;
@@ -175,15 +174,15 @@ namespace PDForgeAPI.Document
 
         public IPDFBuilderBase SetBackgroundImage(Stream imageStream)
         {
-            this.backgroundBuilder = new Background();
+            backgroundBuilder = new Background();
             backgroundBuilder.SetBackgroundImage(ImageLoader.LoadFromStream(imageStream));
 
             return this;
         }
 
-        public IPDFBuilderBase SetBackgroundImage(Byte[] imageByteArray)
+        public IPDFBuilderBase SetBackgroundImage(byte[] imageByteArray)
         {
-            this.backgroundBuilder = new Background();
+            backgroundBuilder = new Background();
             backgroundBuilder.SetBackgroundImage(ImageLoader.LoadFromByteArray(imageByteArray));
 
             return this;
@@ -191,7 +190,7 @@ namespace PDForgeAPI.Document
 
         public IPDFBuilderBase SetBackgroundImage(string imagePath, double opacity)
         {
-            this.backgroundBuilder = new Background();
+            backgroundBuilder = new Background();
             backgroundBuilder.SetBackgroundImage(ImageLoader.LoadImageFromFilePath(imagePath), opacity);
 
             return this;
@@ -199,7 +198,7 @@ namespace PDForgeAPI.Document
 
         public IPDFBuilderBase SetBackgroundImage(Stream imageStream, double opacity)
         {
-            this.backgroundBuilder = new Background();
+            backgroundBuilder = new Background();
             backgroundBuilder.SetBackgroundImage(ImageLoader.LoadFromStream(imageStream), opacity);
 
             return this;
@@ -207,7 +206,7 @@ namespace PDForgeAPI.Document
 
         public IPDFBuilderBase SetBackgroundImage(byte[] imageByteArray, double opacity)
         {
-            this.backgroundBuilder = new Background();
+            backgroundBuilder = new Background();
             backgroundBuilder.SetBackgroundImage(ImageLoader.LoadFromByteArray(imageByteArray), opacity);
 
             return this;
@@ -215,7 +214,7 @@ namespace PDForgeAPI.Document
 
         public IPDFBuilderBase SetBackgroundColor(string hexCodeColor)
         {
-            this.backgroundBuilder = new Background();
+            backgroundBuilder = new Background();
             backgroundBuilder.SetBackgroundColor(hexCodeColor);
             return this;
         }
@@ -233,10 +232,10 @@ namespace PDForgeAPI.Document
 
             using var fileStream = File.Create(filePath);
             // Reset the position of the stream to the beginning
-            this.stream.Seek(0, SeekOrigin.Begin);
+            stream.Seek(0, SeekOrigin.Begin);
 
             // Copy the content of the existing stream to the file stream
-            this.stream.CopyTo(fileStream);
+            stream.CopyTo(fileStream);
 
             stream.Close();
             stream.Dispose();

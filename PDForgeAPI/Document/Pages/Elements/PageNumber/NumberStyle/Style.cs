@@ -1,9 +1,8 @@
-﻿using PDForgeAPI.Document.Pages.Elements.Interfaces;
-using PDForgeAPI.Document.Pages.Elements.PageNumber.Styles;
+﻿using PDForgeAPI.Document.Pages.Elements.PageNumber.NumberStyle.Styles;
 
-namespace PDForgeAPI.Document.Pages.Elements.PageNumber;
+namespace PDForgeAPI.Document.Pages.Elements.PageNumber.NumberStyle;
 
-public static class Style 
+public static class Style
 {
     public static PageNumberStyle NumberWrittenOut => new NumberWrittenOut();
     public static PageNumberStyle RomanNumber => new RomanNumber();

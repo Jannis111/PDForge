@@ -14,7 +14,7 @@ namespace PDForgeAPI.Document.Pages
         internal float currentVerticalPosition;
         internal float margin;
         internal List<ElementContainer> containers = new();
-        
+
         internal int pageNumber;
 
         public Page(SKCanvas page, float margin)
@@ -94,7 +94,7 @@ namespace PDForgeAPI.Document.Pages
                 containers.Add(header);
             }
         }
-        
+
         private void CheckDefaultFooter()
         {
             if (!(containers.Exists(obj => obj.GetType() == typeof(Footer))) && this.defaultFooter != null)
@@ -104,7 +104,7 @@ namespace PDForgeAPI.Document.Pages
                 containers.Add(footer);
             }
         }
-        
+
         public IPageBuilder AddHeader(Action<IHeaderBuilder> headerActions)
         {
 

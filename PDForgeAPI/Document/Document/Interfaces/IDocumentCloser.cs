@@ -1,11 +1,6 @@
 ﻿using SkiaSharp;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
-namespace PDForgeAPI.Document.Interfaces
+namespace PDForgeAPI.Document.Document.Interfaces
 {
     public interface IDocumentCloser
     {

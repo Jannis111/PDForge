@@ -1,12 +1,14 @@
-﻿using NSubstitute;
+﻿
+
+using NSubstitute;
 using NUnit.Framework;
-using NUnit.Framework.Internal;
-using PDForgeAPI.Document;
+using PDForgeAPI.Document.Document;
 using PDForgeAPI.Document.Document.Interfaces;
 using PDForgeAPI.Document.Pages.Components;
 using PDForgeAPI.Document.Pages.Components.Interfaces;
 using PDForgeAPI.Document.Pages.Elements;
 using PDForgeAPI.Document.Pages.Elements.PageNumber;
+using PDForgeAPI.Document.Pages.Elements.PageNumber.NumberStyle;
 using PDForgeAPI.Utility;
 using SkiaSharp;
 
@@ -136,8 +138,8 @@ public class GenereerPDFmetFooter
                   pdfInstance
                     .SetDimensions(20, 10, Unit.CM)
                     .SetMargins(2, Unit.CM)
-                    .SetDefaultHeader(headerActions =>
-                        headerActions
+                    .SetDefaultFooter(footerActions =>
+                        footerActions
                         .SetMargins(tooLargeMargin, Unit.INCH))
                     .AddPage((page) => { })
                     );

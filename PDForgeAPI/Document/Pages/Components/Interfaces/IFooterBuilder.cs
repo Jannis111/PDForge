@@ -1,5 +1,6 @@
 ﻿using PDForgeAPI.Document.Pages.Elements.Interfaces;
-using PDForgeAPI.Document.Pages.Elements.PageNumber;
+using PDForgeAPI.Document.Pages.Elements.PageNumber.NumberStyle;
+using PDForgeAPI.Utility;
 
 namespace PDForgeAPI.Document.Pages.Components.Interfaces;
 

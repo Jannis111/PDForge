@@ -1,6 +1,5 @@
 using PDForgeAPI.Document.Pages.Elements;
 using PDForgeAPI.Document.Pages.Elements.Interfaces;
-using PDForgeAPI.Document.Pages.Elements.PageNumber;
 using PDForgeAPI.Document.Pages.Elements.Table;
 using SkiaSharp;
 
@@ -62,14 +61,14 @@ public class ElementContainer
         return this;
     }
 
-    public virtual float Render( SKCanvas canvas, float currentVerticalPosition, float margin)
+    public virtual float Render(SKCanvas canvas, float currentVerticalPosition, float margin)
     {
-          foreach (var element in elements)
-                {
-                    currentVerticalPosition = element.Render(canvas, currentVerticalPosition, margin);
-                }
+        foreach (var element in elements)
+        {
+            currentVerticalPosition = element.Render(canvas, currentVerticalPosition, margin);
+        }
 
-                return currentVerticalPosition;
+        return currentVerticalPosition;
     }
 }
 
