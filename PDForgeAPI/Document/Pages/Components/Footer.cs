@@ -51,9 +51,17 @@ namespace PDForgeAPI.Document.Pages.Components
 
         public override float Render(SKCanvas canvas, float currentVerticalPosition, float margin)
         {
-            currentVerticalPosition += (float)this.upperMargin;
-            currentVerticalPosition = base.Render(canvas, currentVerticalPosition, margin);
-            return currentVerticalPosition += (float)upperMargin;
+            //make sure the footer is drawn at the bottom of the page
+            var footerHeight = elements.Sum(e => e.CalculateHeight(canvas.LocalClipBounds.Width - margin * 2));
+            var footerVerticalPosition = canvas.LocalClipBounds.Height - footerHeight - margin;
+
+            //check if the footer isn't too large to fit on the page given the desired upper margin
+            if (footerVerticalPosition < currentVerticalPosition + upperMargin)
+            {
+                throw new ArgumentException("The footer is too large to fit on the page with the desired footer upper margin!");
+            }
+
+            return base.Render(canvas, footerVerticalPosition, margin);
         }
     }
 }

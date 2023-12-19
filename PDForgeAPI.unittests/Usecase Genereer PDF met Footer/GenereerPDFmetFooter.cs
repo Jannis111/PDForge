@@ -234,6 +234,11 @@ public class GenereerPDFmetFooter
                             .SetBold()
                             .SetTextColor(Colors.Black)
                             .SetAlignment(Alignment.Center);
+                    })
+                    .AddText("Footer text", text =>
+                    {
+                        text.SetAlignment(Alignment.Center)
+                        .SetTextSize(30);
                     });
             })
             .AddPage(page =>
@@ -243,7 +248,7 @@ public class GenereerPDFmetFooter
                     {
                         body.AddText(Placeholders.LoremIpsum, text =>
                         {
-                            text.SetTextSize(30)
+                            text.SetTextSize(10)
                                 .SetFont(Fonts.TimesNewRoman)
                                 .SetBold()
                                 .SetTextColor(Colors.Red.Medium)
