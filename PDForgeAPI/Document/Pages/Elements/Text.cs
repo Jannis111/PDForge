@@ -1,3 +1,4 @@
+using PDForgeAPI.Document.Pages.Elements.Interfaces;
 using PDForgeAPI.Utility;
 using SkiaSharp;
 using static PDForgeAPI.Utility.Colors;
@@ -7,21 +8,21 @@ namespace PDForgeAPI.Document.Pages.Elements
     public class Text : Element, ITextBuilder
     {
         private SKPaint styling;
-        private string content;
+        internal string content;
         internal bool isUnderlined = false;
         internal bool isStrikethrough = false;
         internal Alignment alignment = Alignment.Left;
-        public float lastYPosition { get; private set; }
+        internal float lastYPosition;
 
 
-        public Text(string text, float yPosition)
+        public Text(string text)
         {
+
             content = text;
             styling = new SKPaint
             {
                 Typeface = SKTypeface.FromFamilyName(Fonts.Arial)
             };
-            lastYPosition = yPosition;
         }
 
         public SKPaint Styling => styling;
@@ -97,22 +98,20 @@ namespace PDForgeAPI.Document.Pages.Elements
             return this;
         }
 
-        public override void Draw(SKCanvas canvas)
+        public void Draw(SKCanvas canvas, float lastYPosition, float margin)
         {
-            var position = new SKPoint(0, lastYPosition + styling.FontSpacing);
+            var position = new SKPoint(margin, lastYPosition);
             switch (alignment)
             {
                 case Alignment.Center:
-                    var center = canvas.LocalClipBounds.Width / 2;
-                    position = new SKPoint(center, lastYPosition + styling.FontSpacing);
+                    position.X = canvas.LocalClipBounds.Width / 2;
                     break;
                 case Alignment.Right:
-                    var right = canvas.LocalClipBounds.Width;
-                    position = new SKPoint(right, lastYPosition + styling.FontSpacing);
+                    position.X = canvas.LocalClipBounds.Width - margin;
                     break;
             }
 
-            float maxWidth = canvas.LocalClipBounds.Width;
+            float maxWidth = canvas.LocalClipBounds.Width - margin * 2;
             var lines = SplitTextIntoLines(content, maxWidth, styling);
 
             foreach (var line in lines)
@@ -126,27 +125,97 @@ namespace PDForgeAPI.Document.Pages.Elements
                 // Draw underline or strikethrough if necessary
                 DrawTextDecorations(canvas, line, position);
 
-                // Move to the next line
+                // Move to the next line if there is one left
                 position.Y += styling.FontSpacing;
             }
+
+            // Update the last Y position to the end of the last line of text
+            this.lastYPosition = position.Y;
+        }
+
+        public void Draw(SKCanvas canvas, SKRect container)
+        {
+            var position = new SKPoint(container.Left, container.Top + styling.FontSpacing);
+            switch (alignment)
+            {
+                case Alignment.Center:
+                    position.X += container.Width / 2;
+                    break;
+                case Alignment.Right:
+                    position.X += container.Width;
+                    break;
+            }
+
+            var lines = SplitTextIntoLines(content, container.Width, styling);
+
+            foreach (var line in lines)
+            {
+
+                if (position.Y > container.Bottom)
+                {
+                    throw new ArgumentException($"Text: '{content}' is too big for this container, change the dimensions of the field that contains this text!");
+                }
+
+                canvas.DrawText(line, position, styling);
+
+                // Draw underline or strikethrough if necessary
+                DrawTextDecorations(canvas, line, position);
+
+                // Move to the next line if there is one left
+                position.Y += styling.FontSpacing;
+            }
+
+            // Update the last Y position to the end of the last line of text
             lastYPosition = position.Y;
         }
 
         private void DrawTextDecorations(SKCanvas canvas, string text, SKPoint position)
         {
             float textWidth = styling.MeasureText(text);
-            float lineHeight = styling.TextSize * 0.3f;
+            float lineHeight = styling.TextSize * 0.2f;
             float lineY = position.Y + lineHeight;
 
             if (isUnderlined)
             {
-                canvas.DrawLine(position.X, lineY, position.X + textWidth, lineY, styling);
+                float underlineX = position.X;
+
+                switch (alignment)
+                {
+                    case Alignment.Left:
+                        canvas.DrawLine(position.X, lineY, position.X + textWidth, lineY, styling);
+                        break;
+                    case Alignment.Center:
+                        underlineX -= textWidth / 2;
+                        float underlineX2 = position.X + textWidth / 2;
+                        canvas.DrawLine(underlineX, lineY, underlineX2, lineY, styling);
+                        break;
+                    case Alignment.Right:
+                        underlineX -= textWidth;
+                        canvas.DrawLine(underlineX, lineY, position.X, lineY, styling);
+                        break;
+                }
             }
 
             if (isStrikethrough)
             {
-                float strikeY = position.Y - lineHeight / 2;
-                canvas.DrawLine(position.X, strikeY, position.X + textWidth, strikeY, styling);
+                float strikeY = position.Y - lineHeight;
+                float underlineX = position.X;
+
+                switch (alignment)
+                {
+                    case Alignment.Left:
+                        canvas.DrawLine(position.X, strikeY, position.X + textWidth, strikeY, styling);
+                        break;
+                    case Alignment.Center:
+                        underlineX -= textWidth / 2;
+                        float underlineX2 = position.X + textWidth / 2;
+                        canvas.DrawLine(underlineX, strikeY, underlineX2, strikeY, styling);
+                        break;
+                    case Alignment.Right:
+                        underlineX -= textWidth;
+                        canvas.DrawLine(underlineX, strikeY, position.X, strikeY, styling);
+                        break;
+                }
             }
         }
 
@@ -174,14 +243,43 @@ namespace PDForgeAPI.Document.Pages.Elements
 
             if (currentLine.Length > 0)
             {
-                lines.Add(currentLine);
+                if (paint.MeasureText(currentLine) > maxWidth)
+                {
+                    throw new ArgumentException($"Text: '{content}' is too big for this container, try breaking the text up in words or lower the textsize!");
+                }
+                else
+                {
+                    lines.Add(currentLine);
+                }
             }
 
             return lines;
         }
 
+        public float GetLastY()
+        {
+            return lastYPosition;
+        }
+
+        public float CalculateHeight(float width)
+        {
+            var calculatedHeight = 0f;
+            var lines = SplitTextIntoLines(content, width, styling);
+
+            foreach (var line in lines)
+            {
+                calculatedHeight += styling.FontSpacing;
+            }
+
+            return calculatedHeight + styling.FontSpacing;
+        }
+
+        public float Render(SKCanvas canvas, float currentVerticalPosition, float margin)
+        {
+            Draw(canvas, currentVerticalPosition, margin);
+            return GetLastY();
+        }
     }
 }
-
 
 

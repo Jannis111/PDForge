@@ -1,17 +1,27 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
-    <TargetFramework>net7.0</TargetFramework>
+	<TargetFramework>net7.0</TargetFramework>
 	<RootNamespace>PDForgeAPI</RootNamespace>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <NoWarn>1701;1702;CS8618;CS8602;CS8625</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <NoWarn>1701;1702;CS8618;CS8602;CS8625</NoWarn>
+  </PropertyGroup>
+
   <ItemGroup>
+	<PackageReference Include="altcover" Version="4.0.644" />
     <PackageReference Include="coverlet.collector" Version="6.0.0">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+	<PackageReference Include="ReportGenerator" Version="4.2.5" />
     <PackageReference Include="FluentAssertions" Version="6.12.0" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />
     <PackageReference Include="NSubstitute" Version="5.1.0" />
@@ -23,4 +33,57 @@
     <ProjectReference Include="..\PDForgeAPI\PDForgeAPI.csproj" />
   </ItemGroup>
 
+	<ItemGroup>
+		<None Remove="Usecase Genereer PDF met Achtergrond\images\Bill.jpeg" />
+		<None Remove="Usecase Genereer PDF met Achtergrond\images\Geselecteerde foto.jpg" />
+		<None Remove="Usecase Genereer PDF met Achtergrond\images\kladbord lambda statement.jpg" />
+		<None Remove="Usecase Genereer PDF met Achtergrond\images\test.docx" />
+		<Content Include="Usecase Genereer PDF met Achtergrond\images\Bill.jpeg">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Usecase Genereer PDF met Achtergrond\images\Geselecteerde foto.jpg">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Usecase Genereer PDF met Achtergrond\images\kladbord lambda statement.jpg">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<Content Include="Usecase Genereer PDF met Achtergrond\images\test.docx">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+		<None Remove="Usecase afbeelding toevoegen\images\PDForge.pngexe" />
+		<Content Include="Usecase afbeelding toevoegen\TestImages\PDForge.pngexe">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Content>
+		<None Remove="Usecase afbeelding toevoegen\images\PDForge.png" />
+		<None Remove="UseCase Genereer PDF met Header\TestImages\covadis.png" />
+		<Content Include="UseCase Genereer PDF met Header\TestImages\covadis.png">
+			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</Content>
+	</ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="UseCase Genereer PDF met Header\TestImages\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Usecase afbeelding toevoegen\TestImages\PDForge.png">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+	<ItemGroup>
+		<None Update="Usecase afbeelding toevoegen\TestImages\PDForge.png">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+	<ItemGroup>
+		<Folder Include="UseCase Genereer PDF met Header\TestImages\" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<None Update="Usecase afbeelding toevoegen\TestImages\PDForge.png">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
 </Project>

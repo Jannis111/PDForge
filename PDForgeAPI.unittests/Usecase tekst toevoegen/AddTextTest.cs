@@ -10,16 +10,12 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
     [TestFixture]
     public class AddTextTest
     {
-
-        #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
-        //value is changed in SetUp method of testclass so it will never be null
         private Text text;
 
-
         [SetUp]
-        public void SetUp()
+        public void Setup()
         {
-            text = new Text("hello wlrd", 0);
+            text = new Text("hello wlrd");
         }
 
         [Test]
@@ -38,6 +34,7 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
 
             //assert
             Assert.AreEqual(text.Styling.TextAlign, expectedResult.TextAlign);
+            expectedResult.Dispose();
         }
 
         [Test]
@@ -54,6 +51,7 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
 
             // Assert
             Assert.AreEqual(result, font);
+            font.Dispose();
         }
 
 
@@ -73,6 +71,7 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
 
             // Assert
             Assert.AreEqual(text.Styling.TextSize, expectedResult.TextSize);
+            expectedResult.Dispose();
         }
 
 
@@ -170,6 +169,7 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
 
             //Assert
             Assert.AreEqual(text.Styling.TextAlign, expectedResult.TextAlign);
+            expectedResult.Dispose();
         }
 
         [Test]
@@ -188,6 +188,7 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
 
             //Assert
             Assert.AreEqual(text.Styling.TextAlign, expectedResult.TextAlign);
+            expectedResult.Dispose();
         }
 
         [Test]
@@ -209,68 +210,77 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
         {
             //Arrange
             var canvas = new SKCanvas(new SKBitmap(800, 800));
-            var page = new Page(canvas);
+            var page = new Page(canvas, 72);
 
             //Assert
             Assert.DoesNotThrow(() =>
                 //Act
-                page.AddText("hello world", text =>
-                {
-                    text.SetBold()
-                    .SetStrikethrough()
-                    .SetItalics()
-                    .SetUnderline();
-                })
-            );
+                page.AddBody((body =>
+                        {
+                            body.AddText("hello world", text =>
+                            {
+                                text.SetBold()
+                                    .SetStrikethrough()
+                                    .SetItalics()
+                                    .SetUnderline();
+                            });
+                        }
+                    )));
+            canvas.Discard();
+            canvas.Dispose();
         }
 
         [Test]
-        [Author("Pascal")]
-        [Description("Verifieert dat tekst onderelkaar wordt geplaatst nadat het twee keer wordt aangeroepen")]
+        [Author("Frej")]
+        [Description("Verifies that text is placed under each other when AddText is called twice")]
         public void WhenAddTextIsCalledTwice_ThenDrawTextUnderEachOther()
         {
-            //Arrange
+            // Arrange
             var canvas = new SKCanvas(new SKBitmap(800, 800));
-            var page = new Page(canvas);
+            var page = new Page(canvas, 72);
 
-            //Act
-            page.AddText("hello world", text => { });
+            // Act
+            page.AddBody(body =>
+            {
+                body.AddText("hello world", text => { });
+            });
+            page.Render();
             var result1 = page.currentVerticalPosition;
-            page.AddText("hello world", text => { });
+
+            page.AddBody(body =>
+            {
+                body.AddText("hello world", text => { });
+            });
+            page.Render();
             var result2 = page.currentVerticalPosition;
 
-            //Assert
             Assert.Less(result1, result2);
+
+            canvas.Discard();
+            canvas.Dispose();
         }
 
         [Test]
-        [Author("Pascal")]
+        [Author("Frej Keyser")]
         [Description("Verifieert dat tekst die te groot voor de pagina is een exception gooit")]
-        public void WhenTextIsTooBigForGivenPage_ThenThrowException()
+        public void WhenTextIsTooBigForGivenPage_ThenThrowException_2()
         {
-            //Arrange
+            // Arrange
             var canvas = new SKCanvas(new SKBitmap(800, 800));
-            var canvasSmall = new SKCanvas(new SKBitmap(10, 10));
-            var page = new Page(canvas);
-            var pageSmall = new Page(canvasSmall);
+            var page = new Page(canvas, 72);
 
+            page.AddBody(body =>
+            {
+                body.AddText("hello world", text => { text.SetTextSize(2000); });
+            });
 
-            //Assert
-            Assert.Throws<ArgumentException>(() =>
-                //Act
-                page.AddText("hello world", text =>
-                {
-                    text.SetTextSize(2000);
-                })
-            );
+            // Act & Assert
+            Assert.Throws<ArgumentException>(() => page.Render());
 
-            Assert.Throws<ArgumentException>(() =>
-                //Act
-                pageSmall.AddText("hello world", text =>
-                {
-                })
-            );
+            canvas.Discard();
+            canvas.Dispose();
         }
+
 
         [Test]
         [Author("Pascal")]
@@ -279,14 +289,19 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
         {
             //Arrange
             var canvas = new SKCanvas(new SKBitmap(800, 800));
-            var page = new Page(canvas);
+            var page = new Page(canvas, 72);
 
             //Act
-            page.AddText(Placeholders.LoremIpsum, text => { });
+            page.AddBody(body => { body.AddText(Placeholders.LoremIpsum, text => { }); });
+            page.Render();
 
             //Assert
             Assert.NotZero(page.currentVerticalPosition);
+
+            canvas.Discard();
+            canvas.Dispose();
         }
+
 
         [Test]
         [Author("Pascal")]
@@ -311,6 +326,7 @@ namespace PDForgeAPI.unittests.Usecase_tekst_toevoegen
                 Colors.ToSKColor("invalid")
             );
         }
+
     }
 }
 

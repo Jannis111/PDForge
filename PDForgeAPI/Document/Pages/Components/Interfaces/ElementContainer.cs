@@ -1,0 +1,74 @@
+using PDForgeAPI.Document.Pages.Elements;
+using PDForgeAPI.Document.Pages.Elements.Interfaces;
+using PDForgeAPI.Document.Pages.Elements.Table;
+using SkiaSharp;
+
+namespace PDForgeAPI.Document.Pages.Components.Interfaces;
+
+public class ElementContainer
+{
+    internal List<Element> elements = new();
+
+    public ElementContainer AddText(string text, Action<ITextBuilder> action)
+    {
+        var textBuilder = new Text(text);
+        action(textBuilder);
+        elements.Add(textBuilder);
+        return this;
+    }
+
+    public ElementContainer AddImage(SKImage image, Action<IImageBuilder> imageConfiguration)
+    {
+        var newImage = new Image(image);
+        imageConfiguration(newImage);
+        elements.Add(newImage);
+        return this;
+    }
+
+    public ElementContainer AddImage(string filePath, Action<IImageBuilder> imageConfiguration)
+    {
+        var newImage = new Image(filePath);
+        imageConfiguration(newImage);
+        elements.Add(newImage);
+        return this;
+    }
+    public ElementContainer AddImage(byte[] image, Action<IImageBuilder> imageConfiguration)
+    {
+        var newImage = new Image(image);
+        imageConfiguration(newImage);
+        elements.Add(newImage);
+        return this;
+    }
+
+    public ElementContainer AddImage(FileStream imageStream, Action<IImageBuilder> imageConfiguration)
+    {
+        var newImage = new Image(imageStream);
+        imageConfiguration(newImage);
+        elements.Add(newImage);
+        return this;
+    }
+
+    public ElementContainer AddTable(Action<ITableBuilder> tableChain)
+    {
+        var tableBuilder = new Table();
+        tableChain(tableBuilder);
+        if (tableBuilder.rows.Count == 0)
+        {
+            throw new ArgumentException("Table must have at least one row");
+        }
+
+        elements.Add(tableBuilder);
+        return this;
+    }
+
+    public virtual float Render(SKCanvas canvas, float currentVerticalPosition, float margin)
+    {
+        foreach (var element in elements)
+        {
+            currentVerticalPosition = element.Render(canvas, currentVerticalPosition, margin);
+        }
+
+        return currentVerticalPosition;
+    }
+}
+

@@ -1,23 +1,52 @@
 ﻿using FluentAssertions;
+using NSubstitute;
 using NUnit.Framework;
-using PDForgeAPI.Document;
+using PDForgeAPI.Document.Document;
+using PDForgeAPI.Document.Document.Interfaces;
+using PDForgeAPI.Utility;
 using SkiaSharp;
 
 namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
 {
     public class GenereerPDF
     {
+        PDF pdf;
+        SKDocument document;
+
+        [SetUp]
+        public void Setup()
+        {
+            var creator = Substitute.For<IDocumentCreator>();
+            document = SKDocument.CreatePdf("tempTestFile.pdf");
+            creator.CreateDocument(Arg.Any<Stream>(), Arg.Any<SKDocumentPdfMetadata>()).Returns(document);
+
+            pdf = new PDF();
+            pdf.documentCreator = creator;
+        }
+
+        [TearDown]
+        public void TearDown()
+        {
+            if (document != null)
+            {
+                document.Dispose();
+            }
+
+            pdf = null;
+            File.Delete("tempTestFile.pdf");
+        }
+
 
         [Test]
         [Author("Can, Jannis en Pascal")]
         [Description("Usecase stap 1: De ontwikkelaar geeft aan een PDF bestand te willen creeëren")]
-        public void WhenCreateIsCalled_ThenReturnNewSKDocument()
+        public void WhenCreateIsCalled_ThenReturnNewPDFObject()
         {
             //Act
-            var result = ((PDF)PDForge.Create()).document;
+            var result = pdf;
 
             //Assert
-            (result).Should().BeOfType<SKDocument>();
+            (result).Should().BeOfType<PDF>();
         }
 
 
@@ -27,29 +56,14 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
         public void WhenSetDocumentNameIsCalled_ThenReturnSKDocumentWithGivenName()
         {
             //Arrange
-            var date = DateTime.Now;
             var name = "test" + (char)('A' + new Random().Next(26)) + new Random().NextDouble(); //random filename 
 
-            var expectedMeta = new SKDocumentPdfMetadata
-            {
-                Title = name,
-                Creation = date
-            };
-
-            var expectedPath = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, name + ".pdf");
-            var expectedResult = SKDocument.CreatePdf(expectedPath, expectedMeta);
+            //Act
+            var result = (PDF)pdf
+            .SetDocumentName(name);
 
             //Assert
-            Assert.Throws<IOException>(() =>
-            {
-                //Act
-                PDForge
-                .Create()
-                .SetDocumentName(name);
-            });
-
-            expectedResult.Dispose();
-            File.Delete(expectedPath);
+            Assert.AreEqual(result.name, name);
         }
 
 
@@ -60,10 +74,10 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
         public void WhenSetDocumentNameIsNotCalled_ThenReturnSKDocumentWithDefaultName()
         {
             //Arange
-            var expectedPath = AppDomain.CurrentDomain.BaseDirectory;
+            var expectedName = "untitled";
             //Act
-            var result = (PDF)PDForge.Create();
-            Assert.AreEqual(result.path, expectedPath);
+            var result = pdf;
+            Assert.AreEqual(result.name, expectedName);
         }
 
         [Test]
@@ -76,7 +90,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
             var height = 100;
 
             //Act
-            var result = (PDF)PDForge.Create()
+            var result = (PDF)pdf
                                 .SetDimensions(width, height, Unit.INCH);
             //Assert
             Assert.AreEqual(width * 72, result.width);
@@ -93,7 +107,7 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
             var defaultHeight = 842.399963f;
 
             //Act
-            var result = (PDF)PDForge.Create();
+            var result = pdf;
 
             //Assert
             Assert.AreEqual(defaultWitdh, result.width);
@@ -106,17 +120,18 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
         public void WhenSetMarginsIsCalled_ThenReturnSKDocumentWithGivenMargins()
         {
             //Arrange
-            var margin = 1;
+            var margin = 3;
             var width = 10;
             var height = 20;
-            var expectedRect = new SKRect(margin * 72, margin * 72, (width - margin) * 72, (height - margin) * 72);
+            var expectedMargin = margin * 72; //for unit Inch
+
             //Act
-            var result = (PDF)PDForge.Create()
+            var result = (PDF)pdf
                 .SetDimensions(width, height, Unit.INCH)
                 .SetMargins(margin, Unit.INCH);
 
             //assert
-            (result.margin).Should().BeEquivalentTo(expectedRect);
+            Assert.AreEqual(result.margin, expectedMargin);
         }
 
         [Test]
@@ -125,13 +140,13 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
         public void WhenSetMarginsIsNotCalled_ThenReturnSKDocumentWithDefaultMargins()
         {
             //arrange
-            SKRect expectedSKRect = new(72, 72, (float)525.6, (float)770.4);
+            var expectedMargin = 72;
 
             //act
-            PDF result = (PDF)PDForge.Create();
+            PDF result = pdf;
 
             //assert
-            (result.margin).Should().BeEquivalentTo(expectedSKRect);
+            Assert.AreEqual(result.margin, expectedMargin);
         }
 
         [Test]
@@ -139,14 +154,14 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
         [Description("Usecase stap 5: De ontwikkelaar geeft aan een nieuwe pagina toe te willen voegen aan het bestand")]
         public void WhenAddPageIsCalled_ThenReturnSKDocumentWithAddedPage()
         {
-            //Assert
-            Assert.DoesNotThrow(() =>
             //Act
-            PDForge.Create()
-                .AddPage((Action) => { })
-            );
+            var result = (PDF)pdf
+                .AddPage(action => { });
 
+            //Assert
+            Assert.AreEqual(result.nPages, 1);
         }
+
 
         [Test]
         [Author("Can")]
@@ -160,11 +175,13 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
             //Assert
             Assert.Throws<InvalidOperationException>(() =>
             //Act
-            PDForge.Create()
+            pdf
                        .SetDimensions(width, height, Unit.CM)
                        .SetMargins(5, Unit.CM)
-                       .GeneratePDF());
+                       .SaveAsStream()
+                       );
         }
+
 
         [Test]
         [Author("Pascal")]
@@ -174,12 +191,11 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
             //Assert
             Assert.DoesNotThrow(() =>
             //Act
-            PDForge
-                .Create()
+            pdf
                 .AddPage((page) => { })
-                .GeneratePDF()
             );
         }
+
 
         [Test]
         [Author("Pascal")]
@@ -190,12 +206,12 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
             var wrongPath = "WrongPathException";
             Assert.Throws<DirectoryNotFoundException>(() =>
             //Act
-            PDForge.Create()
-            .SetFilePath(wrongPath)
+            pdf
             .AddPage((page) => { })
-            .GeneratePDF()
+            .SaveToFilePath(wrongPath)
             );
         }
+
 
         [Test]
         [Author("Pascal")]
@@ -206,10 +222,9 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF
             var margin = 100;
             Assert.Throws<ArgumentException>(() =>
                        //Act
-                       PDForge.Create()
+                       pdf
                        .SetMargins(margin, Unit.CM)
                        .AddPage((page) => { })
-                       .GeneratePDF()
                        );
         }
     }

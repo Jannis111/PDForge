@@ -1,5 +1,5 @@
 ﻿using PDForgeAPI.Document.Pages.Components;
-using PDForgeAPI.Document.Pages.Elements;
+using PDForgeAPI.Document.Pages.Components.Interfaces;
 using SkiaSharp;
 
 namespace PDForgeAPI.Document.Pages
@@ -7,28 +7,130 @@ namespace PDForgeAPI.Document.Pages
 
     public class Page : IPageBuilder
     {
-
-        private SKCanvas canvas;
-
+        internal SKCanvas canvas;
+        internal Action<IHeaderBuilder> defaultHeader;
+        internal Action<IFooterBuilder> defaultFooter;
         private Background background = new();
+        internal float currentVerticalPosition;
+        internal float margin;
+        internal List<ElementContainer> containers = new();
 
-        internal float currentVerticalPosition = 0;
+        internal int pageNumber;
 
-        public Page(SKCanvas page)
+        public Page(SKCanvas page, float margin)
         {
-            page.Clear(background.color);
+            this.margin = margin;
+            this.currentVerticalPosition = margin;
+
+
             canvas = page;
         }
 
-        public IPageBuilder AddText(string text, Action<ITextBuilder> action)
+
+        internal void SetBackground(Background background)
         {
-            var newText = new Text(text, currentVerticalPosition);
-            action(newText);
-            newText.Draw(canvas);
-            currentVerticalPosition = newText.lastYPosition;
+            canvas.Clear(background.color);
+            if (background.image != null)
+            {
+                canvas.DrawImage(background.image, new SKRect(0, 0, canvas.LocalClipBounds.Width, canvas.LocalClipBounds.Height));
+            }
+        }
+
+        public void Render()
+        {
+            CheckDefaultHeader();
+            CheckDefaultFooter();
+            ReorganizeContainerOrder();
+
+            foreach (var container in containers)
+            {
+                currentVerticalPosition = container.Render(canvas, currentVerticalPosition, margin);
+            }
+        }
+
+        private void ReorganizeContainerOrder()
+        {
+            Header? containerHeader = null;
+            Footer? containerFooter = null;
+
+            foreach (var container in containers.ToList())
+            {
+                if (container.GetType() == typeof(Header))
+                {
+                    if (containerHeader == null)
+                    {
+                        containerHeader = (Header)container;
+                        containers.Remove(container);
+                        containers.Insert(0, containerHeader);
+                    }
+                    else
+                    {
+                        throw new ArgumentException("There can only be one header per page!");
+                    }
+                }
+
+                if (container.GetType() == typeof(Footer))
+                {
+                    if (containerFooter == null)
+                    {
+                        containerFooter = (Footer)container;
+                        containers.Remove(container);
+                        containers.Insert(containers.Count, containerFooter);
+                    }
+                    else
+                    {
+                        throw new ArgumentException("There can only be one footer per page!");
+                    }
+                }
+            }
+        }
+
+        private void CheckDefaultHeader()
+        {
+            if (!(containers.Exists(obj => obj.GetType() == typeof(Header))) && this.defaultHeader != null)
+            {
+                var header = new Header();
+                this.defaultHeader(header);
+                containers.Add(header);
+            }
+        }
+
+        private void CheckDefaultFooter()
+        {
+            if (!(containers.Exists(obj => obj.GetType() == typeof(Footer))) && this.defaultFooter != null)
+            {
+                var footer = new Footer(pageNumber);
+                this.defaultFooter(footer);
+                containers.Add(footer);
+            }
+        }
+
+        public IPageBuilder AddHeader(Action<IHeaderBuilder> headerActions)
+        {
+
+            Header header = new();
+            headerActions(header);
+
+            containers.Add(header);
             return this;
         }
 
+        public IPageBuilder AddBody(Action<ElementContainer> configureBody)
+        {
+            ElementContainer body = new Body();
+            configureBody(body);
+            containers.Add(body);
+            return this;
+        }
+
+        public IPageBuilder AddFooter(Action<IFooterBuilder> footerActions)
+        {
+            Footer footer = new Footer(pageNumber);
+            footerActions(footer);
+            containers.Add(footer);
+            return this;
+        }
     }
+
 }
 
