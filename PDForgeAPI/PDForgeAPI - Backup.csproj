@@ -1,0 +1,55 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net7.0</TargetFramework>
+    <RootNamespace>PDForgeAPI</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <Title>PDForge API</Title>
+    <Description>API created for Covadis that can be used to generate PDF files.
+
+Created during the OOSE-project 2023/24 by projectgroup Bennekum.
+
+Authors:
+- Can Isguzar
+- Frej Keyser
+- Jannis Geerts
+- Koen Frohn
+- Pascal Osterop</Description>
+    <PackageIcon>PDForge logo 1.png</PackageIcon>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
+    <NoWarn>1701;1702;CS8618</NoWarn>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
+    <NoWarn>1701;1702;CS8618</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="PDForgeAPI\**" />
+    <EmbeddedResource Remove="PDForgeAPI\**" />
+    <None Remove="PDForgeAPI\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="PDForge logo 1.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="SkiaSharp" Version="2.88.6" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" Version="2.88.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+	<AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleTo">
+		<_Parameter1>PDForgeAPI.unittests</_Parameter1>
+		</AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="PDForge logo 1.png" />
+  </ItemGroup>
+	
+</Project>
