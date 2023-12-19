@@ -1,9 +1,9 @@
 ﻿using FluentAssertions;
 using NSubstitute;
 using NUnit.Framework;
-using PDForgeAPI.Document;
+using PDForgeAPI.Document.Document;
 using PDForgeAPI.Document.Document.Interfaces;
-using PDForgeAPI.Document.Interfaces;
+using PDForgeAPI.Utility;
 using SkiaSharp;
 
 namespace PDForgeAPI.unittests.Usecase_Genereer_PDF

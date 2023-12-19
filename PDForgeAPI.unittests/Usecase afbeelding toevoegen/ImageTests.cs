@@ -150,12 +150,13 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
             var image = new Image(validImageData);
 
 
+
             // Act & Assert
-            Assert.DoesNotThrow(() => ImageLoader.LoadFromByteArray(validImageData));
+            Assert.DoesNotThrow(() => container.AddImage(validImageData, image => { }));
             image.Draw(realCanvas, 0, 0);
 
             // Act & Assert
-            Assert.Throws<InvalidOperationException>(() => ImageLoader.LoadFromByteArray(invalidImageData));
+            Assert.Throws<InvalidOperationException>(() => container.AddImage(invalidImageData, image => { }));
         }
 
         [Test]
@@ -173,12 +174,11 @@ namespace PDForgeAPI.unittests.Usecase_Genereer_PDF_Met_Afbeelding
                 imageStream.Position = 0;
 
                 // Act
-                ImageLoader.LoadFromStream(imageStream);
-                container.elements.Add(image);
+                var result = container.AddImage(imageStream, image => { });
 
                 // Assert
-                Assert.AreEqual(expectedElementCount, container.elements.Count);
-                Assert.IsInstanceOf<Image>(container.elements[0]);
+                Assert.AreEqual(expectedElementCount, result.elements.Count);
+                Assert.IsInstanceOf<Image>(result.elements[0]);
             }
         }
 

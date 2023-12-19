@@ -1,4 +1,4 @@
-namespace PDForgeAPI.Document
+namespace PDForgeAPI.Utility
 {
     public enum Unit
     {

@@ -9,10 +9,13 @@ namespace PDForgeAPI.Document.Pages
     {
         internal SKCanvas canvas;
         internal Action<IHeaderBuilder> defaultHeader;
+        internal Action<IFooterBuilder> defaultFooter;
         private Background background = new();
         internal float currentVerticalPosition;
         internal float margin;
         internal List<ElementContainer> containers = new();
+
+        internal int pageNumber;
 
         public Page(SKCanvas page, float margin)
         {
@@ -36,21 +39,12 @@ namespace PDForgeAPI.Document.Pages
         public void Render()
         {
             CheckDefaultHeader();
+            CheckDefaultFooter();
             ReorganizeContainerOrder();
 
             foreach (var container in containers)
             {
-
-                foreach (var element in container.elements)
-                {
-                    element.Draw(canvas, currentVerticalPosition, margin);
-                    currentVerticalPosition = element.GetLastY();
-                }
-
-                if (container.GetType() == typeof(Header))
-                {
-                    currentVerticalPosition += ((Header)container).margin;
-                }
+                currentVerticalPosition = container.Render(canvas, currentVerticalPosition, margin);
             }
         }
 
@@ -81,7 +75,7 @@ namespace PDForgeAPI.Document.Pages
                     {
                         containerFooter = (Footer)container;
                         containers.Remove(container);
-                        containers.Insert(containers.Count - 1, containerFooter);
+                        containers.Insert(containers.Count, containerFooter);
                     }
                     else
                     {
@@ -98,6 +92,16 @@ namespace PDForgeAPI.Document.Pages
                 var header = new Header();
                 this.defaultHeader(header);
                 containers.Add(header);
+            }
+        }
+
+        private void CheckDefaultFooter()
+        {
+            if (!(containers.Exists(obj => obj.GetType() == typeof(Footer))) && this.defaultFooter != null)
+            {
+                var footer = new Footer(pageNumber);
+                this.defaultFooter(footer);
+                containers.Add(footer);
             }
         }
 
@@ -119,10 +123,10 @@ namespace PDForgeAPI.Document.Pages
             return this;
         }
 
-        public IPageBuilder AddFooter(Action<ElementContainer> configureFooter)
+        public IPageBuilder AddFooter(Action<IFooterBuilder> footerActions)
         {
-            ElementContainer footer = new Footer();
-            configureFooter(footer);
+            Footer footer = new Footer(pageNumber);
+            footerActions(footer);
             containers.Add(footer);
             return this;
         }
