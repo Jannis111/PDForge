@@ -1,6 +1,7 @@
 using PDForgeAPI.Document.Pages.Components.Interfaces;
 using PDForgeAPI.Document.Pages.Elements;
 using PDForgeAPI.Document.Pages.Elements.Interfaces;
+using PDForgeAPI.Document.Pages.Elements.PageNumber;
 using PDForgeAPI.Document.Pages.Elements.PageNumber.NumberStyle;
 using PDForgeAPI.Utility;
 using SkiaSharp;
@@ -27,7 +28,7 @@ namespace PDForgeAPI.Document.Pages.Components
 
         public override IFooterBuilder AddPageNumbering(PageNumberStyle style, Action<ITextBuilder> textConfiguration)
         {
-            Element pageNumber = style.CreatePageNumberObject(pageNr, textConfiguration);
+            Element pageNumber = (PageNumber)style.CreatePageNumberObject(pageNr, textConfiguration);
             elements.Add(pageNumber);
 
             return this;

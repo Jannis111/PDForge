@@ -4,7 +4,7 @@ namespace PDForgeAPI.Document.Pages.Elements.PageNumber.NumberStyle.Styles;
 
 public class RomanNumber : PageNumberStyle
 {
-    public PageNumber CreatePageNumberObject(int pageNr, Action<ITextBuilder> textConfiguration)
+    public IPageNumberBuilder CreatePageNumberObject(int pageNr, Action<ITextBuilder> textConfiguration)
     {
         var text = CreatePageNumberString(pageNr);
         PageNumber pageNumber = new PageNumber(pageNr);

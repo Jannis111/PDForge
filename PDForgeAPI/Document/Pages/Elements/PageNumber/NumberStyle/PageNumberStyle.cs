@@ -5,6 +5,6 @@ namespace PDForgeAPI.Document.Pages.Elements.PageNumber.NumberStyle;
 public interface PageNumberStyle
 {
 
-    public PageNumber CreatePageNumberObject(int pageNr, Action<ITextBuilder> textConfiguration);
+    public IPageNumberBuilder CreatePageNumberObject(int pageNr, Action<ITextBuilder> textConfiguration);
 
 }
