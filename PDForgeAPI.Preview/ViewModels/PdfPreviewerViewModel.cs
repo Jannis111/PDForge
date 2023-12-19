@@ -1,9 +1,12 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
+using System.IO.Compression;
 using System.Runtime.CompilerServices;
 using Avalonia.Media.Imaging;
-using PDForgeAPI;
+using PDForgeAPI.Document;
+using PDForgeAPI.Document.Document.Interfaces;
+using PDForgeAPI.Preview.Helpers;
 using ReactiveUI;
 
 namespace PDForgeAPI.Preview.ViewModels;
@@ -20,7 +23,7 @@ public class PdfPreviewerViewModel : ViewModelBase
         set => SetAndRaise(ref _pdfPreview, value);
     }
 
-    public PdfPreviewerViewModel(IPDFBuilder pdfBuilder)
+    public PdfPreviewerViewModel(PDF pdfBuilder)
     {
         pdfBuilder.OnPdfReadyForPreview += RefreshPreview;
     }
@@ -28,6 +31,7 @@ public class PdfPreviewerViewModel : ViewModelBase
     private void RefreshPreview(Stream pdfStream)
     {
         // Logic to convert the PDF stream to a Bitmap and update PdfPreview
+        PdfHelper.RenderPdfToBitmap("/Users/frejkeyser/Documents/ISLP_website.pdf");
     }
 
     protected bool SetAndRaise<T>(ref T field, T newValue, [CallerMemberName] string propertyName = null)

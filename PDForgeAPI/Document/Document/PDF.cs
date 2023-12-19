@@ -10,6 +10,7 @@ namespace PDForgeAPI.Document
 {
     public class PDF : IPDFBuilder
     {
+        public event Action<Stream> OnPdfReadyForPreview;
 
         internal int nPages = 0;
 
@@ -259,6 +260,23 @@ namespace PDForgeAPI.Document
             stream.Dispose();
 
             return byteArray;
+        }
+        
+        public void ShowInPreviewer()
+        {
+            //document.Flush();
+            
+
+            OnPdfReadyForPreview?.Invoke(GetSnapshot());
+        }
+
+        private Stream GetSnapshot()
+        {
+            var snapshotStream = new MemoryStream();
+            stream.Position = 0;
+            stream.CopyTo(snapshotStream);
+            snapshotStream.Position = 0;
+            return snapshotStream;
         }
     }
 }
