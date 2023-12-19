@@ -6,6 +6,7 @@
 trigger:
 - master
 - development
+- master
 
 pool:
   vmImage: 'windows-latest'
