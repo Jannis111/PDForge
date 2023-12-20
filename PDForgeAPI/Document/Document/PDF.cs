@@ -264,13 +264,14 @@ namespace PDForgeAPI.Document
         
         public void Preview()
         {
-            //document.Flush();
+            // keep automatically updating the event.
             
 
             OnPdfReadyForPreview?.Invoke(GetSnapshot());
+            Console.WriteLine("Preview called");
         }
 
-        private Stream GetSnapshot()
+        public Stream GetSnapshot()
         {
             var snapshotStream = new MemoryStream();
             stream.Position = 0;
