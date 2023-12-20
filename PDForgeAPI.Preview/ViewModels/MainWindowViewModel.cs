@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using System.ComponentModel;
 using System.IO;
 using System.IO.Compression;
+using System.Net.Sockets;
 using System.Runtime.CompilerServices;
 using Avalonia.Media.Imaging;
+using Avalonia.Threading;
 using PDForgeAPI.Document;
 using PDForgeAPI.Document.Document.Interfaces;
 using PDForgeAPI.Preview.Helpers;
@@ -27,14 +29,35 @@ public class MainWindowViewModel : ViewModelBase
         }
     }
     
+    private async void ConnectToServer()
+    {
+        using var client = new TcpClient("localhost", 8000);
+        var stream = client.GetStream();
+
+        // Assuming the server sends the size of the PDF first
+        byte[] sizeBuffer = new byte[4];
+        await stream.ReadAsync(sizeBuffer, 0, 4);
+        int size = BitConverter.ToInt32(sizeBuffer, 0);
+
+        byte[] pdfBuffer = new byte[size];
+        int bytesRead = await stream.ReadAsync(pdfBuffer, 0, size);
+    
+        using var pdfStream = new MemoryStream(pdfBuffer);
+
+        Dispatcher.UIThread.InvokeAsync(() =>
+        {
+            RefreshPreview(pdfStream);
+        });
+    }
     
     public MainWindowViewModel()
     {
-        var pdf = PDForge.GetCurrentPdfInstance();
-        if (pdf != null)
-        {
-            pdf.OnPdfReadyForPreview += RefreshPreview; // Correct event subscription
-        }
+        // var pdf = PDForge.GetCurrentPdfInstance();
+        // if (pdf != null)
+        // {
+        //     pdf.OnPdfReadyForPreview += RefreshPreview; // Correct event subscription
+        // }
+        ConnectToServer();
     }
 
     // private void RefreshPreview(Stream pdfStream)
