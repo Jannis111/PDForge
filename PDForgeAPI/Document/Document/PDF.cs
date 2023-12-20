@@ -1,4 +1,6 @@
 using PDForgeAPI.Document.Document.Interfaces;
+using PDForgeAPI.Document.Document.Previewer;
+using PDForgeAPI.Document.Document.Previewer.Interfaces;
 using PDForgeAPI.Document.Interfaces;
 using PDForgeAPI.Document.Pages;
 using PDForgeAPI.Document.Pages.Components;
@@ -10,8 +12,6 @@ namespace PDForgeAPI.Document
 {
     public class PDF : IPDFBuilder
     {
-        public event Action<Stream> OnPdfReadyForPreview;
-
         internal int nPages = 0;
 
         private const float cmConvert = 28.3464566929f;
@@ -264,20 +264,9 @@ namespace PDForgeAPI.Document
         
         public void Preview()
         {
-            // keep automatically updating the event.
-            
-
-            OnPdfReadyForPreview?.Invoke(GetSnapshot());
-            Console.WriteLine("Preview called");
-        }
-
-        public Stream GetSnapshot()
-        {
-            var snapshotStream = new MemoryStream();
-            stream.Position = 0;
-            stream.CopyTo(snapshotStream);
-            snapshotStream.Position = 0;
-            return snapshotStream;
+            Stream previewStream = SaveAsStream();
+            IPreviewPDFBuilder previewer = new PreviewPDF();
+            previewer.PostStreamToPreviewer(previewStream);
         }
     }
 }
