@@ -30,25 +30,37 @@ public class MainWindowViewModel : ViewModelBase
     }
     
     private async void ConnectToServer()
+{
+    try
     {
-        using var client = new TcpClient("localhost", 8000);
+        var client = new TcpClient("localhost", 8000);
         var stream = client.GetStream();
 
-        // Assuming the server sends the size of the PDF first
-        byte[] sizeBuffer = new byte[4];
-        await stream.ReadAsync(sizeBuffer, 0, 4);
-        int size = BitConverter.ToInt32(sizeBuffer, 0);
-
-        byte[] pdfBuffer = new byte[size];
-        int bytesRead = await stream.ReadAsync(pdfBuffer, 0, size);
-    
-        using var pdfStream = new MemoryStream(pdfBuffer);
-
-        Dispatcher.UIThread.InvokeAsync(() =>
+        while (true)
         {
-            RefreshPreview(pdfStream);
-        });
+            // Assuming the server sends the size of the PDF first
+            byte[] sizeBuffer = new byte[4];
+            await stream.ReadAsync(sizeBuffer, 0, 4);
+            int size = BitConverter.ToInt32(sizeBuffer, 0);
+
+            byte[] pdfBuffer = new byte[size];
+            int bytesRead = await stream.ReadAsync(pdfBuffer, 0, size);
+
+            using var pdfStream = new MemoryStream(pdfBuffer);
+
+            Dispatcher.UIThread.InvokeAsync(() =>
+            {
+                RefreshPreview(pdfStream);
+            });
+        }
     }
+    catch (Exception ex)
+    {
+        Console.WriteLine($"Error in ConnectToServer: {ex.Message}");
+        // Optionally handle reconnection or notify the user of the error
+    }
+}
+
     
     public MainWindowViewModel()
     {
@@ -65,11 +77,13 @@ public class MainWindowViewModel : ViewModelBase
     //     // Logic to convert the PDF stream to a Bitmap and update PdfPreview
     //     PdfHelper.RenderPdfToBitmap("/Users/frejkeyser/Documents/ISLP_website.pdf");
     // }
+
+    
     
     private void RefreshPreview(Stream pdfStream)
     {
         Console.WriteLine("RefreshPreview called");
-        PdfPreview = PdfHelper.MockRenderPdfToBitmap(pdfStream);
+        PdfPreview = PdfHelper.MockRenderPdfToBitmap();
     }
     
     protected virtual void OnPropertyChanged(string propertyName)
