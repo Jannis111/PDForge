@@ -14,6 +14,7 @@ namespace PDForgeAPI.Preview.ViewModels;
 
 public class MainWindowViewModel : ViewModelBase
 {
+    /*
     public event PropertyChangedEventHandler PropertyChanged;
 
     private Bitmap _pdfPreview;
@@ -53,5 +54,6 @@ public class MainWindowViewModel : ViewModelBase
     {
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
+    */
     
 }

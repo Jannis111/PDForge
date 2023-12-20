@@ -116,6 +116,5 @@ namespace PDForgeAPI.unittests.Overige_functionele_eisen
             //Clean up
             document.Dispose();
         }
-
     }
 }

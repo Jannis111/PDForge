@@ -1,23 +1,30 @@
 ﻿using Avalonia;
 using Avalonia.ReactiveUI;
+using PDForgeAPI.Preview.Webserver;
 using System;
 
-namespace PDForgeAPI.Preview;
-
-sealed class Program
+namespace PDForgeAPI.Preview
 {
-    // Initialization code. Don't use any Avalonia, third-party APIs or any
-    // SynchronizationContext-reliant code before AppMain is called: things aren't initialized
-    // yet and stuff might break.
-    [STAThread]
-    public static void Main(string[] args) => BuildAvaloniaApp()
-        .StartWithClassicDesktopLifetime(args);
+    sealed class Program
+    {
 
-    // Avalonia configuration, don't remove; also used by visual designer.
-    public static AppBuilder BuildAvaloniaApp()
-        => AppBuilder.Configure<App>()
-            .UsePlatformDetect()
-            .WithInterFont()
-            .LogToTrace()
-            .UseReactiveUI();
+        [STAThread]
+        public static void Main(string[] args)
+        {
+            PreviewerWebserver.Start();
+
+            // Start the Avalonia app after the web server has started
+            BuildAvaloniaApp()
+                .StartWithClassicDesktopLifetime(args);
+        }
+
+        public static AppBuilder BuildAvaloniaApp()
+        {
+            return AppBuilder.Configure<App>()
+                .UsePlatformDetect()
+                .WithInterFont()
+                .LogToTrace()
+                .UseReactiveUI();
+        }
+    }
 }
