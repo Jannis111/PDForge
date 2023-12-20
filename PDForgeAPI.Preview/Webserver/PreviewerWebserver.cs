@@ -1,30 +1,27 @@
 ﻿using SimpleHttp;
-using System.Collections.Generic;
+using System;
 using System.IO;
 using System.Net;
 using System.Threading;
 
 namespace PDForgeAPI.Preview.Webserver
 {
-    internal class PreviewerWebserver
+    internal static class PreviewerWebserver
     {
-        private static int port = 80;
-        private static string route = "/PDForge/preview";
-        private static Stream content;
-
-
-
+        private static readonly int port = 80;
+        private static readonly string route = "/PDForge/preview";
+        private static Byte[]? content;
 
         public static void Start()
         {
             Route.Add(route, (req, res, props) =>
             {
-                HandleRequest(req, res, props);
+                HandleRequest(req, res);
             });
 
-            Route.Add(route, async (req, res, props) =>
+            Route.Add(route, (req, res, props) =>
             {
-                HandleRequest(req, res, props);
+                HandleRequest(req, res);
             }, "POST");
 
             HttpServer.ListenAsync(
@@ -35,7 +32,7 @@ namespace PDForgeAPI.Preview.Webserver
                 .Wait();
         }
 
-        private static void HandleRequest(HttpListenerRequest req, HttpListenerResponse res, Dictionary<string, string> props)
+        private static void HandleRequest(HttpListenerRequest req, HttpListenerResponse res)
         {
             switch (req.HttpMethod)
             {
@@ -45,26 +42,29 @@ namespace PDForgeAPI.Preview.Webserver
 
                 case "POST":
                     // Check if the request has content
-                    if (req.ContentLength64 > 0)
+                    if (req.HasEntityBody)
                     {
-                        // Read the stream from the request
-                        using (Stream requestStream = req.InputStream)
+                        Stream body = req.InputStream;
+
+                        // Read the stream into a byte array
+                        using (MemoryStream ms = new MemoryStream())
                         {
-                            content = requestStream;
+                            body.CopyTo(ms);
+                            content = ms.ToArray();
+
+                            /* SAVE THE CONTENT TO DESKTOP FOR TESTING PURPOSES */
+
+                            string desktopPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "uploaded_file.pdf");
+                            File.WriteAllBytes(desktopPath, content);
                         }
 
-                        res.AsText($"The following stream was submitted to the previewer: {content.ToString()}");
+                        res.AsText($"The stream was submitted to the previewer");
                     }
                     else
                     {
                         res.StatusCode = 400;
                         res.AsText("Bad Request: No content in the POST request.");
                     }
-                    break;
-
-                default:
-                    res.StatusCode = 405;
-                    res.AsText("Method Not Allowed: Only GET and POST requests are allowed.");
                     break;
             }
         }

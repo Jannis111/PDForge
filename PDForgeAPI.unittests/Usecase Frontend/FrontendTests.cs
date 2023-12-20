@@ -6,22 +6,45 @@ namespace PDForgeAPI.Usecase_Frontend;
 public class FrontendTests
 {
     [Test]
-    public void tempTesting()
+    [Author("Pascal")]
+    [Description("Test if previewer can be called")]
+    public void WhenPreviewIsCalled_ThenDontThrow()
     {
-        var Pdf = PDForge.Create().AddPage(builder =>
-        {
-            builder.AddBody(configureBody =>
+        //Arrange
+        var result = PDForge.Create()
+            .AddPage(page =>
             {
-                configureBody.AddText("tekst", textBuilder =>
+                page.AddFooter(footer =>
                 {
-                    textBuilder.SetBold().SetAlignment(Alignment.Left);
+                    footer.AddText(Placeholders.LoremIpsum, text =>
+                    {
+                        text.SetTextSize(20);
+                    });
+                })
+                .AddBody(body =>
+                {
+                    body.AddTable(table =>
+                    {
+                        table.Row(row =>
+                        {
+                            row.Column(cell =>
+                            {
+                                cell.AddText("test", TextReader => { });
+                            })
+                            .Column(cell =>
+                            {
+                                cell.SetMaxWidth(0.5f, Document.Unit.INCH)
+                                .AddText("test", TextReader => { });
+                            });
+                        });
+                    });
                 });
             });
-
-        });
-            // static
-            PDForge.Preview(Pdf); 
+        
+        //Assert
+        Assert.DoesNotThrow(() => result.Preview());
     }
 
-    
+
+
 }

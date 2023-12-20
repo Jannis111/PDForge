@@ -264,9 +264,30 @@ namespace PDForgeAPI.Document
         
         public void Preview()
         {
-            Stream previewStream = SaveAsStream();
+            // Save pdf as temp file
+            var filePath = SaveTempFile();
+
             IPreviewPDFBuilder previewer = new PreviewPDF();
-            previewer.PostStreamToPreviewer(previewStream);
+            previewer.PostStreamToPreviewer(filePath);
+        }
+
+        private string SaveTempFile()
+        {
+            var filePath = Path.Combine(Directory.GetCurrentDirectory(), "tempFile.pdf");
+
+            CloseDocument();
+
+            using var fileStream = File.Create(filePath);
+            // Reset the position of the stream to the beginning
+            this.stream.Seek(0, SeekOrigin.Begin);
+
+            // Copy the content of the existing stream to the file stream
+            this.stream.CopyTo(fileStream);
+
+            stream.Close();
+            stream.Dispose();
+
+            return filePath;
         }
     }
 }

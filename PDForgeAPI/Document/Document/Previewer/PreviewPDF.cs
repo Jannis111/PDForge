@@ -7,26 +7,32 @@ namespace PDForgeAPI.Document.Document.Previewer
         // The URL that the previewer is listening on
         readonly string previewerURL = "http://localhost:80/PDForge/preview";
 
-        public async void PostStreamToPreviewer(Stream previewStream)
+        public async void PostStreamToPreviewer(string filePath)
         {
-            using HttpClient httpClient = new HttpClient();
-            using StreamContent fileContent = new StreamContent(previewStream);
-            using MultipartFormDataContent formData = new MultipartFormDataContent();
-            formData.Add(fileContent, "PDF", "document.pdf");
+            using (HttpClient httpClient = new HttpClient())
+            {
+                using (var requestContent = new MultipartFormDataContent())
+                {
+                    // Add the PDF file to the request
+                    using (var fileStream = File.OpenRead(filePath))
+                    {
+                        requestContent.Add(new StreamContent(fileStream), "file", Path.GetFileName(filePath));
 
-            try
-            {
-                // Send the POST request to the API
-                HttpResponseMessage response = await httpClient.PostAsync(previewerURL, formData);
-                CheckResponse(response);
+                        // Send the request to the previewer
+                        using (var response = await httpClient.PostAsync(previewerURL, requestContent))
+                        {
+                            await CheckResponse(response);
+                        }
+                    }
+
+                }
             }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"The following error occurred while uploading the PDF file to the previewer: {ex.Message}");
-            }
+
+            // Delete the temp file after it has been added to the request
+            File.Delete(filePath);
         }
 
-        private void CheckResponse(HttpResponseMessage response)
+        private async Task CheckResponse(HttpResponseMessage response)
         {
             if (response.IsSuccessStatusCode)
             {
@@ -37,6 +43,7 @@ namespace PDForgeAPI.Document.Document.Previewer
                 Console.WriteLine($"The following error occurred while uploading the PDF file to the previewer: {response.StatusCode} - {response.ReasonPhrase}");
             }
         }
+
     }
 }
 

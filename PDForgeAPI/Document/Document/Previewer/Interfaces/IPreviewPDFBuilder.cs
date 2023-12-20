@@ -8,6 +8,6 @@ namespace PDForgeAPI.Document.Document.Previewer.Interfaces
 {
     internal interface IPreviewPDFBuilder
     {
-        public void PostStreamToPreviewer(Stream previewStream);
+        public void PostStreamToPreviewer(string filePath);
     }
 }
