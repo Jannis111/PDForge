@@ -1,19 +1,13 @@
-﻿using System;
-using System.Collections.Generic;
-using System.ComponentModel;
-using System.IO;
-using System.IO.Compression;
-using System.Runtime.CompilerServices;
-using Avalonia.Media.Imaging;
-using PDForgeAPI.Document;
-using PDForgeAPI.Document.Document.Interfaces;
+﻿using Avalonia.Media.Imaging;
 using PDForgeAPI.Preview.Helpers;
-using ReactiveUI;
+using System.IO;
 
 namespace PDForgeAPI.Preview.ViewModels;
 
 public class MainWindowViewModel : ViewModelBase
 {
+    private static Bitmap pdfPreview;
+
     /*
     public event PropertyChangedEventHandler PropertyChanged;
 
@@ -38,7 +32,7 @@ public class MainWindowViewModel : ViewModelBase
         }
     }
 
-    // private void RefreshPreview(Stream pdfStream)
+    / private void RefreshPreview(Stream pdfStream)
     // {
     //     // Logic to convert the PDF stream to a Bitmap and update PdfPreview
     //     PdfHelper.RenderPdfToBitmap("/Users/frejkeyser/Documents/ISLP_website.pdf");
@@ -55,5 +49,11 @@ public class MainWindowViewModel : ViewModelBase
         PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
     }
     */
-    
+
+    public static void RefreshPreview(Stream pdf)
+    {
+        //Logic to convert the PDF stream to a Bitmap and update PdfPreview
+        pdfPreview = PdfHelper.RenderPdfToBitmap(pdf);
+    }
+
 }
