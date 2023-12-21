@@ -1,7 +1,7 @@
 ﻿using PDForgeAPI.Document.Document.Interfaces;
 using SkiaSharp;
 
-namespace PDForgeAPI.Document
+namespace PDForgeAPI.Document.Document
 {
     internal class DocumentCreator : IDocumentCreator
     {

@@ -1,14 +1,4 @@
-using PDForgeAPI.Document.Document.Interfaces;
-using PDForgeAPI.Document.Document.Previewer;
-using PDForgeAPI.Document.Document.Previewer.Interfaces;
-using PDForgeAPI.Document.Interfaces;
-using PDForgeAPI.Document.Pages;
-using PDForgeAPI.Document.Pages.Components;
-using PDForgeAPI.Document.Pages.Components.Interfaces;
-using PDForgeAPI.Utility;
-using SkiaSharp;
-
-namespace PDForgeAPI.Document
+namespace PDForgeAPI.Document.Document
 {
     public class PDF : IPDFBuilder
     {
@@ -39,6 +29,8 @@ namespace PDForgeAPI.Document
         internal Action<IHeaderBuilder> header;
 
         internal Background backgroundBuilder = new();
+        internal Action<IFooterBuilder> footer;
+
         public IPDFBuilderBase SetDocumentName(string name)
         {
             name = name.Replace(' ', '_');
@@ -50,20 +42,26 @@ namespace PDForgeAPI.Document
 
         public IPDFBuilderBase AddPage(Action<IPageBuilder> action)
         {
-            this.document ??= CreateDocument();
+            nPages++;
+            document ??= CreateDocument();
             var canvas = document.BeginPage(width, height);
             var pageBuilder = new Page(canvas, margin);
+            pageBuilder.pageNumber = nPages;
 
-            if (this.header != null)
+            if (header != null)
             {
-                pageBuilder.defaultHeader = this.header;
+                pageBuilder.defaultHeader = header;
+            }
+            if (footer != null)
+            {
+                pageBuilder.defaultFooter = footer;
             }
 
             pageBuilder.SetBackground(backgroundBuilder);
             action(pageBuilder);
             pageBuilder.Render();
             document.EndPage();
-            nPages++;
+
             return this;
         }
 
@@ -91,7 +89,7 @@ namespace PDForgeAPI.Document
                 throw new InvalidOperationException("No pages added to document");
             }
 
-            documentCloser.CloseDocument(this.document);
+            documentCloser.CloseDocument(document);
         }
 
         public IPDFBuilderBase SetMargins(float margin, Unit unit)
@@ -126,7 +124,7 @@ namespace PDForgeAPI.Document
                 Creation = DateTime.Now
             };
 
-            this.stream = new MemoryStream();
+            stream = new MemoryStream();
 
             return documentCreator.CreateDocument(stream, metadata);
         }
@@ -134,24 +132,43 @@ namespace PDForgeAPI.Document
 
         public IPDFBuilderBase SetDefaultHeader(Action<IHeaderBuilder> headerAction)
         {
-            Header header = new Header();
-            headerAction(header);
-            if (header.margin > this.height)
+            //Create temporary header object to check wich margin was submitted by user trough the lambda action
+            Header tempHeader = new Header();
+            headerAction(tempHeader);
+
+            //Check the margin of the header to make sure it fits on the page
+            if (tempHeader.margin > height)
+            {
+                throw new ArgumentException("Footeer margin is too big for this page");
+
+            }
+
+            //Save lambda for reuse when adding pages
+            this.header = headerAction;
+            return this;
+        }
+
+        public IPDFBuilderBase SetDefaultFooter(Action<IFooterBuilder> footerAction)
+        {
+            //Create temporary footer object to check wich margin was submitted by user trough the lambda action
+            Footer tempFooter = new Footer(1);
+            footerAction(tempFooter);
+
+            //Check the margin of the footer to make sure it fits on the page
+            if (tempFooter.upperMargin > height)
             {
                 throw new ArgumentException("Margin is too big for this page");
 
             }
-            else
-            {
-                this.header = headerAction;
-                return this;
-            }
 
+            //Save lambda for reuse when adding pages
+            this.footer = footerAction;
+            return this;
         }
 
         public IPDFBuilderBase SetBackgroundImage(string imagePath)
         {
-            this.backgroundBuilder = new Background();
+            backgroundBuilder = new Background();
             backgroundBuilder.SetBackgroundImage(ImageLoader.LoadImageFromFilePath(imagePath));
 
             return this;
@@ -159,15 +176,15 @@ namespace PDForgeAPI.Document
 
         public IPDFBuilderBase SetBackgroundImage(Stream imageStream)
         {
-            this.backgroundBuilder = new Background();
+            backgroundBuilder = new Background();
             backgroundBuilder.SetBackgroundImage(ImageLoader.LoadFromStream(imageStream));
 
             return this;
         }
 
-        public IPDFBuilderBase SetBackgroundImage(Byte[] imageByteArray)
+        public IPDFBuilderBase SetBackgroundImage(byte[] imageByteArray)
         {
-            this.backgroundBuilder = new Background();
+            backgroundBuilder = new Background();
             backgroundBuilder.SetBackgroundImage(ImageLoader.LoadFromByteArray(imageByteArray));
 
             return this;
@@ -175,7 +192,7 @@ namespace PDForgeAPI.Document
 
         public IPDFBuilderBase SetBackgroundImage(string imagePath, double opacity)
         {
-            this.backgroundBuilder = new Background();
+            backgroundBuilder = new Background();
             backgroundBuilder.SetBackgroundImage(ImageLoader.LoadImageFromFilePath(imagePath), opacity);
 
             return this;
@@ -183,7 +200,7 @@ namespace PDForgeAPI.Document
 
         public IPDFBuilderBase SetBackgroundImage(Stream imageStream, double opacity)
         {
-            this.backgroundBuilder = new Background();
+            backgroundBuilder = new Background();
             backgroundBuilder.SetBackgroundImage(ImageLoader.LoadFromStream(imageStream), opacity);
 
             return this;
@@ -191,7 +208,7 @@ namespace PDForgeAPI.Document
 
         public IPDFBuilderBase SetBackgroundImage(byte[] imageByteArray, double opacity)
         {
-            this.backgroundBuilder = new Background();
+            backgroundBuilder = new Background();
             backgroundBuilder.SetBackgroundImage(ImageLoader.LoadFromByteArray(imageByteArray), opacity);
 
             return this;
@@ -199,7 +216,7 @@ namespace PDForgeAPI.Document
 
         public IPDFBuilderBase SetBackgroundColor(string hexCodeColor)
         {
-            this.backgroundBuilder = new Background();
+            backgroundBuilder = new Background();
             backgroundBuilder.SetBackgroundColor(hexCodeColor);
             return this;
         }
@@ -217,10 +234,10 @@ namespace PDForgeAPI.Document
 
             using var fileStream = File.Create(filePath);
             // Reset the position of the stream to the beginning
-            this.stream.Seek(0, SeekOrigin.Begin);
+            stream.Seek(0, SeekOrigin.Begin);
 
             // Copy the content of the existing stream to the file stream
-            this.stream.CopyTo(fileStream);
+            stream.CopyTo(fileStream);
 
             stream.Close();
             stream.Dispose();
@@ -261,7 +278,7 @@ namespace PDForgeAPI.Document
 
             return byteArray;
         }
-        
+
         public void Preview()
         {
             // Save pdf as temp file

@@ -61,5 +61,14 @@ public class ElementContainer
         return this;
     }
 
+    public virtual float Render(SKCanvas canvas, float currentVerticalPosition, float margin)
+    {
+        foreach (var element in elements)
+        {
+            currentVerticalPosition = element.Render(canvas, currentVerticalPosition, margin);
+        }
+
+        return currentVerticalPosition;
+    }
 }
 

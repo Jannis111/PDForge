@@ -1,8 +1,7 @@
 ﻿using NSubstitute;
 using NUnit.Framework;
-using PDForgeAPI.Document;
+using PDForgeAPI.Document.Document;
 using PDForgeAPI.Document.Document.Interfaces;
-using PDForgeAPI.Document.Interfaces;
 using PDForgeAPI.Document.Pages.Components;
 using PDForgeAPI.Document.Pages.Components.Interfaces;
 using PDForgeAPI.Utility;

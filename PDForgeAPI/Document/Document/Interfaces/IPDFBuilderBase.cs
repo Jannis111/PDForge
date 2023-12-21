@@ -1,5 +1,6 @@
 ﻿using PDForgeAPI.Document.Pages;
 using PDForgeAPI.Document.Pages.Components.Interfaces;
+using PDForgeAPI.Utility;
 
 namespace PDForgeAPI.Document.Document.Interfaces
 {
@@ -12,6 +13,8 @@ namespace PDForgeAPI.Document.Document.Interfaces
         IPDFBuilderBase SetMargins(float margin, Unit unit);
 
         IPDFBuilderBase SetDefaultHeader(Action<IHeaderBuilder> headerAction);
+
+        IPDFBuilderBase SetDefaultFooter(Action<IFooterBuilder> footerAction);
 
         IPDFBuilderBase SetBackgroundImage(string imagePath);
 

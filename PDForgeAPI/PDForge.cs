@@ -1,7 +1,3 @@
-using System.Runtime.CompilerServices;
-using PDForgeAPI.Document;
-using PDForgeAPI.Document.Document.Interfaces;
-
 namespace PDForgeAPI
 {
     public class PDForge
@@ -23,7 +19,7 @@ namespace PDForgeAPI
 
         public static void Preview(IPDFBuilderBase pdfBuilder)
         {
-            
+
             pdfBuilder.Preview();
         }
     }
