@@ -10,6 +10,7 @@ using PDFiumSharp;
 
 
 using System.Collections.Generic;
+using System.Drawing.Imaging;
 
 
 namespace PDForgeAPI.Document.Document
@@ -300,61 +301,99 @@ namespace PDForgeAPI.Document.Document
             return byteArray;
         }
 
-        public Image byteArrayToImage(byte[] byteArray)
+        // public Image byteArrayToImage(byte[] byteArray)
+        // {
+        //     using (var document = PdfDocument.Load(byteArray))
+        //     {
+        //         var dpiX = 96;
+        //         var dpiY = 96;
+        //
+        //         int pageCount = document.PageCount;
+        //         var pageImages = new List<System.Drawing.Bitmap>();
+        //
+        //         for (int pageIndex = 0; pageIndex < pageCount; pageIndex++)
+        //         {
+        //             var pdfPage = document.GetPage(pageIndex + 1);
+        //             int width = (int)(pdfPage.Width * dpiX / 72);
+        //             int height = (int)(pdfPage.Height * dpiY / 72);
+        //             var pdfiumBitmap = pdfPage.Render(width, height);
+        //             var systemBitmap = ConvertPdfiumBitmapToSystemBitmap(pdfiumBitmap);
+        //             
+        //             pageImages.Add(systemBitmap);
+        //         }
+        //
+        //         Image finalImage = ConcatenateImages(pageImages); // Implement this method
+        //
+        //         return finalImage;
+        //     }
+        // }
+
+        public void ConvertBytearraytoBitmap(byte[] byteArray)
         {
-            using (var document = PdfDocument.Load(byteArray))
+            
+            if (byteArray == null || byteArray.Length == 0)
             {
-                var dpiX = 96;
-                var dpiY = 96;
-
-                int pageCount = document.PageCount;
-                var pageImages = new List<System.Drawing.Bitmap>();
-
-                for (int pageIndex = 0; pageIndex < pageCount; pageIndex++)
+                throw new ArgumentException("The PDF byte array is null or empty.");
+            }
+            using (var skStream = new SKMemoryStream(byteArray))
+            {
+                // Use SkiaSharp to decode the PDF content into a SKBitmap
+                using (var skBitmap = SKBitmap.Decode(skStream))
                 {
-                    var pdfPage = document.GetPage(pageIndex + 1);
-                    int width = (int)(pdfPage.Width * dpiX / 72);
-                    int height = (int)(pdfPage.Height * dpiY / 72);
-                    var pdfiumBitmap = pdfPage.Render(width, height);
-                    var systemBitmap = ConvertPdfiumBitmapToSystemBitmap(pdfiumBitmap);
-                    
-                    pageImages.Add(systemBitmap);
+                    if (skBitmap != null) // Check if skBitmap is not null
+                    {
+                        // Now, 'skBitmap' contains the image from the byte array
+
+                        // You can do further processing or display the bitmap as needed
+                        // Example: Save the bitmap to a file
+                        using (var image = SKImage.FromBitmap(skBitmap))
+                        using (var data = image.Encode(SKEncodedImageFormat.Jpeg, 100))
+                        using (var stream = new MemoryStream())
+                        {
+                            data.SaveTo(stream);
+                            // Adjust the file name and format accordingly
+                            File.WriteAllBytes("output.jpg", stream.ToArray());
+                        }
+                    }
+                    else
+                    {
+                        // Handle the case where skBitmap is null, e.g., log an error or throw an exception
+                        throw new InvalidOperationException("Failed to decode SKBitmap from the PDF byte array.");
+                    }
                 }
-
-                Image finalImage = ConcatenateImages(pageImages); // Implement this method
-
-                return finalImage;
             }
         }
 
-        private System.Drawing.Bitmap ConvertPdfiumBitmapToSystemBitmap(PdfiumBitmap pdfiumBitmap)
-        {
-            var systemBitmap = new System.Drawing.Bitmap(pdfiumBitmap.Width, pdfiumBitmap.Height)
-
-            return systemBitmap;
-        }
-
-        private Image ConcatenateImages(List<System.Drawing.Bitmap> images)
-        {
-
-            int totalHeight = images.Sum(image => image.Height);
-            int maxWidth = images.Max(image => image.Width);
-
-            var finalImage = new System.Drawing.Bitmap(maxWidth, totalHeight);
-
-            using (var g = Graphics.FromImage(finalImage))
-            {
-                int yOffset = 0;
-                foreach (var image in images)
-                {
-                    g.DrawImage(image, 0, yOffset);
-                    yOffset += image.Height;
-                }
-            }
-
-            return finalImage;
-        }
+        // private System.Drawing.Bitmap ConvertPdfiumBitmapToSystemBitmap(PdfiumBitmap pdfiumBitmap)
+        // {
+        //     var systemBitmap = new System.Drawing.Bitmap(pdfiumBitmap.Width, pdfiumBitmap.Height)
+        //
+        //     return systemBitmap;
+        // }
+        //
+        // private Image ConcatenateImages(List<System.Drawing.Bitmap> images)
+        // {
+        //
+        //     int totalHeight = images.Sum(image => image.Height);
+        //     int maxWidth = images.Max(image => image.Width);
+        //
+        //     var finalImage = new System.Drawing.Bitmap(maxWidth, totalHeight);
+        //
+        //     using (var g = Graphics.FromImage(finalImage))
+        //     {
+        //         int yOffset = 0;
+        //         foreach (var image in images)
+        //         {
+        //             g.DrawImage(image, 0, yOffset);
+        //             yOffset += image.Height;
+        //         }
+        //     }
+        //
+        //     return finalImage;
+        // }
     }
+    
+    
 
     
 }

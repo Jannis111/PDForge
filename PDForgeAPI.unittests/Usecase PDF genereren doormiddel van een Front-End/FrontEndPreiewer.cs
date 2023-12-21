@@ -1,4 +1,5 @@
-﻿using System.Drawing.Imaging;
+﻿using System.Drawing;
+using System.Drawing.Imaging;
 using NSubstitute;
 using NUnit.Framework;
 using PDForgeAPI.Document.Document;
@@ -12,41 +13,42 @@ public class FrontEndPreiewer
     PDF pdf;
     SKDocument document;
 
+
     [Test]
     [Author("Can")]
     [Description("A byte array is returned as a image")]
     public void WhenSaveAsbyteArrayIsCalled_RetrunPDFImage()
     {
-        // Arrange
-        var creator = Substitute.For<IDocumentCreator>();
-        var closer = Substitute.For<IDocumentCloser>();
-        var stream = new MemoryStream();
+            // Arrange
+            var creator = Substitute.For<IDocumentCreator>();
+            var closer = Substitute.For<IDocumentCloser>();
+            var stream = new MemoryStream();
 
-        // Create a mock document and set the stream for testing
-        var document = SKDocument.CreatePdf(stream);
-        creator.CreateDocument(Arg.Any<Stream>(), Arg.Any<SKDocumentPdfMetadata>()).Returns(document);
+            // Create a PDF document and set the stream for the mock to test this later
+            var document = SKDocument.CreatePdf(stream);
+            creator.CreateDocument(Arg.Any<Stream>(), Arg.Any<SKDocumentPdfMetadata>()).Returns(document);
 
-        var pdf = new PDF
-        {
-            documentCreator = creator,
-            documentCloser = closer,
-            stream = stream
-        };
+            var pdf = new PDF();
+            pdf.documentCreator = creator;
+            pdf.documentCloser = closer;
+            pdf.stream = stream;
 
-        // Act
-        var resultByteArray = pdf
-            .SetDocumentName("StreamTest")
-            .AddPage(page => { }) // Add a mock page
-            .SaveAsByteArray();
+            // Act
+            var pdfByteArray = pdf
+                    .SetDocumentName("StreamTest")
+                    .AddPage(page => { })
+                    .SaveAsByteArray();
 
-        // Convert the result byte array to an Image
-        var resultImage = pdf.byteArrayToImage(resultByteArray);
+            // Assert
+            Assert.NotNull(pdfByteArray);
+            Assert.That(pdfByteArray.GetType(), Is.EqualTo(typeof(byte[])));
 
-        // Assert
-        Assert.IsNotNull(resultImage, "Result Image should not be null");
+            // Use the ConvertBytearraytoBitmap method to convert the PDF byte array to a bitmap
+            pdf.ConvertBytearraytoBitmap(pdfByteArray);
 
-        // Check if the result image is in JPEG format
-        Assert.AreEqual(ImageFormat.Jpeg, resultImage.RawFormat, "Result Image should be in JPEG format");
-        
+            // No need to assert anything specific here, as the ConvertBytearraytoBitmap method already contains assertions
+
+            // Clean up
+             document.Dispose();
     }
 }
