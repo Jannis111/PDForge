@@ -1,9 +1,16 @@
+using System.Drawing;
 using PDForgeAPI.Document.Document.Interfaces;
 using PDForgeAPI.Document.Pages;
 using PDForgeAPI.Document.Pages.Components;
 using PDForgeAPI.Document.Pages.Components.Interfaces;
 using PDForgeAPI.Utility;
 using SkiaSharp;
+using PDFiumSharp;
+
+
+
+using System.Collections.Generic;
+
 
 namespace PDForgeAPI.Document.Document
 {
@@ -39,6 +46,8 @@ namespace PDForgeAPI.Document.Document
         internal Background backgroundBuilder = new();
         internal Action<IFooterBuilder> footer;
 
+        internal PDFiumBitmap pdfiumBitmap;
+
         public IPDFBuilderBase SetDocumentName(string name)
         {
             name = name.Replace(' ', '_');
@@ -60,6 +69,7 @@ namespace PDForgeAPI.Document.Document
             {
                 pageBuilder.defaultHeader = header;
             }
+
             if (footer != null)
             {
                 pageBuilder.defaultFooter = footer;
@@ -87,6 +97,7 @@ namespace PDForgeAPI.Document.Document
                     this.height = height * inchConvert;
                     break;
             }
+
             return this;
         }
 
@@ -109,8 +120,10 @@ namespace PDForgeAPI.Document.Document
             }
             else
             {
-                throw new ArgumentException("Margin is too big for this page, change the margin or the dimensions of this page!");
+                throw new ArgumentException(
+                    "Margin is too big for this page, change the margin or the dimensions of this page!");
             }
+
             return this;
         }
 
@@ -286,5 +299,62 @@ namespace PDForgeAPI.Document.Document
 
             return byteArray;
         }
+
+        public Image byteArrayToImage(byte[] byteArray)
+        {
+            using (var document = PdfDocument.Load(byteArray))
+            {
+                var dpiX = 96;
+                var dpiY = 96;
+
+                int pageCount = document.PageCount;
+                var pageImages = new List<System.Drawing.Bitmap>();
+
+                for (int pageIndex = 0; pageIndex < pageCount; pageIndex++)
+                {
+                    var pdfPage = document.GetPage(pageIndex + 1);
+                    int width = (int)(pdfPage.Width * dpiX / 72);
+                    int height = (int)(pdfPage.Height * dpiY / 72);
+                    var pdfiumBitmap = pdfPage.Render(width, height);
+                    var systemBitmap = ConvertPdfiumBitmapToSystemBitmap(pdfiumBitmap);
+                    
+                    pageImages.Add(systemBitmap);
+                }
+
+                Image finalImage = ConcatenateImages(pageImages); // Implement this method
+
+                return finalImage;
+            }
+        }
+
+        private System.Drawing.Bitmap ConvertPdfiumBitmapToSystemBitmap(PdfiumBitmap pdfiumBitmap)
+        {
+            var systemBitmap = new System.Drawing.Bitmap(pdfiumBitmap.Width, pdfiumBitmap.Height)
+
+            return systemBitmap;
+        }
+
+        private Image ConcatenateImages(List<System.Drawing.Bitmap> images)
+        {
+
+            int totalHeight = images.Sum(image => image.Height);
+            int maxWidth = images.Max(image => image.Width);
+
+            var finalImage = new System.Drawing.Bitmap(maxWidth, totalHeight);
+
+            using (var g = Graphics.FromImage(finalImage))
+            {
+                int yOffset = 0;
+                foreach (var image in images)
+                {
+                    g.DrawImage(image, 0, yOffset);
+                    yOffset += image.Height;
+                }
+            }
+
+            return finalImage;
+        }
     }
+
+    
 }
