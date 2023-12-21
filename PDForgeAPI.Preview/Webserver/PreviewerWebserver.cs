@@ -1,6 +1,5 @@
 ﻿using PDForgeAPI.Preview.ViewModels;
 using SimpleHttp;
-using System;
 using System.IO;
 using System.Net;
 using System.Threading;
@@ -51,12 +50,6 @@ namespace PDForgeAPI.Preview.Webserver
                         using (MemoryStream ms = new MemoryStream())
                         {
                             body.CopyTo(ms);
-
-
-                            /* SAVE THE CONTENT TO DESKTOP FOR TESTING PURPOSES */
-
-                            string desktopPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "uploaded_file.pdf");
-                            File.WriteAllBytes(desktopPath, ms.ToArray());
 
                             viewObject.RefreshPreview(ms);
                         }
