@@ -1,3 +1,6 @@
+using PDForgeAPI.Document.Document;
+using PDForgeAPI.Document.Document.Interfaces;
+
 namespace PDForgeAPI
 {
     public class PDForge

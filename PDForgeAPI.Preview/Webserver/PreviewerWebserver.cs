@@ -7,7 +7,7 @@ using System.Threading;
 
 namespace PDForgeAPI.Preview.Webserver
 {
-    internal static class PreviewerWebserver
+    public static class PreviewerWebserver
     {
         private static readonly int port = 80;
         private static readonly string route = "/PDForge/preview";

@@ -30,6 +30,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\PDForgeAPI.Preview\PDForgeAPI.Preview.csproj" />
     <ProjectReference Include="..\PDForgeAPI\PDForgeAPI.csproj" />
   </ItemGroup>
 

@@ -1,4 +1,5 @@
 using NUnit.Framework;
+using PDForgeAPI.Utility;
 
 namespace PDForgeAPI.Usecase_Frontend;
 [TestFixture]
@@ -7,7 +8,7 @@ public class FrontendTests
     [Test]
     [Author("Pascal")]
     [Description("Test if previewer can be called")]
-    public void WhenPreviewIsCalled_ThenDontThrow()
+    public async Task WhenPreviewIsCalled_ThenDontThrowAsync()
     {
         //Arrange
         var result = PDForge.Create()
@@ -26,7 +27,7 @@ public class FrontendTests
                             })
                             .Column(cell =>
                             {
-                                cell.SetMaxWidth(0.5f, Document.Unit.INCH)
+                                cell.SetMaxWidth(0.5f, Unit.INCH)
                                 .AddText("test", TextReader => { });
                             });
                         });
