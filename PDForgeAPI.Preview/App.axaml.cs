@@ -1,9 +1,9 @@
 using Avalonia;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
-using PDForgeAPI.Document;
 using PDForgeAPI.Preview.ViewModels;
 using PDForgeAPI.Preview.Views;
+using PDForgeAPI.Preview.Webserver;
 
 namespace PDForgeAPI.Preview;
 
@@ -18,10 +18,14 @@ public partial class App : Application
     {
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
+            var viewModel = new MainWindowViewModel();
+
             desktop.MainWindow = new MainWindow
             {
-                DataContext = new MainWindowViewModel(),
+                DataContext = viewModel,
             };
+
+            PreviewerWebserver.viewObject = viewModel;
         }
 
         base.OnFrameworkInitializationCompleted();

@@ -7,7 +7,9 @@
         x:Class="PDForgeAPI.Preview.Views.MainWindow"
         x:DataType="vm:MainWindowViewModel"
         Icon="/Assets/avalonia-logo.ico"
-        Title="PDForgeAPI.Preview">
+        Title="PDForgeAPI.Preview"
+		SizeToContent="WidthAndHeight"
+		>
 
     <Design.DataContext>
         <!-- This only sets the DataContext for the previewer in an IDE,
@@ -17,9 +19,9 @@
 
     <!-- <Image Source="{Binding PdfPreview}"/> -->
     <Panel>
-        <Rectangle Height="300" Width="300" Fill="LightGray"/>
+		<TextBlock Margin ="10" FontWeight="Bold" FontSize="20" Text="{Binding textPreview}"/>
         <!-- <Image Margin="20" Height="200" Width="200"  -->
         <!--        Source="avares://AvaloniaControls/Assets/pipes.jpg"/> -->
-        <!-- <Image Grid.Column="1" Source="{Binding ImageFromPdf}" Stretch="Fill"/>  -->
+         <Image Grid.Column="1" Source="{Binding pdfPreview}" /> 
     </Panel>
 </Window>

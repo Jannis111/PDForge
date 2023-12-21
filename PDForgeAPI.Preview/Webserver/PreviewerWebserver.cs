@@ -11,6 +11,7 @@ namespace PDForgeAPI.Preview.Webserver
     {
         private static readonly int port = 80;
         private static readonly string route = "/PDForge/preview";
+        public static MainWindowViewModel viewObject;
 
         public static void Start()
         {
@@ -50,12 +51,14 @@ namespace PDForgeAPI.Preview.Webserver
                         using (MemoryStream ms = new MemoryStream())
                         {
                             body.CopyTo(ms);
-                            MainWindowViewModel.RefreshPreview(ms);
+
 
                             /* SAVE THE CONTENT TO DESKTOP FOR TESTING PURPOSES */
 
                             string desktopPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.Desktop), "uploaded_file.pdf");
                             File.WriteAllBytes(desktopPath, ms.ToArray());
+
+                            viewObject.RefreshPreview(ms);
                         }
 
                         res.AsText($"The stream was submitted to the previewer");

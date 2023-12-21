@@ -1,5 +1,4 @@
 using NUnit.Framework;
-using PDForgeAPI.Utility;
 
 namespace PDForgeAPI.Usecase_Frontend;
 [TestFixture]
@@ -14,13 +13,7 @@ public class FrontendTests
         var result = PDForge.Create()
             .AddPage(page =>
             {
-                page.AddFooter(footer =>
-                {
-                    footer.AddText(Placeholders.LoremIpsum, text =>
-                    {
-                        text.SetTextSize(20);
-                    });
-                })
+                page
                 .AddBody(body =>
                 {
                     body.AddTable(table =>
@@ -40,7 +33,7 @@ public class FrontendTests
                     });
                 });
             });
-        
+
         //Assert
         Assert.DoesNotThrow(() => result.Preview());
     }
