@@ -8,20 +8,17 @@ namespace PDForgeAPI.Document.Pages
     public class Page : IPageBuilder
     {
         internal SKCanvas canvas;
-        internal Action<IHeaderBuilder> defaultHeader;
-        internal Action<IFooterBuilder> defaultFooter;
-        private Background background = new();
+        internal Action<IHeaderBuilder>? defaultHeader;
+        internal Action<IFooterBuilder>? defaultFooter;
         internal float currentVerticalPosition;
         internal float margin;
         internal List<ElementContainer> containers = new();
-
         internal int pageNumber;
 
         public Page(SKCanvas page, float margin)
         {
             this.margin = margin;
             this.currentVerticalPosition = margin;
-
 
             canvas = page;
         }
@@ -36,7 +33,9 @@ namespace PDForgeAPI.Document.Pages
             }
         }
 
-        public void Render()
+        // Return Body ( : ElementContainer) with overflowing elements if overflow occured
+        // Else return null
+        public Body Render()
         {
             CheckDefaultHeader();
             CheckDefaultFooter();
@@ -46,6 +45,8 @@ namespace PDForgeAPI.Document.Pages
             {
                 currentVerticalPosition = container.Render(canvas, currentVerticalPosition, margin);
             }
+
+            return null;
         }
 
         private void ReorganizeContainerOrder()

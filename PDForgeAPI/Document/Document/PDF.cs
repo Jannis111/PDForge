@@ -50,29 +50,57 @@ namespace PDForgeAPI.Document.Document
 
         public IPDFBuilderBase AddPage(Action<IPageBuilder> action)
         {
-            nPages++;
             document ??= CreateDocument();
-            var canvas = document.BeginPage(width, height);
-            var pageBuilder = new Page(canvas, margin);
-            pageBuilder.pageNumber = nPages;
-
-            if (header != null)
-            {
-                pageBuilder.defaultHeader = header;
-            }
-            if (footer != null)
-            {
-                pageBuilder.defaultFooter = footer;
-            }
-
-            pageBuilder.SetBackground(backgroundBuilder);
+            var pageBuilder = CreateNewPage();
             action(pageBuilder);
-            pageBuilder.Render();
-            document.EndPage();
+            RenderPage(pageBuilder);
 
             return this;
         }
 
+        private Page CreateNewPage()
+        {
+            var canvas = document.BeginPage(width, height);
+            var pageBuilder = new Page(canvas, margin);
+            pageBuilder.pageNumber = ++nPages;
+
+            //Set default header and footer if defined by user
+            pageBuilder.defaultHeader = header ?? null;
+            pageBuilder.defaultFooter = footer ?? null;
+
+            pageBuilder.SetBackground(backgroundBuilder);
+            return pageBuilder;
+        }
+
+        /*
+         * Render the page and add it to the document
+         * Call AddOverflowPage in case the Page contained too many elements and needs to overflow to new page    
+         *      
+         * @param page: Page ( : IPageBuilder) to be rendered and added to the document
+        */
+        private void RenderPage(Page page)
+        {
+            var overflowResult = page.Render();
+
+            if (overflowResult != null)
+            {
+                AddOverflowPage(overflowResult);
+            }
+
+            document.EndPage();
+        }
+
+        /* 
+         * Add a new page to the document when a previous page had too many elements
+         * 
+         * @param overflowBody: Body ( : ElementContainer) containing the left over elements that will be added to the overflow page
+        */
+        private void AddOverflowPage(Body overflowBody)
+        {
+            var pageBuilder = CreateNewPage();
+            pageBuilder.containers.Add(overflowBody);
+            RenderPage(pageBuilder);
+        }
 
         public IPDFBuilderBase SetDimensions(float width, float height, Unit unit)
         {
