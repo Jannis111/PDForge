@@ -8,6 +8,8 @@ namespace PDForgeAPI.Document.Pages
     /// </summary>
     public interface IPageBuilder
     {
+        List<ElementContainer> Render();
+        
         /// <summary>
         /// Adds and configures the body content of a page.
         /// </summary>

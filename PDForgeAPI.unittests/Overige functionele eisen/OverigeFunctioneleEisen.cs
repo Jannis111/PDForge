@@ -3,6 +3,8 @@ using NSubstitute;
 using NUnit.Framework;
 using PDForgeAPI.Document.Document;
 using PDForgeAPI.Document.Document.Interfaces;
+using PDForgeAPI.Document.Pages.Elements.PageNumber.NumberStyle;
+using PDForgeAPI.Utility;
 using SkiaSharp;
 
 namespace PDForgeAPI.unittests.Overige_functionele_eisen
@@ -114,6 +116,46 @@ namespace PDForgeAPI.unittests.Overige_functionele_eisen
 
             //Clean up
             document.Dispose();
+        }
+
+        [Test]
+        [Author("Pascal")]
+        [Description("Overige functionele eis: Het systeem voegt automatisch pagina's toe als er teveel elementen worden toegevoegd")]
+        public void WhenAddPageIsCalledWithOverflowingElements_ThenAddOverflowPageWithoutThrowingException()
+        {
+            //Arrange
+            var creator = Substitute.For<IDocumentCreator>();
+            var closer = Substitute.For<IDocumentCloser>();
+            var stream = new MemoryStream();
+
+            document = SKDocument.CreatePdf(stream);
+            creator.CreateDocument(Arg.Any<Stream>(), Arg.Any<SKDocumentPdfMetadata>()).Returns(document);
+
+            pdf = new PDF();
+            pdf.documentCreator = creator;
+            pdf.documentCloser = closer;
+            pdf.stream = stream;
+
+            //Assert
+            Assert.DoesNotThrow(() =>
+                pdf
+                .SetDocumentName("OverflowTest")
+                .AddPage(page =>
+                {
+                    page.AddBody(body =>
+                    {
+                        for (int i = 0; i < 100; i++)
+                        {
+                            body.AddText("This is a test", text => { });
+                        }
+                    })
+                    .AddFooter(footer =>
+                    {
+                        footer.AddPageNumbering(Style.RomanNumber, text => { })
+                        .AddText("THIS IS A FOOTER", text => { text.SetAlignment(Alignment.Center).SetTextSize(30); });
+                    });
+                })
+            );
         }
 
     }

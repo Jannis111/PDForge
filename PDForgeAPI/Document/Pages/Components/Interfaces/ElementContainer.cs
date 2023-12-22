@@ -13,6 +13,7 @@ namespace PDForgeAPI.Document.Pages.Components.Interfaces;
 public class ElementContainer
 {
     internal List<Element> elements = new();
+    internal List<Element> overFlowElements = new();
 
     /// <summary>
     /// Adds text to the document using a specified styling action.
@@ -178,6 +179,14 @@ public class ElementContainer
     {
         foreach (var element in elements)
         {
+            // Check for overflow while drawing elements
+            if (element.CalculateHeight(canvas.LocalClipBounds.Width - margin * 2) + currentVerticalPosition
+                > canvas.LocalClipBounds.Height - margin)
+            {
+                // Save the overflown elements for later use (to render to a new page)
+                overFlowElements = elements.SkipWhile(e => e != element).ToList();
+                return currentVerticalPosition;
+            }
             currentVerticalPosition = element.Render(canvas, currentVerticalPosition, margin);
         }
 
