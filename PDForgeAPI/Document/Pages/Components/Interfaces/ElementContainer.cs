@@ -29,7 +29,7 @@ public class ElementContainer
     /// <param name="text">The text to add to the document.</param>
     /// <param name="action">An action to configure the text styling.</param>
     /// <returns>The <see cref="ElementContainer"/> instance for chaining.</returns>
-    
+
     public ElementContainer AddText(string text, Action<ITextBuilder> action)
     {
         var textBuilder = new Text(text);
@@ -37,7 +37,7 @@ public class ElementContainer
         elements.Add(textBuilder);
         return this;
     }
-    
+
     /// <summary>
     /// Adds an image to the document from an <see cref="SKImage"/> object with a configuration action.
     /// </summary>
@@ -60,7 +60,7 @@ public class ElementContainer
         elements.Add(newImage);
         return this;
     }
-    
+
     /// <summary>
     /// Adds an image to the document from a string containing a filepath to an image with a configuration action.
     /// </summary>
@@ -83,7 +83,7 @@ public class ElementContainer
         elements.Add(newImage);
         return this;
     }
-    
+
     /// <summary>
     /// Adds an image to the document from a byte array containing an image with a configuration action.
     /// </summary>
@@ -106,7 +106,7 @@ public class ElementContainer
         elements.Add(newImage);
         return this;
     }
-    
+
     /// <summary>
     /// Adds an image to the document from a FileStream containing an image with a configuration action.
     /// </summary>

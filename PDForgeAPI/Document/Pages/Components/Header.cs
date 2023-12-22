@@ -15,8 +15,8 @@ namespace PDForgeAPI.Document.Pages.Components
         {
 
         }
-        
-        
+
+
         public override IHeaderBuilder SetMargins(float margin, Unit unit)
         {
 
@@ -29,7 +29,7 @@ namespace PDForgeAPI.Document.Pages.Components
                     this.margin = margin * 72;
                     break;
 
-            };
+            }
 
             return this;
         }
@@ -37,7 +37,7 @@ namespace PDForgeAPI.Document.Pages.Components
         public override float Render(SKCanvas canvas, float currentVerticalPosition, float margin)
         {
             currentVerticalPosition = base.Render(canvas, currentVerticalPosition, margin);
-            return currentVerticalPosition += this.margin;
+            return currentVerticalPosition + this.margin;
         }
     }
 }

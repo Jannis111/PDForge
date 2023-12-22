@@ -1,5 +1,4 @@
-﻿using PDForgeAPI.Document.Pages.Elements;
-using PDForgeAPI.Document.Pages.Elements.Interfaces;
+﻿using PDForgeAPI.Document.Pages.Elements.Interfaces;
 
 namespace PDForgeAPI.Utility;
 
@@ -15,8 +14,8 @@ public class TextStyles
                 .SetAlignment(Alignment.Center);
         }
     }
-                
-    public static Action<ITextBuilder>  Heading
+
+    public static Action<ITextBuilder> Heading
     {
         get
         {
@@ -26,8 +25,8 @@ public class TextStyles
                 .SetBold();
         }
     }
-                
-    public static Action<ITextBuilder>  Subtext
+
+    public static Action<ITextBuilder> Subtext
     {
         get
         {
@@ -37,8 +36,8 @@ public class TextStyles
                 .SetBold();
         }
     }
-                
-    public static Action<ITextBuilder>  Text
+
+    public static Action<ITextBuilder> Text
     {
         get
         {
@@ -47,8 +46,8 @@ public class TextStyles
                 .SetTextSize(10);
         }
     }
-    
-    public static Action<ITextBuilder>  Quote
+
+    public static Action<ITextBuilder> Quote
     {
         get
         {
@@ -58,8 +57,8 @@ public class TextStyles
                 .SetItalics();
         }
     }
-    
-    public static Action<ITextBuilder>  Emphasis
+
+    public static Action<ITextBuilder> Emphasis
     {
         get
         {

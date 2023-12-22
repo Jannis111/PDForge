@@ -21,7 +21,7 @@ namespace PDForgeAPI.Document.Pages.Components
         {
             this.pageNr = pageNumber;
         }
-        
+
         /// <summary>
         /// Sets the upper margin of the footer.
         /// </summary>
@@ -33,13 +33,13 @@ namespace PDForgeAPI.Document.Pages.Components
         /// <param name="margin">The size of the margin.</param>
         /// <param name="unit">The unit of measurement for the margin (CM or INCH).</param>
         /// <returns>An instance of <see cref="IFooterBuilder"/> for method chaining.</returns>
-        
+
         public override IFooterBuilder SetMargins(double margin, Unit unit)
         {
             this.upperMargin = CalculateMarginPoints(margin, unit);
             return this;
         }
-        
+
         /// <summary>
         /// Adds page numbering to the footer with a specified style and text styling.
         /// </summary>
