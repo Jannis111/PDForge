@@ -1,14 +1,15 @@
 ﻿using PDForgeAPI.Document.Pages.Elements;
+using PDForgeAPI.Document.Pages.Elements.Interfaces;
 
 namespace PDForgeAPI.Utility;
 
 public class TextStyles
 {
-    public static Text Title
+    public static Action<ITextBuilder> Title
                 {
                     get
                     {
-                        return (Text)new Text("Your title here")
+                        return text => text
                             .SetFont(Fonts.Arial)
                             .SetTextSize(20)
                             .SetAlignment(Alignment.Center)
@@ -16,11 +17,11 @@ public class TextStyles
                     }
                 }
                 
-                public static Text Heading
+                public static Action<ITextBuilder>  Heading
                 {
                     get
                     {
-                        return (Text)new Text("Your heading here")
+                        return text => text
                             .SetFont(Fonts.Arial)
                             .SetTextSize(16)
                             .SetAlignment(Alignment.Center)
@@ -28,11 +29,11 @@ public class TextStyles
                     }
                 }
                 
-                public static Text Subtext
+                public static Action<ITextBuilder>  Subtext
                 {
                     get
                     {
-                        return (Text)new Text("Your subtext here")
+                        return text => text
                             .SetFont(Fonts.Arial)
                             .SetTextSize(12)
                             .SetAlignment(Alignment.Center)
@@ -40,11 +41,11 @@ public class TextStyles
                     }
                 }
                 
-                public static Text Text
+                public static Action<ITextBuilder>  Text
                 {
                     get
                     {
-                        return (Text)new Text("Your text here")
+                        return text => text
                             .SetFont(Fonts.Arial)
                             .SetTextSize(10)
                             .SetAlignment(Alignment.Center)
