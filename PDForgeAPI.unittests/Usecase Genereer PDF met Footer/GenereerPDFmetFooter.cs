@@ -289,4 +289,46 @@ public class GenereerPDFmetFooter
             .SaveToFilePath(AppDomain.CurrentDomain.BaseDirectory);
 
     }
+
+    [Test]
+    public void bugFixTest() {
+        PDForge.Create().
+                SetDocumentName("BugFixTest").
+                AddPage(page =>
+                {
+                    page.AddFooter(footer =>
+                    {
+                        footer.AddPageNumbering(Style.RomanNumber, text =>
+                        {
+                            text.SetTextSize(30)
+                                .SetFont(Fonts.TimesNewRoman)
+                                .SetBold()
+                                .SetTextColor(Colors.Black)
+                                .SetAlignment(Alignment.Center);
+                        }).
+                        AddTable(table =>
+                        {
+                            table.Row(row =>
+                            {
+                                row.Column(column =>
+                                {
+                                    column.SetBackgroundColor(Colors.Purple.Accent2)
+                                    .AddText(Placeholders.LoremIpsum, text => { });
+                                })
+                                .Column(column =>
+                                    {
+                                        column.SetBackgroundColor(Colors.Orange.Accent2);
+                                });
+                            }
+                            );
+                        }
+                        )
+                        ;
+
+                    });
+
+
+                }).AddPage(page => { }).SaveToFilePath(AppDomain.CurrentDomain.BaseDirectory);
+    
+    }
 }

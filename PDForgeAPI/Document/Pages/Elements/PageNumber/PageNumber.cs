@@ -46,7 +46,18 @@ public class PageNumber : IPageNumberBuilder, Element
 
     public float Render(SKCanvas canvas, float currentVerticalPosition, float margin)
     {
-        var tempPosition = canvas.LocalClipBounds.Height - margin - CalculateHeight(canvas.LocalClipBounds.Width);
+        var tempPosition = canvas.LocalClipBounds.Height - margin;
+        SKPoint sKPoint1 = new SKPoint(0, tempPosition);
+        SKPoint sKPoint2 = new SKPoint(canvas.LocalClipBounds.Width, tempPosition);
+        SKPaint paint = new SKPaint();
+
+        // Set the color to red
+        paint.Color = SKColors.Red;
+
+        // Optionally, set other attributes like stroke width
+        paint.StrokeWidth = 2.0f; // Set the stroke width to 2 pixels
+
+        canvas.DrawLine(sKPoint1, sKPoint2, paint);
         Draw(canvas, tempPosition, margin);
         return currentVerticalPosition;
     }
