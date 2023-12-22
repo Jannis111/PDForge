@@ -1,7 +1,6 @@
 ﻿using PDForgeAPI.Document.Pages.Components;
 using PDForgeAPI.Document.Pages.Components.Interfaces;
 using SkiaSharp;
-using System.ComponentModel;
 
 namespace PDForgeAPI.Document.Pages
 {
@@ -36,7 +35,7 @@ namespace PDForgeAPI.Document.Pages
 
         // Return List of ElementContainer with overflowing elements if overflow occured
         // Else return null
-        public List<ElementContainer> Render()
+        internal List<ElementContainer> Render()
         {
             CheckDefaultHeader();
             CheckDefaultFooter();
