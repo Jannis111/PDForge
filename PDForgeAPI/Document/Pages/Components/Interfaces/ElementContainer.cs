@@ -63,6 +63,14 @@ public class ElementContainer
     /// <summary>
     /// Adds an image to the document from a string containing a filepath to an image with a configuration action.
     /// </summary>
+    /// <example>
+    /// <code>
+    /// elementContainer.AddImage("file/to/image.jpg", imageBuilder =>
+    /// {
+    ///     imageBuilder.SetWidth(200).SetHeight(100);
+    /// });
+    /// </code>
+    /// </example>
     /// <param name="filePath">The filepath to the image to add to the document.</param>
     /// <param name="imageConfiguration">The lambda expression containing method chains from <see cref="Image"/> to configure the image element.</param>
     /// <returns>The <see cref="ElementContainer"/> instance for chaining.</returns>
@@ -78,6 +86,15 @@ public class ElementContainer
     /// <summary>
     /// Adds an image to the document from a byte array containing an image with a configuration action.
     /// </summary>
+    /// <example>
+    /// <code>
+    /// byte[] imageData = File.ReadAllBytes("path/to/image.jpg");
+    /// elementContainer.AddImage(imageData, imageBuilder =>
+    /// {
+    ///     imageBuilder.SetWidth(200).SetHeight(100);
+    /// });
+    /// </code>
+    /// </example>
     /// <param name="image">The byte array containing the image to add to the document.</param>
     /// <param name="imageConfiguration">The lambda expression containing method chains from <see cref="Image"/> to configure the image element.</param>
     /// <returns>The <see cref="ElementContainer"/> instance for chaining.</returns>
@@ -92,6 +109,17 @@ public class ElementContainer
     /// <summary>
     /// Adds an image to the document from a FileStream containing an image with a configuration action.
     /// </summary>
+    /// <example>
+    /// <code>
+    /// using (var imageStream = new FileStream("path/to/image.jpg", FileMode.Open))
+    /// {
+    ///     elementContainer.AddImage(imageStream, imageBuilder =>
+    ///     {
+    ///         imageBuilder.SetWidth(200).SetHeight(100);
+    ///     });
+    /// }
+    /// </code>
+    /// </example>
     /// <param name="imageStream">The FileStream containing the image to add to the document.</param>
     /// <param name="imageConfiguration">The lambda expression containing method chains from <see cref="Image"/> to configure the image element.</param>
     /// <returns>The <see cref="ElementContainer"/> instance for chaining.</returns>
