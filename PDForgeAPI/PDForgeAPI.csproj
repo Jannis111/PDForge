@@ -51,6 +51,10 @@ Authors:
 
   <ItemGroup>
     <Content Include="PDForge logo 1.png" />
+    <None Remove="Utility\ImagePlaceholders\PDForge.png" />
+    <Content Include="Utility\ImagePlaceholders\PDForge.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 	
 </Project>
