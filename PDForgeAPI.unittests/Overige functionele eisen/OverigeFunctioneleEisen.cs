@@ -128,7 +128,7 @@ namespace PDForgeAPI.unittests.Overige_functionele_eisen
             var closer = Substitute.For<IDocumentCloser>();
             var stream = new MemoryStream();
 
-            document = SKDocument.CreatePdf(stream); //Set the stream for the mock to test this later
+            document = SKDocument.CreatePdf(stream);
             creator.CreateDocument(Arg.Any<Stream>(), Arg.Any<SKDocumentPdfMetadata>()).Returns(document);
 
             pdf = new PDF();

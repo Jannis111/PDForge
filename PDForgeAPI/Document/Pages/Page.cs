@@ -46,14 +46,12 @@ namespace PDForgeAPI.Document.Pages
             {
                 currentVerticalPosition = container.Render(canvas, currentVerticalPosition, margin);
 
-                // check if container has overflowed
                 if (container.overFlowElements.Count > 0)
                 {
                     return CreateOverflowContainers(container);
                 }
             }
 
-            // return empty list if no overflow was found
             return new List<ElementContainer>();
         }
 
@@ -61,14 +59,13 @@ namespace PDForgeAPI.Document.Pages
         {
             List<ElementContainer> overflowContainers = new();
 
-            // Create new body container with overflowed elements
             ElementContainer overflowBody = new()
             {
                 elements = overflowedContainer.overFlowElements
             };
             overflowContainers.Add(overflowBody);
 
-            // Add remaing containers to the overflow list
+            // Add remaining containers to the overflow list
             containers.Skip(containers.IndexOf(overflowedContainer) + 1).ToList().ForEach(overflowContainers.Add);
 
             return overflowContainers;
