@@ -14,8 +14,6 @@ namespace PDForgeAPI.Document.Pages
         /// <param name="configureBody">An action that configures the body content using the methods defined in <see cref="ElementContainer"/> such as
         /// <c>AddText</c> and <c> AddImage</c> etc.</param>
         /// <returns>An instance of <see cref="IPageBuilder"/> for method chaining.</returns>
-        /// <c>AddText</c> and <c> AddImage</c> etc.</param>
-        /// <returns>An instance of <see cref="IPageBuilder"/> for method chaining.</returns>
         IPageBuilder AddBody(Action<ElementContainer> configureBody);
 
         /// <summary>
