@@ -58,11 +58,6 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
                 row.SetTableLineColor(tableLinecolor);
                 row.DrawColumns(canvas, currentY, margin);
                 currentY = row.GetLastY();
-
-                if (currentY > canvas.LocalClipBounds.Height - margin)
-                {
-                    throw new IOException("Table is too big to fit on the page with given margins");
-                }
             }
 
             this.lastYPosition = currentY;
@@ -82,13 +77,6 @@ namespace PDForgeAPI.Document.Pages.Elements.Table
                 row.SetTableLineColor(tableLinecolor);
                 row.DrawColumnsInContainer(canvas, container.Left, currentY, container.Width);
                 currentY = row.GetLastY();
-
-
-                if (currentY > container.Bottom)
-                {
-                    throw new IOException("Table is too big to fit in the given container");
-                }
-
             }
             this.lastYPosition = currentY;
         }
