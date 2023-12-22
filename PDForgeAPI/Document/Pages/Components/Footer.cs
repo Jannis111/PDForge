@@ -8,6 +8,9 @@ using SkiaSharp;
 
 namespace PDForgeAPI.Document.Pages.Components
 {
+    /// <summary>
+    /// Represents a footer component in a document, allowing for customization of margins and addition of page numbering.
+    /// </summary>
     public class Footer : IFooterBuilder
     {
         internal int pageNr;
@@ -18,13 +21,40 @@ namespace PDForgeAPI.Document.Pages.Components
         {
             this.pageNr = pageNumber;
         }
-
-
+        
+        /// <summary>
+        /// Sets the upper margin of the footer.
+        /// </summary>
+        /// <example>
+        /// <code>
+        /// footer.SetMargins(1, Unit.CM);
+        /// </code>
+        /// </example>
+        /// <param name="margin">The size of the margin.</param>
+        /// <param name="unit">The unit of measurement for the margin (CM or INCH).</param>
+        /// <returns>An instance of <see cref="IFooterBuilder"/> for method chaining.</returns>
+        
         public override IFooterBuilder SetMargins(double margin, Unit unit)
         {
             this.upperMargin = CalculateMarginPoints(margin, unit);
             return this;
         }
+        
+        /// <summary>
+        /// Adds page numbering to the footer with a specified style and text styling.
+        /// </summary>
+        /// <example>
+        /// <code>
+        /// footer.AddPageNumbering(Style.OnlyNumber, textStyling =>
+        /// {
+        ///     textStyling.SetFont("Arial").SetTextSize(10).SetTextColor(Colors.Black);
+        /// });
+        /// </code>
+        /// </example>
+        /// <param name="style">The style of page numbering.</param>
+        /// <param name="textConfiguration">A lambda expression to configure the text properties.</param>
+        /// <returns>An instance of <see cref="IFooterBuilder"/> for method chaining.</returns>
+
 
         public override IFooterBuilder AddPageNumbering(PageNumberStyle style, Action<ITextBuilder> textConfiguration)
         {
