@@ -9,7 +9,6 @@ namespace PDForgeAPI.Document.Document
 {
     public class PDF : IPDFBuilder
     {
-
         internal int nPages = 0;
 
         private const float cmConvert = 28.3464566929f;
@@ -37,6 +36,7 @@ namespace PDForgeAPI.Document.Document
         internal Action<IHeaderBuilder> header;
 
         internal Background backgroundBuilder = new();
+
         internal Action<IFooterBuilder> footer;
 
         public IPDFBuilderBase SetDocumentName(string name)
@@ -52,6 +52,12 @@ namespace PDForgeAPI.Document.Document
         {
             document ??= CreateDocument();
             var pageBuilder = CreateNewPage();
+            pageBuilder.pageNumber = ++nPages;
+
+            //Set default header and footer if defined by user
+            pageBuilder.defaultHeader = header ?? null;
+            pageBuilder.defaultFooter = footer ?? null;
+
             action(pageBuilder);
             RenderPage(pageBuilder);
 
@@ -62,11 +68,6 @@ namespace PDForgeAPI.Document.Document
         {
             var canvas = document.BeginPage(width, height);
             var pageBuilder = new Page(canvas, margin);
-            pageBuilder.pageNumber = ++nPages;
-
-            //Set default header and footer if defined by user
-            pageBuilder.defaultHeader = header ?? null;
-            pageBuilder.defaultFooter = footer ?? null;
 
             pageBuilder.SetBackground(backgroundBuilder);
             return pageBuilder;
@@ -82,7 +83,7 @@ namespace PDForgeAPI.Document.Document
         {
             var overflowResult = page.Render();
 
-            if (overflowResult != null)
+            if (overflowResult.Count > 0)
             {
                 AddOverflowPage(overflowResult);
             }
@@ -93,12 +94,13 @@ namespace PDForgeAPI.Document.Document
         /* 
          * Add a new page to the document when a previous page had too many elements
          * 
-         * @param overflowBody: Body ( : ElementContainer) containing the left over elements that will be added to the overflow page
+         * @param overflowContainers: List of ElementContainers containing the left over elements that will be added to the overflow page
         */
-        private void AddOverflowPage(Body overflowBody)
+        private void AddOverflowPage(List<ElementContainer> overflowContainers)
         {
             var pageBuilder = CreateNewPage();
-            pageBuilder.containers.Add(overflowBody);
+            pageBuilder.containers = overflowContainers;
+
             RenderPage(pageBuilder);
         }
 

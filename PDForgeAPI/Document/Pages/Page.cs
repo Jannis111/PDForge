@@ -1,6 +1,7 @@
 ﻿using PDForgeAPI.Document.Pages.Components;
 using PDForgeAPI.Document.Pages.Components.Interfaces;
 using SkiaSharp;
+using System.ComponentModel;
 
 namespace PDForgeAPI.Document.Pages
 {
@@ -33,9 +34,9 @@ namespace PDForgeAPI.Document.Pages
             }
         }
 
-        // Return Body ( : ElementContainer) with overflowing elements if overflow occured
+        // Return List of ElementContainer with overflowing elements if overflow occured
         // Else return null
-        public Body Render()
+        public List<ElementContainer> Render()
         {
             CheckDefaultHeader();
             CheckDefaultFooter();
@@ -44,9 +45,33 @@ namespace PDForgeAPI.Document.Pages
             foreach (var container in containers)
             {
                 currentVerticalPosition = container.Render(canvas, currentVerticalPosition, margin);
+
+                // check if container has overflowed
+                if (container.overFlowElements.Count > 0)
+                {
+                    return CreateOverflowContainers(container);
+                }
             }
 
-            return null;
+            // return empty list if no overflow was found
+            return new List<ElementContainer>();
+        }
+
+        private List<ElementContainer> CreateOverflowContainers(ElementContainer overflowedContainer)
+        {
+            List<ElementContainer> overflowContainers = new();
+
+            // Create new body container with overflowed elements
+            ElementContainer overflowBody = new()
+            {
+                elements = overflowedContainer.overFlowElements
+            };
+            overflowContainers.Add(overflowBody);
+
+            // Add remaing containers to the overflow list
+            containers.Skip(containers.IndexOf(overflowedContainer) + 1).ToList().ForEach(overflowContainers.Add);
+
+            return overflowContainers;
         }
 
         private void ReorganizeContainerOrder()
