@@ -59,6 +59,9 @@
 		<Content Include="UseCase Genereer PDF met Header\TestImages\covadis.png">
 			<CopyToOutputDirectory>Always</CopyToOutputDirectory>
 		</Content>
+		<None Update="Overige functionele eisen\TestImages\PDForge.png">
+		  <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
 	</ItemGroup>
 
   <ItemGroup>
