@@ -154,7 +154,7 @@ namespace PDForgeAPI.Document.Pages.Elements
                 );
                 canvas.DrawImage(skImage, drawRect);
 
-                this.lastYPosition = yPosition + scaledHeight;
+                this.lastYPosition = yPosition + scaledHeight*1.1f;
             }
             catch (Exception ex)
             {
@@ -211,7 +211,23 @@ namespace PDForgeAPI.Document.Pages.Elements
 
         public float CalculateHeight(float width)
         {
-            return width / aspectRatio;
+            // Save old y position
+            var savedHeight = this.lastYPosition;
+
+            // Draw the image on a temporary canvas to see height
+            using (var tempBitmap = new SKBitmap(10000, 10000))
+            {
+                using(var tempCanvas = new SKCanvas(tempBitmap))
+                {
+                    Draw(tempCanvas, 0, 0);
+                }
+            }
+
+            // Restore old y position
+            var requiredHeight = this.lastYPosition;
+            this.lastYPosition = savedHeight;
+
+            return requiredHeight * 1.25f;
         }
 
         public float Render(SKCanvas canvas, float currentVerticalPosition, float margin)
