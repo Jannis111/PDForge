@@ -296,6 +296,19 @@ public class GenereerPDFmetFooter
                 SetDocumentName("BugFixTest").
                 AddPage(page =>
                 {
+                    /*
+                    page.AddBody(body => { 
+                        body.AddText("BODY TEXT adadsdasddasdadds adadsdasddasdadds adadsdasddasdadds adadsdasddasdadds adadsdasddasdadds", text =>
+                        {
+                            text.SetTextSize(30)
+                                .SetFont(Fonts.TimesNewRoman)
+                                .SetBold()
+                                .SetTextColor(Colors.Red.Medium)
+                                .SetAlignment(Alignment.Center);
+                        });
+                    
+                    });
+                    */
                     page.AddFooter(footer =>
                     {
                         footer.AddPageNumbering(Style.RomanNumber, text =>
@@ -305,26 +318,42 @@ public class GenereerPDFmetFooter
                                 .SetBold()
                                 .SetTextColor(Colors.Black)
                                 .SetAlignment(Alignment.Center);
-                        }).
-                        AddTable(table =>
+                        }).AddImage("C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForgeAPI\\PDForge logo 1.png", image =>
                         {
-                            table.Row(row =>
-                            {
-                                row.Column(column =>
-                                {
-                                    column.SetBackgroundColor(Colors.Purple.Accent2)
-                                    .AddText(Placeholders.LoremIpsum, text => { });
-                                })
-                                .Column(column =>
-                                    {
-                                        column.SetBackgroundColor(Colors.Orange.Accent2);
-                                });
-                            }
-                            );
-                        }
-                        )
-                        ;
-
+                            image.SetAlignment(Alignment.Center).SetDpi(300);
+                        })
+                        /* .AddText("Test test test", text =>
+                          {
+                          text.SetTextSize(30)
+                              .SetFont(Fonts.TimesNewRoman)
+                              .SetBold()
+                              .SetTextColor(Colors.Black)
+                              .SetAlignment(Alignment.Center);
+                          })
+                        */
+                        
+                          .AddTable(table =>
+                           {
+                               table.Row(row =>
+                               {
+                                   row.Column(column =>
+                                   {
+                                       column.SetBackgroundColor(Colors.Purple.Accent2)
+                                       .AddText(Placeholders.LoremIpsum, text => { });
+                                   })
+                                   .Column(column =>
+                                       {
+                                           column.SetBackgroundColor(Colors.Orange.Accent2)
+                                           .AddImage("C:\\Users\\jan22\\OneDrive\\Bureaublad\\Han\\2e jaar\\2e periode\\OOSE-project\\covadis---pdforge\\PDForgeAPI\\PDForge logo 1.png", image=> 
+                                               { 
+                                               image.SetAlignment(Alignment.Center);
+                                               });
+                                   });
+                               }
+                               );
+                           }
+                           );
+                        
                     });
 
 
