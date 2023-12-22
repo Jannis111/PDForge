@@ -17,6 +17,14 @@ public class ElementContainer
     /// <summary>
     /// Adds text to the document using a specified styling action.
     /// </summary>
+    /// <example>
+    /// <code>
+    /// elementContainer.AddText("Hello World", textBuilder =>
+    /// {
+    ///     textBuilder.SetFont("Arial").SetTextSize(12).SetTextColor(Colors.Black);
+    /// });
+    /// </code>
+    /// </example>
     /// <param name="text">The text to add to the document.</param>
     /// <param name="action">An action to configure the text styling.</param>
     /// <returns>The <see cref="ElementContainer"/> instance for chaining.</returns>
@@ -32,6 +40,14 @@ public class ElementContainer
     /// <summary>
     /// Adds an image to the document from an <see cref="SKImage"/> object with a configuration action.
     /// </summary>
+    /// <example>
+    /// <code>
+    /// elementContainer.AddImage(skImage, imageBuilder =>
+    /// {
+    ///     imageBuilder.SetWidth(200).SetHeight(100);
+    /// });
+    /// </code>
+    /// </example>
     /// <param name="image">The <see cref="SKImage"/> object to add to the document.</param>
     /// <param name="imageConfiguration">The lambda expression containing method chains from <see cref="Image"/> to configure the image element.</param>
     /// <returns>The <see cref="ElementContainer"/> instance for chaining.</returns>
@@ -93,12 +109,30 @@ public class ElementContainer
     /// The table is composed of rows and columns, each of which can be individually configured.
     /// This method enforces the creation of at least one row in the table.
     /// An exception is thrown if the table is configured with no rows or if the table's size exceeds the page dimensions.
+    /// param name="tableChain"&gt;An action that defines the configuration of the table. 
+    /// This action provides access to the <see cref="ITableBuilder"/> interface, which is used to add rows and set properties like border line width and table line color.&lt;/param&gt;
     /// </summary>
-    /// <param name="tableChain">An action that defines the configuration of the table. 
-    /// This action provides access to the <see cref="ITableBuilder"/> interface, which is used to add rows and set properties like border line width and table line color.</param>
+    /// <example>
+    /// <code>
+    /// var elementContainer = new ElementContainer();
+    /// elementContainer.AddTable(tableBuilder =>
+    /// {
+    ///  tableBuilder.SetBorderLineWidth(1)
+    ///     .SetTableLineColor(Colors.Black)
+    ///     .Row(row =>
+    ///     {
+    ///         row.Column(column => column.AddText("Column 1", textStyling => { }));
+    ///         row.Column(column => column.AddText("Column 2", textStyling => { }));
+    ///     });
+    ///});
+    /// });
+    /// </code>
+    /// </example>
+    /// <param name="tableChain">An action that defines the configuration of the table.</param>
     /// <returns>The <see cref="ElementContainer"/> instance for method chaining.</returns>
     /// <exception cref="ArgumentException">Thrown when no rows are added to the table.</exception>
     /// <exception cref="IOException">Thrown when the table's size exceeds the allowable page dimensions.</exception>
+
     public ElementContainer AddTable(Action<ITableBuilder> tableChain)
     {
         var tableBuilder = new Table();
