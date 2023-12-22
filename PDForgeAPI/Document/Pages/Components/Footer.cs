@@ -8,6 +8,9 @@ using SkiaSharp;
 
 namespace PDForgeAPI.Document.Pages.Components
 {
+    /// <summary>
+    /// Represents a footer component in a document, allowing for customization of margins and addition of page numbering.
+    /// </summary>
     public class Footer : IFooterBuilder
     {
         internal int pageNr;
@@ -19,12 +22,14 @@ namespace PDForgeAPI.Document.Pages.Components
             this.pageNr = pageNumber;
         }
 
-
+        
         public override IFooterBuilder SetMargins(double margin, Unit unit)
         {
             this.upperMargin = CalculateMarginPoints(margin, unit);
             return this;
         }
+        
+       
 
         public override IFooterBuilder AddPageNumbering(PageNumberStyle style, Action<ITextBuilder> textConfiguration)
         {

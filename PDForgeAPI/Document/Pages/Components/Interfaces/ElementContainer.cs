@@ -5,10 +5,22 @@ using SkiaSharp;
 
 namespace PDForgeAPI.Document.Pages.Components.Interfaces;
 
+/// <summary>
+/// Represents a container for various elements in a document.
+/// This class provides methods to add text, images, and tables to a document.
+/// An <c>ElementContainer </c> is inherited by <c>header</c>, <c>body </c>and <c>footer</c>.
+/// </summary>
 public class ElementContainer
 {
     internal List<Element> elements = new();
 
+    /// <summary>
+    /// Adds text to the document using a specified styling action.
+    /// </summary>
+    /// <param name="text">The text to add to the document.</param>
+    /// <param name="action">An action to configure the text styling.</param>
+    /// <returns>The <see cref="ElementContainer"/> instance for chaining.</returns>
+    
     public ElementContainer AddText(string text, Action<ITextBuilder> action)
     {
         var textBuilder = new Text(text);
@@ -16,6 +28,13 @@ public class ElementContainer
         elements.Add(textBuilder);
         return this;
     }
+    
+    /// <summary>
+    /// Adds an image to the document from an <see cref="SKImage"/> object with a configuration action.
+    /// </summary>
+    /// <param name="image">The <see cref="SKImage"/> object to add to the document.</param>
+    /// <param name="imageConfiguration">The lambda expression containing method chains from <see cref="Image"/> to configure the image element.</param>
+    /// <returns>The <see cref="ElementContainer"/> instance for chaining.</returns>
 
     public ElementContainer AddImage(SKImage image, Action<IImageBuilder> imageConfiguration)
     {
@@ -24,6 +43,13 @@ public class ElementContainer
         elements.Add(newImage);
         return this;
     }
+    
+    /// <summary>
+    /// Adds an image to the document from a string containing a filepath to an image with a configuration action.
+    /// </summary>
+    /// <param name="filePath">The filepath to the image to add to the document.</param>
+    /// <param name="imageConfiguration">The lambda expression containing method chains from <see cref="Image"/> to configure the image element.</param>
+    /// <returns>The <see cref="ElementContainer"/> instance for chaining.</returns>
 
     public ElementContainer AddImage(string filePath, Action<IImageBuilder> imageConfiguration)
     {
@@ -32,6 +58,13 @@ public class ElementContainer
         elements.Add(newImage);
         return this;
     }
+    
+    /// <summary>
+    /// Adds an image to the document from a byte array containing an image with a configuration action.
+    /// </summary>
+    /// <param name="image">The byte array containing the image to add to the document.</param>
+    /// <param name="imageConfiguration">The lambda expression containing method chains from <see cref="Image"/> to configure the image element.</param>
+    /// <returns>The <see cref="ElementContainer"/> instance for chaining.</returns>
     public ElementContainer AddImage(byte[] image, Action<IImageBuilder> imageConfiguration)
     {
         var newImage = new Image(image);
@@ -39,6 +72,13 @@ public class ElementContainer
         elements.Add(newImage);
         return this;
     }
+    
+    /// <summary>
+    /// Adds an image to the document from a FileStream containing an image with a configuration action.
+    /// </summary>
+    /// <param name="imageStream">The FileStream containing the image to add to the document.</param>
+    /// <param name="imageConfiguration">The lambda expression containing method chains from <see cref="Image"/> to configure the image element.</param>
+    /// <returns>The <see cref="ElementContainer"/> instance for chaining.</returns>
 
     public ElementContainer AddImage(FileStream imageStream, Action<IImageBuilder> imageConfiguration)
     {
@@ -48,6 +88,17 @@ public class ElementContainer
         return this;
     }
 
+    /// <summary>
+    /// Adds a table to the document with configuration through the <see cref="ITableBuilder"/> interface.
+    /// The table is composed of rows and columns, each of which can be individually configured.
+    /// This method enforces the creation of at least one row in the table.
+    /// An exception is thrown if the table is configured with no rows or if the table's size exceeds the page dimensions.
+    /// </summary>
+    /// <param name="tableChain">An action that defines the configuration of the table. 
+    /// This action provides access to the <see cref="ITableBuilder"/> interface, which is used to add rows and set properties like border line width and table line color.</param>
+    /// <returns>The <see cref="ElementContainer"/> instance for method chaining.</returns>
+    /// <exception cref="ArgumentException">Thrown when no rows are added to the table.</exception>
+    /// <exception cref="IOException">Thrown when the table's size exceeds the allowable page dimensions.</exception>
     public ElementContainer AddTable(Action<ITableBuilder> tableChain)
     {
         var tableBuilder = new Table();
