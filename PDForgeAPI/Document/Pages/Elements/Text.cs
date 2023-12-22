@@ -116,10 +116,6 @@ namespace PDForgeAPI.Document.Pages.Elements
 
             foreach (var line in lines)
             {
-                if (position.Y > canvas.LocalClipBounds.Height)
-                {
-                    throw new ArgumentException("Text is too big for this page, change the dimensions of this page!");
-                }
                 canvas.DrawText(line, position, styling);
 
                 // Draw underline or strikethrough if necessary
@@ -150,12 +146,6 @@ namespace PDForgeAPI.Document.Pages.Elements
 
             foreach (var line in lines)
             {
-
-                if (position.Y > container.Bottom)
-                {
-                    throw new ArgumentException($"Text: '{content}' is too big for this container, change the dimensions of the field that contains this text!");
-                }
-
                 canvas.DrawText(line, position, styling);
 
                 // Draw underline or strikethrough if necessary
