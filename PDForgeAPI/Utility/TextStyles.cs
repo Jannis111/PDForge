@@ -12,8 +12,7 @@ public class TextStyles
             return text => text
                 .SetFont(Fonts.Arial)
                 .SetTextSize(20)
-                .SetAlignment(Alignment.Center)
-                .SetBold();
+                .SetAlignment(Alignment.Center);
         }
     }
                 
@@ -24,7 +23,6 @@ public class TextStyles
             return text => text
                 .SetFont(Fonts.Arial)
                 .SetTextSize(16)
-                .SetAlignment(Alignment.Center)
                 .SetBold();
         }
     }
@@ -36,7 +34,6 @@ public class TextStyles
             return text => text
                 .SetFont(Fonts.Arial)
                 .SetTextSize(12)
-                .SetAlignment(Alignment.Center)
                 .SetBold();
         }
     }
@@ -47,9 +44,30 @@ public class TextStyles
         {
             return text => text
                 .SetFont(Fonts.Arial)
+                .SetTextSize(10);
+        }
+    }
+    
+    public static Action<ITextBuilder>  Quote
+    {
+        get
+        {
+            return text => text
+                .SetFont(Fonts.Arial)
                 .SetTextSize(10)
-                .SetAlignment(Alignment.Center)
-                .SetBold();
+                .SetItalics();
+        }
+    }
+    
+    public static Action<ITextBuilder>  Emphasis
+    {
+        get
+        {
+            return text => text
+                .SetFont(Fonts.Arial)
+                .SetTextSize(10)
+                .SetItalics()
+                .SetUnderline();
         }
     }
 }
