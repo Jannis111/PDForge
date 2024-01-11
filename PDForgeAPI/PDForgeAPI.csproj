@@ -35,6 +35,10 @@ Authors:
   </ItemGroup>
 
   <ItemGroup>
+    <None Remove="Utility\ImagePlaceholders\PDForge.png" />
+  </ItemGroup>
+
+  <ItemGroup>
     <PackageReference Include="SkiaSharp" Version="2.88.6" />
   </ItemGroup>
 
@@ -46,6 +50,9 @@ Authors:
 
   <ItemGroup>
     <Content Include="PDForge logo 1.png" />
+    <Content Include="Utility\ImagePlaceholders\PDForge.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
   <ItemGroup>
