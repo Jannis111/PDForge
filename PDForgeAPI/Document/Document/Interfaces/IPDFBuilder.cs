@@ -7,6 +7,11 @@ namespace PDForgeAPI.Document.Document.Interfaces
 
     public interface IPDFBuilder : IPDFBuilderBase
     {
+        /// <summary>
+        /// Sets the name of the PDF document.
+        /// </summary>
+        /// <param name="name">The name to be assigned to the document.</param>
+        /// <returns>An instance of <see cref="IPDFBuilderBase"/> for method chaining.</returns>
         IPDFBuilderBase SetDocumentName(string name);
 
         new IPDFBuilderBase AddPage(Action<IPageBuilder> action);
