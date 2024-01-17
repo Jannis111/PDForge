@@ -40,11 +40,13 @@ public class PlaceholderTests
     {
         File.Delete(Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "The_ultimate_test.pdf"));
 
+        /*
         var testImagePath = Placeholders.Image;
         testImagePath = testImagePath.Replace("\\PDForgeAPI.unittests\\bin\\Release\\net7.0\\Utility\\ImagePlaceholders\\PDForge.png",
             "");
 
         String filePath = testImagePath + "\\PDForgeAPI\\Utility\\ImagePlaceholders\\PDForge.png";
+        */
 
         Assert.DoesNotThrow(() =>
         {
@@ -70,7 +72,7 @@ public class PlaceholderTests
 
                 .AddPage(page =>
                 {
-                    page.AddBody(body => { body.AddImage(filePath, image => { }); });
+                    page.AddBody(body => { body.AddImage(Placeholders.Image, image => { }); });
                 })
 
                 .SaveToFilePath(AppDomain.CurrentDomain.BaseDirectory);
