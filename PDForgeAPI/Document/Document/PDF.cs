@@ -1,4 +1,6 @@
 using PDForgeAPI.Document.Document.Interfaces;
+using PDForgeAPI.Document.Document.Previewer;
+using PDForgeAPI.Document.Document.Previewer.Interfaces;
 using PDForgeAPI.Document.Pages;
 using PDForgeAPI.Document.Pages.Components;
 using PDForgeAPI.Document.Pages.Components.Interfaces;
@@ -315,6 +317,34 @@ namespace PDForgeAPI.Document.Document
             stream.Dispose();
 
             return byteArray;
+        }
+
+        public void Preview()
+        {
+            // Save pdf as temp file
+            var filePath = SaveTempFile();
+
+            IPreviewPDFBuilder previewer = new PreviewPDF();
+            previewer.PostStreamToPreviewer(filePath);
+        }
+
+        private string SaveTempFile()
+        {
+            var filePath = Path.Combine(Directory.GetCurrentDirectory(), "tempFile.pdf");
+
+            CloseDocument();
+
+            using var fileStream = File.Create(filePath);
+            // Reset the position of the stream to the beginning
+            this.stream.Seek(0, SeekOrigin.Begin);
+
+            // Copy the content of the existing stream to the file stream
+            this.stream.CopyTo(fileStream);
+
+            stream.Close();
+            stream.Dispose();
+
+            return filePath;
         }
     }
 }

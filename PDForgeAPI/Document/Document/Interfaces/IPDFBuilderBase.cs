@@ -187,5 +187,7 @@ namespace PDForgeAPI.Document.Document.Interfaces
         /// </example>
         /// <returns>A byte array containing the PDF document.</returns>
         byte[] SaveAsByteArray();
+
+        void Preview();
     }
 }

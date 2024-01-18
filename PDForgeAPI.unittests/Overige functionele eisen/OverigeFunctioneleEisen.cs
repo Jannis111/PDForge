@@ -1,13 +1,4 @@
-﻿
-using NSubstitute;
-using NUnit.Framework;
-using PDForgeAPI.Document.Document;
-using PDForgeAPI.Document.Document.Interfaces;
-using PDForgeAPI.Document.Pages.Elements.PageNumber.NumberStyle;
-using PDForgeAPI.Utility;
-using SkiaSharp;
-
-namespace PDForgeAPI.unittests.Overige_functionele_eisen
+﻿namespace PDForgeAPI.unittests.Overige_functionele_eisen
 {
     public class OverigeFunctioneleEisen
     {
