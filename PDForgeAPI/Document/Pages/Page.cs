@@ -8,20 +8,17 @@ namespace PDForgeAPI.Document.Pages
     public class Page : IPageBuilder
     {
         internal SKCanvas canvas;
-        internal Action<IHeaderBuilder> defaultHeader;
-        internal Action<IFooterBuilder> defaultFooter;
-        private Background background = new();
+        internal Action<IHeaderBuilder>? defaultHeader;
+        internal Action<IFooterBuilder>? defaultFooter;
         internal float currentVerticalPosition;
         internal float margin;
         internal List<ElementContainer> containers = new();
-
         internal int pageNumber;
 
         public Page(SKCanvas page, float margin)
         {
             this.margin = margin;
             this.currentVerticalPosition = margin;
-
 
             canvas = page;
         }
@@ -36,7 +33,9 @@ namespace PDForgeAPI.Document.Pages
             }
         }
 
-        public void Render()
+        // Return List of ElementContainer with overflowing elements if overflow occured
+        // Else return null
+        internal List<ElementContainer> Render()
         {
             CheckDefaultHeader();
             CheckDefaultFooter();
@@ -45,7 +44,30 @@ namespace PDForgeAPI.Document.Pages
             foreach (var container in containers)
             {
                 currentVerticalPosition = container.Render(canvas, currentVerticalPosition, margin);
+
+                if (container.overFlowElements.Count > 0)
+                {
+                    return CreateOverflowContainers(container);
+                }
             }
+
+            return new List<ElementContainer>();
+        }
+
+        private List<ElementContainer> CreateOverflowContainers(ElementContainer overflowedContainer)
+        {
+            List<ElementContainer> overflowContainers = new();
+
+            ElementContainer overflowBody = new()
+            {
+                elements = overflowedContainer.overFlowElements
+            };
+            overflowContainers.Add(overflowBody);
+
+            // Add remaining containers to the overflow list
+            containers.Skip(containers.IndexOf(overflowedContainer) + 1).ToList().ForEach(overflowContainers.Add);
+
+            return overflowContainers;
         }
 
         private void ReorganizeContainerOrder()

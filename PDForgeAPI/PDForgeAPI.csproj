@@ -20,17 +20,22 @@ Authors:
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
-    <NoWarn>1701;1702;CS8618</NoWarn>
+    <NoWarn>1701;1702;CS8618;CS1591</NoWarn>
+    <DocumentationFile>bin\Debug\net7.0\PDForgeAPI.xml</DocumentationFile>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|AnyCPU'">
-    <NoWarn>1701;1702;CS8618</NoWarn>
+    <NoWarn>1701;1702;CS8618;CS1591</NoWarn>
   </PropertyGroup>
 
   <ItemGroup>
     <Compile Remove="PDForgeAPI\**" />
     <EmbeddedResource Remove="PDForgeAPI\**" />
     <None Remove="PDForgeAPI\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Utility\ImagePlaceholders\PDForge.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -45,6 +50,9 @@ Authors:
 
   <ItemGroup>
     <Content Include="PDForge logo 1.png" />
+    <Content Include="Utility\ImagePlaceholders\PDForge.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
   <ItemGroup>
